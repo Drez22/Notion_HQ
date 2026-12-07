@@ -1,0 +1,134 @@
+# Views and area pages (PROPOSED v0.1)
+#
+# `filter` / `configure` use the Notion MCP view DSL (notion://docs/view-dsl-spec).
+# Relation filters need page IDs, so views that filter by a specific record
+# are created per-record (e.g. inside a client's page), not here.
+# "me" resolves to the viewing user, which keeps views reusable as the team grows.
+
+# Tabs on the master databases themselves (in the System section).
+database_views:
+  organizations:
+    - {name: All, type: table, configure: 'SORT BY "Name" ASC; FREEZE COLUMNS 1'}
+    - {name: Clients, type: table, configure: 'FILTER "Relationship" CONTAINS "Client"; SORT BY "Lifetime Revenue" DESC'}
+    - {name: Prospects, type: table, configure: 'FILTER "Relationship" CONTAINS "Prospect"'}
+    - {name: Vendors & Partners, type: table, configure: 'FILTER "Relationship" IN ("Vendor", "Partner")'}
+  people:
+    - {name: All, type: table}
+    - {name: Team, type: table, configure: 'FILTER "Person Type" IN ("Founder", "Employee", "Contractor")'}
+    - {name: Contacts, type: table, configure: 'FILTER "Person Type" IN ("Client Contact", "Prospect Contact", "Partner Contact", "Vendor Contact"); SORT BY "Last Interaction" DESC'}
+  opportunities:
+    - {name: Pipeline, type: board, configure: 'GROUP BY "Stage" BY OPTION HIDE EMPTY; FILTER "Stage" != "Complete"'}
+    - {name: All, type: table, configure: 'SORT BY "Expected Close Date" ASC'}
+    - {name: Closed, type: table, configure: 'FILTER "Stage" = "Complete"; SORT BY "Expected Close Date" DESC'}
+  projects:
+    - {name: Active Board, type: board, configure: 'GROUP BY "Status" BY OPTION HIDE EMPTY; FILTER "Status" != "Complete"'}
+    - {name: Timeline, type: timeline, configure: 'TIMELINE BY "Start Date" TO "Target End Date"'}
+    - {name: All, type: table}
+  tasks:
+    - {name: My Tasks, type: table, configure: 'FILTER "Owner" = "me"; FILTER "Status" != "Complete"; SORT BY "Due Date" ASC'}
+    - {name: Board, type: board, configure: 'GROUP BY "Status" BY OPTION; FILTER "Status" != "Complete"'}
+    - {name: Calendar, type: calendar, configure: 'CALENDAR BY "Due Date"'}
+    - {name: All, type: table}
+  meetings:
+    - {name: Recent, type: table, configure: 'SORT BY "Date" DESC'}
+    - {name: Calendar, type: calendar, configure: 'CALENDAR BY "Date"'}
+  knowledge:
+    - {name: Published, type: table, configure: 'FILTER "Status" = "Published"; SORT BY "Title" ASC'}
+    - {name: By Type, type: board, configure: 'GROUP BY "Knowledge Type"'}
+    - {name: Review Queue, type: table, configure: 'FILTER "Freshness" IN ("Stale", "Never Reviewed"); SORT BY "Next Review" ASC'}
+    - {name: Decision Log, type: table, configure: 'FILTER "Knowledge Type" = "Decision Record"; SORT BY "Created" DESC'}
+  services:
+    - {name: Catalog, type: gallery, configure: 'FILTER "Status" != "Retired"'}
+  agreements:
+    - {name: Active, type: table, configure: 'FILTER "Status" = "Active"; SORT BY "End Date" ASC'}
+    - {name: All, type: table}
+  invoices:
+    - {name: Receivables, type: table, configure: 'FILTER "Status" = "Sent"; SORT BY "Due Date" ASC'}
+    - {name: All, type: table, configure: 'SORT BY "Issue Date" DESC'}
+  content:
+    - {name: Pipeline, type: board, configure: 'GROUP BY "Status" BY OPTION'}
+    - {name: Calendar, type: calendar, configure: 'CALENDAR BY "Publish Date"'}
+  goals:
+    - {name: Current Period, type: table, configure: 'FILTER "Status" != "Complete"; GROUP BY "Level"'}
+    - {name: All, type: table}
+
+# Area pages hold ONLY linked views + short context. No data lives on them.
+area_pages:
+  executive-dashboard:
+    title: Executive Dashboard
+    icon: "📊"
+    dashboard: true   # Notion dashboard view type; fallback = stacked linked views
+    widgets:
+      - {source: opportunities, name: Open Pipeline, type: chart, configure: 'CHART number AGGREGATE sum ON "Open Value"'}
+      - {source: opportunities, name: Pipeline by Stage, type: chart, configure: 'FILTER "Stage" != "Complete"; GROUP BY "Stage"; CHART column AGGREGATE sum ON "Estimated Value"'}
+      - {source: invoices, name: Outstanding Receivables, type: chart, configure: 'CHART number AGGREGATE sum ON "Outstanding Amount"'}
+      - {source: invoices, name: Overdue Invoices, type: table, configure: 'FILTER "Is Overdue" = TRUE'}
+      - {source: projects, name: Active Projects by Health, type: chart, configure: 'FILTER "Status" = "Active"; GROUP BY "Health"; CHART donut'}
+      - {source: tasks, name: Overdue Tasks, type: table, configure: 'FILTER "Is Overdue" = TRUE; SORT BY "Due Date" ASC'}
+      - {source: goals, name: Goals This Period, type: table, configure: 'FILTER "Level" IN ("Annual Goal", "Quarterly Objective"); FILTER "Status" != "Complete"'}
+      - {source: knowledge, name: Knowledge Review Queue, type: chart, configure: 'CHART number AGGREGATE count; FILTER "Freshness" = "Stale"'}
+  clients:
+    title: Clients
+    icon: "🤝"
+    views:
+      - {source: organizations, name: Active Clients, type: table, configure: 'FILTER "Relationship" CONTAINS "Client"; FILTER "Status" = "Active"'}
+      - {source: projects, name: Client Engagements, type: board, configure: 'FILTER "Project Type" = "Client Engagement"; GROUP BY "Status" BY OPTION HIDE EMPTY'}
+      - {source: meetings, name: Recent Client Interactions, type: table, configure: 'FILTER "Interaction Type" IN ("Client Meeting", "Workshop", "Email Thread"); SORT BY "Date" DESC'}
+      - {source: people, name: Client Contacts, type: table, configure: 'FILTER "Person Type" = "Client Contact"'}
+  delivery:
+    title: Delivery
+    icon: "🚀"
+    views:
+      - {source: projects, name: Active Projects, type: board, configure: 'FILTER "Status" = "Active"; GROUP BY "Health"'}
+      - {source: projects, name: Timeline, type: timeline, configure: 'FILTER "Status" != "Complete"; TIMELINE BY "Start Date" TO "Target End Date"'}
+      - {source: tasks, name: My Open Tasks, type: table, configure: 'FILTER "Owner" = "me"; FILTER "Status" != "Complete"; SORT BY "Priority" ASC, "Due Date" ASC'}
+      - {source: tasks, name: Blocked, type: table, configure: 'FILTER "Status" = "Blocked"'}
+  business-development:
+    title: Business Development
+    icon: "💼"
+    views:
+      - {source: opportunities, name: Pipeline, type: board, configure: 'FILTER "Stage" != "Complete"; GROUP BY "Stage" BY OPTION HIDE EMPTY'}
+      - {source: opportunities, name: Next Steps Due, type: table, configure: 'FILTER "Stage" != "Complete"; SORT BY "Next Step Date" ASC'}
+      - {source: organizations, name: Prospects, type: table, configure: 'FILTER "Relationship" CONTAINS "Prospect"'}
+      - {source: people, name: Warm Contacts, type: table, configure: 'FILTER "Relationship Strength" IN ("Warm", "Strong", "Champion"); SORT BY "Last Interaction" ASC'}
+  finance:
+    title: Finance & Commercial
+    icon: "💰"
+    restricted: true
+    views:
+      - {source: invoices, name: Receivables, type: table, configure: 'FILTER "Status" = "Sent"; SORT BY "Due Date" ASC'}
+      - {source: invoices, name: Collected by Month, type: chart, configure: 'FILTER "Status" = "Paid"; GROUP BY "Paid Date"; CHART column AGGREGATE sum ON "Amount"'}
+      - {source: agreements, name: Active Agreements, type: table, configure: 'FILTER "Status" = "Active"; SORT BY "End Date" ASC'}
+      - {source: organizations, name: Revenue by Client, type: table, configure: 'FILTER "Relationship" CONTAINS "Client"; SORT BY "Lifetime Revenue" DESC'}
+  marketing:
+    title: Marketing & Brand
+    icon: "📣"
+    views:
+      - {source: content, name: Content Pipeline, type: board, configure: 'GROUP BY "Status" BY OPTION'}
+      - {source: content, name: Publishing Calendar, type: calendar, configure: 'CALENDAR BY "Publish Date"'}
+      - {source: knowledge, name: Brand & Positioning, type: list, configure: 'FILTER "Operating Area" = "Marketing"'}
+      - {source: services, name: Service Catalog, type: gallery, configure: 'FILTER "Status" != "Retired"'}
+  operations-people:
+    title: Operations & People
+    icon: "🏢"
+    views:
+      - {source: people, name: Team, type: table, configure: 'FILTER "Person Type" IN ("Founder", "Employee", "Contractor")'}
+      - {source: knowledge, name: SOPs & Policies, type: table, configure: 'FILTER "Knowledge Type" IN ("SOP", "Policy")'}
+      - {source: organizations, name: Vendors, type: table, configure: 'FILTER "Relationship" CONTAINS "Vendor"'}
+      - {source: tasks, name: Ops Tasks, type: table, configure: 'FILTER "Operating Area" = "Operations & People"; FILTER "Status" != "Complete"'}
+  strategy:
+    title: Strategy & Growth
+    icon: "🧭"
+    views:
+      - {source: goals, name: Goal Tree, type: table, configure: 'GROUP BY "Level"; FILTER "Status" != "Complete"'}
+      - {source: projects, name: Strategic Initiatives, type: table, configure: 'FILTER "Project Type" = "Internal Initiative"'}
+      - {source: knowledge, name: Strategy Docs & Decisions, type: table, configure: 'FILTER "Operating Area" = "Strategy"'}
+      - {source: meetings, name: Reviews, type: table, configure: 'FILTER "Interaction Type" IN ("Weekly Review", "Monthly Review", "Quarterly Review"); SORT BY "Date" DESC'}
+  knowledge-hub:
+    title: Knowledge Hub
+    icon: "📚"
+    views:
+      - {source: knowledge, name: Canonical Pages, type: table, configure: 'FILTER "Is Canonical" = TRUE; FILTER "Status" = "Published"'}
+      - {source: knowledge, name: Technical Docs, type: table, configure: 'FILTER "Knowledge Type" IN ("Technical Guide", "Architecture")'}
+      - {source: knowledge, name: Decision Log, type: table, configure: 'FILTER "Knowledge Type" = "Decision Record"; SORT BY "Created" DESC'}
+      - {source: knowledge, name: Review Queue, type: table, configure: 'FILTER "Freshness" IN ("Stale", "Never Reviewed")'}

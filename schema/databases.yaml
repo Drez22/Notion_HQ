@@ -1,0 +1,517 @@
+# Drezdan Analytics OS — master database schema (source of truth)
+#
+# Status: PROPOSED (v0.1) — not yet applied to Notion.
+# Rendered to docs/02-data-model.md and to DDL by scripts/schema_tool.py.
+#
+# Rules
+# - Every relation is declared ONCE, on one side, with `dual:` naming the
+#   property created on the target. The validator rejects duplicates.
+# - Rollups reference a relation visible on their own database (declared
+#   here or created as a dual) and a property on the target database.
+# - Property types map 1:1 to Notion MCP DDL types.
+
+version: 0.1.0
+
+operating_areas: &areas
+  - Executive
+  - Clients
+  - Delivery
+  - Knowledge
+  - Business Development
+  - Finance
+  - Marketing
+  - Operations & People
+  - Strategy
+
+# Mixins applied through `include:` on each database.
+mixins:
+  core:            # every database
+    - {name: Record ID, type: unique_id}          # prefix comes from db.id_prefix
+    - {name: Owner, type: people, comment: "Accountable person. On Tasks this is the assignee."}
+    - name: Confidentiality
+      type: select
+      comment: "Label, not enforcement. Enforcement = page placement + sharing."
+      options: [Public, Internal, Confidential, Restricted]
+    - {name: Created, type: created_time}
+    - {name: Last Edited, type: last_edited_time}
+  provenance:      # where the information came from
+    - name: Source
+      type: select
+      options: [Manual, Client-Provided, Meeting, Imported, Agent-Generated, Web Research]
+    - {name: Source Link, type: url, comment: "Pointer to system of record (Drive, CRM, accounting, repo). Never credentials."}
+  freshness:       # institutional knowledge that must stay current
+    - {name: Last Reviewed, type: date}
+    - name: Review Cycle
+      type: select
+      options: [Monthly, Quarterly, Semi-Annual, Annual, None]
+    - name: Next Review
+      type: formula
+      expression: 'if(empty(prop("Last Reviewed")), today(), dateAdd(prop("Last Reviewed"), ifs(prop("Review Cycle") == "Monthly", 1, prop("Review Cycle") == "Quarterly", 3, prop("Review Cycle") == "Semi-Annual", 6, 12), "months"))'
+    - name: Freshness
+      type: formula
+      expression: 'if(prop("Review Cycle") == "None", "Evergreen", if(empty(prop("Last Reviewed")), "Never Reviewed", if(prop("Next Review") < today(), "Stale", "Current")))'
+  area:            # drives the filtered operating-area views
+    - name: Operating Area
+      type: select
+      options: *areas
+
+databases:
+
+  # ───────────────────────────── Clients / CRM ─────────────────────────────
+  organizations:
+    title: Organizations
+    icon: "🏢"
+    layer: operational
+    location: system
+    id_prefix: DA-ORG
+    areas: [Clients, Business Development, Finance, Operations & People]
+    description: >
+      Every external organization: clients, prospects, partners, vendors,
+      referral sources. One row per organization regardless of relationship.
+    include: [core, provenance]
+    properties:
+      - {name: Name, type: title}
+      - name: Relationship
+        type: multi_select
+        options: [Client, Prospect, Partner, Vendor, Referral Source]
+      - name: Status
+        type: select
+        options: [Active, Dormant, Former, Do Not Contact]
+      - name: Tier
+        type: select
+        options: [Strategic, Core, Transactional]
+      - name: Industry
+        type: select
+        options: [Financial Services, Healthcare, Public Sector, Nonprofit, Retail & CPG, Technology, Manufacturing, Professional Services, Other]
+      - name: Company Size
+        type: select
+        options: ["1-10", "11-50", "51-200", "201-1000", "1000+"]
+      - {name: Website, type: url}
+      - {name: Location, type: rich_text}
+      - {name: Summary, type: rich_text, comment: "2-3 sentence profile for humans and agents."}
+      - {name: Data Handling Notes, type: rich_text, comment: "NDA / data-use constraints. Describe, never store, client data."}
+    relations:
+      - {name: People, target: people, dual: Organization}
+      - {name: Opportunities, target: opportunities, dual: Organization}
+      - {name: Projects, target: projects, dual: Organization}
+      - {name: Agreements, target: agreements, dual: Organization}
+      - {name: Invoices, target: invoices, dual: Organization}
+      - {name: Meetings, target: meetings, dual: Organizations}
+      - {name: Knowledge, target: knowledge, dual: Organizations}
+      - {name: Content, target: content, dual: Organizations}
+    rollups:
+      - {name: Lifetime Revenue, relation: Invoices, target_property: Paid Amount, function: sum}
+      - {name: Open Pipeline, relation: Opportunities, target_property: Open Value, function: sum}
+      - {name: Active Projects, relation: Projects, target_property: Is Active, function: sum}
+      - {name: Last Interaction, relation: Meetings, target_property: Date, function: latest_date}
+
+  people:
+    title: People
+    icon: "👤"
+    layer: operational
+    location: system
+    id_prefix: DA-PPL
+    areas: [Clients, Business Development, Operations & People]
+    description: >
+      Every person we work with: founder, employees, contractors and external
+      contacts. Business contact details only — no HR or personal data.
+    include: [core, provenance]
+    properties:
+      - {name: Name, type: title}
+      - name: Person Type
+        type: select
+        options: [Founder, Employee, Contractor, Client Contact, Prospect Contact, Partner Contact, Vendor Contact]
+      - name: Status
+        type: select
+        options: [Active, Inactive]
+      - {name: Job Title, type: rich_text}
+      - {name: Email, type: email}
+      - {name: Phone, type: phone_number}
+      - {name: LinkedIn, type: url}
+      - {name: Notion User, type: people, comment: "Set for internal people with a Notion account."}
+      - name: Relationship Strength
+        type: select
+        options: [Cold, Warm, Strong, Champion]
+      - name: Skills
+        type: multi_select
+        options: [Data Strategy, Data Engineering, Analytics, BI, Machine Learning, GenAI, Cloud, Governance, Project Management]
+    relations:
+      - {name: Meetings, target: meetings, dual: Attendees}
+    rollups:
+      - {name: Last Interaction, relation: Meetings, target_property: Date, function: latest_date}
+
+  # ──────────────────────────── Business Development ───────────────────────
+  opportunities:
+    title: Opportunities
+    icon: "🎯"
+    layer: operational
+    location: system
+    id_prefix: DA-OPP
+    areas: [Business Development, Executive]
+    description: Sales pipeline from first lead to won/lost. Proposals live in the page body or as a linked file.
+    include: [core, provenance]
+    properties:
+      - {name: Name, type: title}
+      - name: Stage
+        type: status
+        options:
+          - {name: Lead, group: to_do}
+          - {name: Qualified, group: to_do}
+          - {name: Discovery, group: in_progress}
+          - {name: Proposal, group: in_progress}
+          - {name: Negotiation, group: in_progress}
+          - {name: Won, group: complete}
+          - {name: Lost, group: complete}
+          - {name: Disqualified, group: complete}
+      - {name: Estimated Value, type: number, format: dollar}
+      - {name: Probability, type: number, format: percent}
+      - {name: Expected Close Date, type: date}
+      - name: Lead Source
+        type: select
+        options: [Referral, Network, Inbound, Content, Outbound, Partner, Repeat Client]
+      - {name: Next Step, type: rich_text}
+      - {name: Next Step Date, type: date}
+      - name: Loss Reason
+        type: select
+        options: [Price, Timing, Scope, Competitor, No Decision, Not a Fit]
+      - {name: Proposal Link, type: url}
+      - name: Weighted Value
+        type: formula
+        expression: 'prop("Estimated Value") * prop("Probability")'
+      - name: Open Value
+        type: formula
+        expression: 'if(prop("Stage") == "Won" or prop("Stage") == "Lost" or prop("Stage") == "Disqualified", 0, prop("Weighted Value"))'
+    relations:
+      - {name: Contacts, target: people, dual: Opportunities}
+      - {name: Services, target: services, dual: Opportunities}
+      - {name: Meetings, target: meetings, dual: Opportunity}
+
+  # ─────────────────────────────── Delivery ────────────────────────────────
+  projects:
+    title: Projects
+    icon: "🚀"
+    layer: operational
+    location: system
+    id_prefix: DA-PRJ
+    areas: [Delivery, Clients, Strategy, Marketing, Operations & People, Executive]
+    description: >
+      Client engagements AND internal initiatives (strategy, marketing, ops).
+      Project Type distinguishes them; there is no separate Initiatives database.
+    include: [core, area]
+    properties:
+      - {name: Name, type: title}
+      - name: Project Type
+        type: select
+        options: [Client Engagement, Internal Initiative, Business Development, Marketing, Operations]
+      - name: Status
+        type: status
+        options:
+          - {name: Not Started, group: to_do}
+          - {name: Planning, group: to_do}
+          - {name: Active, group: in_progress}
+          - {name: On Hold, group: in_progress}
+          - {name: Completed, group: complete}
+          - {name: Cancelled, group: complete}
+      - name: Health
+        type: select
+        options: [On Track, At Risk, Off Track]
+      - {name: Start Date, type: date}
+      - {name: Target End Date, type: date}
+      - {name: Actual End Date, type: date}
+      - {name: Budget, type: number, format: dollar}
+      - name: Billing Model
+        type: select
+        options: [Fixed Fee, Time & Materials, Retainer, Value-Based, Non-Billable]
+      - {name: Summary, type: rich_text}
+      - {name: Workspace Link, type: url, comment: "Client repo / Drive folder pointer. No client data in Notion unless authorized."}
+      - name: Is Active
+        type: formula
+        expression: 'if(prop("Status") == "Active", 1, 0)'
+    relations:
+      - {name: Opportunity, target: opportunities, dual: Projects}
+      - {name: Services, target: services, dual: Projects}
+      - {name: Agreement, target: agreements, dual: Projects}
+      - {name: Team, target: people, dual: Projects}
+      - {name: Goals, target: goals, dual: Projects}
+      - {name: Tasks, target: tasks, dual: Project}
+      - {name: Meetings, target: meetings, dual: Project}
+      - {name: Knowledge, target: knowledge, dual: Projects}
+      - {name: Invoices, target: invoices, dual: Project}
+    rollups:
+      - {name: Progress, relation: Tasks, target_property: Is Done, function: average}
+      - {name: Invoiced, relation: Invoices, target_property: Amount, function: sum}
+      - {name: Collected, relation: Invoices, target_property: Paid Amount, function: sum}
+
+  tasks:
+    title: Tasks
+    icon: "✅"
+    layer: operational
+    location: system
+    id_prefix: DA-TSK
+    areas: [Delivery, Executive, Business Development, Finance, Marketing, Operations & People, Strategy]
+    description: Every actionable item across the company. Owner = assignee.
+    include: [core, area]
+    properties:
+      - {name: Name, type: title}
+      - name: Status
+        type: status
+        options:
+          - {name: Backlog, group: to_do}
+          - {name: To Do, group: to_do}
+          - {name: In Progress, group: in_progress}
+          - {name: Blocked, group: in_progress}
+          - {name: In Review, group: in_progress}
+          - {name: Done, group: complete}
+          - {name: Cancelled, group: complete}
+      - name: Priority
+        type: select
+        options: [P1 Urgent, P2 High, P3 Normal, P4 Low]
+      - {name: Due Date, type: date}
+      - name: Task Type
+        type: select
+        options: [Delivery, Admin, Sales, Marketing, Finance, Learning, Risk / Issue]
+      - {name: Estimate Hours, type: number}
+      - name: Is Done
+        type: formula
+        expression: 'if(prop("Status") == "Done", 1, 0)'
+      - name: Is Overdue
+        type: formula
+        expression: 'not empty(prop("Due Date")) and prop("Due Date") < today() and prop("Status") != "Done" and prop("Status") != "Cancelled"'
+    relations:
+      - {name: Parent Task, target: tasks, dual: Sub-Tasks}
+      - {name: Meeting, target: meetings, dual: Action Items}
+
+  meetings:
+    title: Meetings & Interactions
+    icon: "🗓️"
+    layer: operational
+    location: system
+    id_prefix: DA-MTG
+    areas: [Clients, Business Development, Delivery, Executive, Operations & People]
+    description: >
+      Meetings, calls, workshops, key email threads and internal reviews
+      (weekly / monthly). The interaction history for every org and person.
+    include: [core, provenance, area]
+    properties:
+      - {name: Name, type: title}
+      - {name: Date, type: date}
+      - name: Interaction Type
+        type: select
+        options: [Client Meeting, Sales Call, Workshop, Internal, Email Thread, Networking, Weekly Review, Monthly Review, Quarterly Review]
+      - {name: Summary, type: rich_text, comment: "3-5 sentence outcome summary; primary field agents read."}
+      - {name: Recording Link, type: url}
+
+  # ─────────────────────────── Institutional knowledge ─────────────────────
+  knowledge:
+    title: Knowledge Base
+    icon: "📚"
+    layer: knowledge
+    location: system
+    id_prefix: DA-KB
+    areas: [Knowledge, Operations & People, Strategy, Marketing, Delivery]
+    description: >
+      The institutional context layer: company profile, SOPs, playbooks,
+      technical guides, architecture, decision records, policies, research,
+      lessons learned. One topic per page; Summary + Freshness on every page.
+    include: [core, provenance, freshness, area]
+    properties:
+      - {name: Title, type: title}
+      - name: Knowledge Type
+        type: select
+        options: [Company Profile, SOP, Playbook, Technical Guide, Architecture, Decision Record, Policy, Template Guide, Reference, Research, Lesson Learned, Case Study Source]
+      - name: Status
+        type: status
+        options:
+          - {name: Draft, group: to_do}
+          - {name: In Review, group: in_progress}
+          - {name: Published, group: complete}
+          - {name: Deprecated, group: complete}
+      - name: Topics
+        type: multi_select
+        options: [Data Strategy, Data Engineering, Analytics & BI, AI & ML, GenAI, Cloud, Data Governance, Pricing, Sales, Delivery Method, Security, Finance, Hiring, Brand]
+      - name: Audience
+        type: select
+        options: [Internal, Client-Shareable, Public]
+      - {name: Summary, type: rich_text, comment: "1-3 sentence abstract. Required before Published."}
+      - {name: Is Canonical, type: checkbox, comment: "Authoritative page for its topic."}
+      - {name: Version, type: rich_text}
+    relations:
+      - {name: Services, target: services, dual: Knowledge}
+      - {name: Meetings, target: meetings, dual: Knowledge}
+      - {name: Supersedes, target: knowledge, dual: Superseded By}
+
+  services:
+    title: Services
+    icon: "🧩"
+    layer: reference
+    location: system
+    id_prefix: DA-SVC
+    areas: [Strategy, Marketing, Business Development]
+    description: Service catalog — what we sell, how it is priced, and which playbooks deliver it.
+    include: [core, freshness]
+    properties:
+      - {name: Name, type: title}
+      - name: Category
+        type: select
+        options: [Data Strategy, Data Engineering, Analytics & BI, AI & ML, Advisory, Training]
+      - name: Status
+        type: select
+        options: [Active, Pilot, Retired]
+      - name: Pricing Model
+        type: select
+        options: [Fixed Fee, Time & Materials, Retainer, Value-Based]
+      - {name: Starting Price, type: number, format: dollar}
+      - {name: Summary, type: rich_text}
+
+  # ─────────────────────── Finance & Commercial (restricted) ───────────────
+  agreements:
+    title: Agreements
+    icon: "📝"
+    layer: operational
+    location: restricted
+    id_prefix: DA-AGR
+    areas: [Finance, Clients]
+    description: MSAs, SOWs, NDAs, change orders, subcontractor agreements. Signed files stay in Drive/e-sign tool; this holds metadata + link.
+    include: [core]
+    properties:
+      - {name: Name, type: title}
+      - name: Agreement Type
+        type: select
+        options: [MSA, SOW, NDA, Change Order, Subcontractor Agreement, Partner Agreement]
+      - name: Status
+        type: status
+        options:
+          - {name: Draft, group: to_do}
+          - {name: Under Review, group: in_progress}
+          - {name: Out for Signature, group: in_progress}
+          - {name: Active, group: complete}
+          - {name: Expired, group: complete}
+          - {name: Terminated, group: complete}
+      - {name: Contract Value, type: number, format: dollar}
+      - {name: Start Date, type: date}
+      - {name: End Date, type: date}
+      - name: Payment Terms
+        type: select
+        options: [Due on Receipt, Net 15, Net 30, Net 45, Net 60]
+      - {name: Document Link, type: url}
+    relations:
+      - {name: Opportunity, target: opportunities, dual: Agreements}
+      - {name: Parent Agreement, target: agreements, dual: Child Agreements}
+    rollups:
+      - {name: Invoiced to Date, relation: Invoices, target_property: Amount, function: sum}
+
+  invoices:
+    title: Invoices
+    icon: "💵"
+    layer: operational
+    location: restricted
+    id_prefix: DA-INV
+    areas: [Finance, Executive]
+    description: Receivables summary. The accounting system (QuickBooks/Xero) remains the system of record.
+    include: [core]
+    properties:
+      - {name: Invoice Number, type: title}
+      - name: Status
+        type: status
+        options:
+          - {name: Draft, group: to_do}
+          - {name: Sent, group: in_progress}
+          - {name: Paid, group: complete}
+          - {name: Void, group: complete}
+      - {name: Amount, type: number, format: dollar}
+      - {name: Issue Date, type: date}
+      - {name: Due Date, type: date}
+      - {name: Paid Date, type: date}
+      - {name: Accounting Link, type: url}
+      - name: Paid Amount
+        type: formula
+        expression: 'if(prop("Status") == "Paid", prop("Amount"), 0)'
+      - name: Outstanding Amount
+        type: formula
+        expression: 'if(prop("Status") == "Sent", prop("Amount"), 0)'
+      - name: Is Overdue
+        type: formula
+        expression: 'prop("Status") == "Sent" and prop("Due Date") < today()'
+    relations:
+      - {name: Agreement, target: agreements, dual: Invoices}
+
+  # ──────────────────────────── Marketing & Brand ──────────────────────────
+  content:
+    title: Content
+    icon: "📣"
+    layer: operational
+    location: system
+    id_prefix: DA-CNT
+    areas: [Marketing]
+    description: Content pipeline — posts, articles, newsletters, talks, case studies.
+    include: [core]
+    properties:
+      - {name: Title, type: title}
+      - name: Content Type
+        type: select
+        options: [LinkedIn Post, Article, Newsletter, Case Study, Talk / Webinar, Website Page, Whitepaper]
+      - name: Status
+        type: status
+        options:
+          - {name: Idea, group: to_do}
+          - {name: Planned, group: to_do}
+          - {name: Drafting, group: in_progress}
+          - {name: In Review, group: in_progress}
+          - {name: Scheduled, group: in_progress}
+          - {name: Published, group: complete}
+          - {name: Archived, group: complete}
+      - name: Channel
+        type: multi_select
+        options: [LinkedIn, Website, Newsletter, YouTube, Conference, Podcast]
+      - {name: Publish Date, type: date}
+      - {name: Campaign, type: select, options: [Brand Launch, Thought Leadership, Case Studies, Service Launch]}
+      - {name: Published URL, type: url}
+      - {name: Client Approved, type: checkbox, comment: "Required before publishing anything naming a client."}
+    relations:
+      - {name: Services, target: services, dual: Content}
+      - {name: Source Knowledge, target: knowledge, dual: Content}
+
+  # ──────────────────────────── Strategy & Growth ──────────────────────────
+  goals:
+    title: Goals
+    icon: "🧭"
+    layer: operational
+    location: system
+    id_prefix: DA-GOL
+    areas: [Strategy, Executive]
+    description: Annual goals, quarterly objectives and key results. Initiatives are Projects linked here.
+    include: [core, area]
+    properties:
+      - {name: Name, type: title}
+      - name: Level
+        type: select
+        options: [Annual Goal, Quarterly Objective, Key Result]
+      - {name: Period, type: select, options: [FY2027, 2027-Q1, 2027-Q2, 2027-Q3, 2027-Q4]}
+      - name: Status
+        type: status
+        options:
+          - {name: Not Started, group: to_do}
+          - {name: In Progress, group: in_progress}
+          - {name: Achieved, group: complete}
+          - {name: Missed, group: complete}
+          - {name: Dropped, group: complete}
+      - name: Health
+        type: select
+        options: [On Track, At Risk, Off Track]
+      - {name: Metric, type: rich_text}
+      - {name: Baseline, type: number}
+      - {name: Target, type: number}
+      - {name: Current, type: number}
+      - name: Progress
+        type: formula
+        expression: 'if(empty(prop("Target")) or prop("Target") == prop("Baseline"), 0, (prop("Current") - prop("Baseline")) / (prop("Target") - prop("Baseline")))'
+    relations:
+      - {name: Parent Goal, target: goals, dual: Sub-Goals}
+
+# Deferred — add only when a real need appears (see docs/06-simplification-review.md)
+deferred:
+  - {name: Expenses, reason: "Accounting system is the system of record; avoid double entry."}
+  - {name: Time Entries, reason: "Use a time tracker (Toggl/Harvest) until billing needs hourly reporting in Notion."}
+  - {name: Tools & Systems, reason: "Start as Knowledge Base pages (Type: Reference). Promote to a DB when renewals/costs need tracking."}
+  - {name: Risks Register, reason: "Tasks with Task Type = Risk / Issue cover a solo founder's needs."}
+  - {name: Hiring Pipeline, reason: "Add when the first hire is planned; would live under Restricted."}

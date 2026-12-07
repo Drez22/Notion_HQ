@@ -1,0 +1,317 @@
+# DDL build plan (generated — do not edit)
+
+Run steps in order. `<id:x>` = data source ID recorded in registry/notion_ids.json.
+
+## Step 1 — create databases (plain properties only)
+
+### Organizations (`organizations`, parent: system)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-ORG',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Source" SELECT('Manual', 'Client-Provided', 'Meeting', 'Imported', 'Agent-Generated', 'Web Research'),
+  "Source Link" URL COMMENT 'Pointer to system of record (Drive, CRM, accounting, repo). Never credentials.',
+  "Name" TITLE,
+  "Relationship" MULTI_SELECT('Client', 'Prospect', 'Partner', 'Vendor', 'Referral Source'),
+  "Status" SELECT('Active', 'Dormant', 'Former', 'Do Not Contact'),
+  "Tier" SELECT('Strategic', 'Core', 'Transactional'),
+  "Industry" SELECT('Financial Services', 'Healthcare', 'Public Sector', 'Nonprofit', 'Retail & CPG', 'Technology', 'Manufacturing', 'Professional Services', 'Other'),
+  "Company Size" SELECT('1-10', '11-50', '51-200', '201-1000', '1000+'),
+  "Website" URL,
+  "Location" RICH_TEXT,
+  "Summary" RICH_TEXT COMMENT '2-3 sentence profile for humans and agents.',
+  "Data Handling Notes" RICH_TEXT COMMENT 'NDA / data-use constraints. Describe, never store, client data.'
+)
+```
+
+### People (`people`, parent: system)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-PPL',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Source" SELECT('Manual', 'Client-Provided', 'Meeting', 'Imported', 'Agent-Generated', 'Web Research'),
+  "Source Link" URL COMMENT 'Pointer to system of record (Drive, CRM, accounting, repo). Never credentials.',
+  "Name" TITLE,
+  "Person Type" SELECT('Founder', 'Employee', 'Contractor', 'Client Contact', 'Prospect Contact', 'Partner Contact', 'Vendor Contact'),
+  "Status" SELECT('Active', 'Inactive'),
+  "Job Title" RICH_TEXT,
+  "Email" EMAIL,
+  "Phone" PHONE_NUMBER,
+  "LinkedIn" URL,
+  "Notion User" PEOPLE COMMENT 'Set for internal people with a Notion account.',
+  "Relationship Strength" SELECT('Cold', 'Warm', 'Strong', 'Champion'),
+  "Skills" MULTI_SELECT('Data Strategy', 'Data Engineering', 'Analytics', 'BI', 'Machine Learning', 'GenAI', 'Cloud', 'Governance', 'Project Management')
+)
+```
+
+### Opportunities (`opportunities`, parent: system)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-OPP',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Source" SELECT('Manual', 'Client-Provided', 'Meeting', 'Imported', 'Agent-Generated', 'Web Research'),
+  "Source Link" URL COMMENT 'Pointer to system of record (Drive, CRM, accounting, repo). Never credentials.',
+  "Name" TITLE,
+  "Stage" STATUS('Lead':default:to_do, 'Qualified':default:to_do, 'Discovery':default:in_progress, 'Proposal':default:in_progress, 'Negotiation':default:in_progress, 'Won':default:complete, 'Lost':default:complete, 'Disqualified':default:complete),
+  "Estimated Value" NUMBER FORMAT 'dollar',
+  "Probability" NUMBER FORMAT 'percent',
+  "Expected Close Date" DATE,
+  "Lead Source" SELECT('Referral', 'Network', 'Inbound', 'Content', 'Outbound', 'Partner', 'Repeat Client'),
+  "Next Step" RICH_TEXT,
+  "Next Step Date" DATE,
+  "Loss Reason" SELECT('Price', 'Timing', 'Scope', 'Competitor', 'No Decision', 'Not a Fit'),
+  "Proposal Link" URL
+)
+```
+
+### Projects (`projects`, parent: system)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-PRJ',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Operating Area" SELECT('Executive', 'Clients', 'Delivery', 'Knowledge', 'Business Development', 'Finance', 'Marketing', 'Operations & People', 'Strategy'),
+  "Name" TITLE,
+  "Project Type" SELECT('Client Engagement', 'Internal Initiative', 'Business Development', 'Marketing', 'Operations'),
+  "Status" STATUS('Not Started':default:to_do, 'Planning':default:to_do, 'Active':default:in_progress, 'On Hold':default:in_progress, 'Completed':default:complete, 'Cancelled':default:complete),
+  "Health" SELECT('On Track', 'At Risk', 'Off Track'),
+  "Start Date" DATE,
+  "Target End Date" DATE,
+  "Actual End Date" DATE,
+  "Budget" NUMBER FORMAT 'dollar',
+  "Billing Model" SELECT('Fixed Fee', 'Time & Materials', 'Retainer', 'Value-Based', 'Non-Billable'),
+  "Summary" RICH_TEXT,
+  "Workspace Link" URL COMMENT 'Client repo / Drive folder pointer. No client data in Notion unless authorized.'
+)
+```
+
+### Tasks (`tasks`, parent: system)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-TSK',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Operating Area" SELECT('Executive', 'Clients', 'Delivery', 'Knowledge', 'Business Development', 'Finance', 'Marketing', 'Operations & People', 'Strategy'),
+  "Name" TITLE,
+  "Status" STATUS('Backlog':default:to_do, 'To Do':default:to_do, 'In Progress':default:in_progress, 'Blocked':default:in_progress, 'In Review':default:in_progress, 'Done':default:complete, 'Cancelled':default:complete),
+  "Priority" SELECT('P1 Urgent', 'P2 High', 'P3 Normal', 'P4 Low'),
+  "Due Date" DATE,
+  "Task Type" SELECT('Delivery', 'Admin', 'Sales', 'Marketing', 'Finance', 'Learning', 'Risk / Issue'),
+  "Estimate Hours" NUMBER
+)
+```
+
+### Meetings & Interactions (`meetings`, parent: system)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-MTG',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Source" SELECT('Manual', 'Client-Provided', 'Meeting', 'Imported', 'Agent-Generated', 'Web Research'),
+  "Source Link" URL COMMENT 'Pointer to system of record (Drive, CRM, accounting, repo). Never credentials.',
+  "Operating Area" SELECT('Executive', 'Clients', 'Delivery', 'Knowledge', 'Business Development', 'Finance', 'Marketing', 'Operations & People', 'Strategy'),
+  "Name" TITLE,
+  "Date" DATE,
+  "Interaction Type" SELECT('Client Meeting', 'Sales Call', 'Workshop', 'Internal', 'Email Thread', 'Networking', 'Weekly Review', 'Monthly Review', 'Quarterly Review'),
+  "Summary" RICH_TEXT COMMENT '3-5 sentence outcome summary; primary field agents read.',
+  "Recording Link" URL
+)
+```
+
+### Knowledge Base (`knowledge`, parent: system)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-KB',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Source" SELECT('Manual', 'Client-Provided', 'Meeting', 'Imported', 'Agent-Generated', 'Web Research'),
+  "Source Link" URL COMMENT 'Pointer to system of record (Drive, CRM, accounting, repo). Never credentials.',
+  "Last Reviewed" DATE,
+  "Review Cycle" SELECT('Monthly', 'Quarterly', 'Semi-Annual', 'Annual', 'None'),
+  "Operating Area" SELECT('Executive', 'Clients', 'Delivery', 'Knowledge', 'Business Development', 'Finance', 'Marketing', 'Operations & People', 'Strategy'),
+  "Title" TITLE,
+  "Knowledge Type" SELECT('Company Profile', 'SOP', 'Playbook', 'Technical Guide', 'Architecture', 'Decision Record', 'Policy', 'Template Guide', 'Reference', 'Research', 'Lesson Learned', 'Case Study Source'),
+  "Status" STATUS('Draft':default:to_do, 'In Review':default:in_progress, 'Published':default:complete, 'Deprecated':default:complete),
+  "Topics" MULTI_SELECT('Data Strategy', 'Data Engineering', 'Analytics & BI', 'AI & ML', 'GenAI', 'Cloud', 'Data Governance', 'Pricing', 'Sales', 'Delivery Method', 'Security', 'Finance', 'Hiring', 'Brand'),
+  "Audience" SELECT('Internal', 'Client-Shareable', 'Public'),
+  "Summary" RICH_TEXT COMMENT '1-3 sentence abstract. Required before Published.',
+  "Is Canonical" CHECKBOX COMMENT 'Authoritative page for its topic.',
+  "Version" RICH_TEXT
+)
+```
+
+### Services (`services`, parent: system)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-SVC',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Last Reviewed" DATE,
+  "Review Cycle" SELECT('Monthly', 'Quarterly', 'Semi-Annual', 'Annual', 'None'),
+  "Name" TITLE,
+  "Category" SELECT('Data Strategy', 'Data Engineering', 'Analytics & BI', 'AI & ML', 'Advisory', 'Training'),
+  "Status" SELECT('Active', 'Pilot', 'Retired'),
+  "Pricing Model" SELECT('Fixed Fee', 'Time & Materials', 'Retainer', 'Value-Based'),
+  "Starting Price" NUMBER FORMAT 'dollar',
+  "Summary" RICH_TEXT
+)
+```
+
+### Agreements (`agreements`, parent: restricted)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-AGR',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Name" TITLE,
+  "Agreement Type" SELECT('MSA', 'SOW', 'NDA', 'Change Order', 'Subcontractor Agreement', 'Partner Agreement'),
+  "Status" STATUS('Draft':default:to_do, 'Under Review':default:in_progress, 'Out for Signature':default:in_progress, 'Active':default:complete, 'Expired':default:complete, 'Terminated':default:complete),
+  "Contract Value" NUMBER FORMAT 'dollar',
+  "Start Date" DATE,
+  "End Date" DATE,
+  "Payment Terms" SELECT('Due on Receipt', 'Net 15', 'Net 30', 'Net 45', 'Net 60'),
+  "Document Link" URL
+)
+```
+
+### Invoices (`invoices`, parent: restricted)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-INV',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Invoice Number" TITLE,
+  "Status" STATUS('Draft':default:to_do, 'Sent':default:in_progress, 'Paid':default:complete, 'Void':default:complete),
+  "Amount" NUMBER FORMAT 'dollar',
+  "Issue Date" DATE,
+  "Due Date" DATE,
+  "Paid Date" DATE,
+  "Accounting Link" URL
+)
+```
+
+### Content (`content`, parent: system)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-CNT',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Title" TITLE,
+  "Content Type" SELECT('LinkedIn Post', 'Article', 'Newsletter', 'Case Study', 'Talk / Webinar', 'Website Page', 'Whitepaper'),
+  "Status" STATUS('Idea':default:to_do, 'Planned':default:to_do, 'Drafting':default:in_progress, 'In Review':default:in_progress, 'Scheduled':default:in_progress, 'Published':default:complete, 'Archived':default:complete),
+  "Channel" MULTI_SELECT('LinkedIn', 'Website', 'Newsletter', 'YouTube', 'Conference', 'Podcast'),
+  "Publish Date" DATE,
+  "Campaign" SELECT('Brand Launch', 'Thought Leadership', 'Case Studies', 'Service Launch'),
+  "Published URL" URL,
+  "Client Approved" CHECKBOX COMMENT 'Required before publishing anything naming a client.'
+)
+```
+
+### Goals (`goals`, parent: system)
+```sql
+CREATE TABLE (
+  "Record ID" UNIQUE_ID PREFIX 'DA-GOL',
+  "Owner" PEOPLE COMMENT 'Accountable person. On Tasks this is the assignee.',
+  "Confidentiality" SELECT('Public', 'Internal', 'Confidential', 'Restricted') COMMENT 'Label, not enforcement. Enforcement = page placement + sharing.',
+  "Created" CREATED_TIME,
+  "Last Edited" LAST_EDITED_TIME,
+  "Operating Area" SELECT('Executive', 'Clients', 'Delivery', 'Knowledge', 'Business Development', 'Finance', 'Marketing', 'Operations & People', 'Strategy'),
+  "Name" TITLE,
+  "Level" SELECT('Annual Goal', 'Quarterly Objective', 'Key Result'),
+  "Period" SELECT('FY2027', '2027-Q1', '2027-Q2', '2027-Q3', '2027-Q4'),
+  "Status" STATUS('Not Started':default:to_do, 'In Progress':default:in_progress, 'Achieved':default:complete, 'Missed':default:complete, 'Dropped':default:complete),
+  "Health" SELECT('On Track', 'At Risk', 'Off Track'),
+  "Metric" RICH_TEXT,
+  "Baseline" NUMBER,
+  "Target" NUMBER,
+  "Current" NUMBER
+)
+```
+
+## Step 2 — relations (two-way)
+
+- `<id:organizations>`: `ADD COLUMN "People" RELATION('<id:people>', DUAL 'Organization')`
+- `<id:organizations>`: `ADD COLUMN "Opportunities" RELATION('<id:opportunities>', DUAL 'Organization')`
+- `<id:organizations>`: `ADD COLUMN "Projects" RELATION('<id:projects>', DUAL 'Organization')`
+- `<id:organizations>`: `ADD COLUMN "Agreements" RELATION('<id:agreements>', DUAL 'Organization')`
+- `<id:organizations>`: `ADD COLUMN "Invoices" RELATION('<id:invoices>', DUAL 'Organization')`
+- `<id:organizations>`: `ADD COLUMN "Meetings" RELATION('<id:meetings>', DUAL 'Organizations')`
+- `<id:organizations>`: `ADD COLUMN "Knowledge" RELATION('<id:knowledge>', DUAL 'Organizations')`
+- `<id:organizations>`: `ADD COLUMN "Content" RELATION('<id:content>', DUAL 'Organizations')`
+- `<id:people>`: `ADD COLUMN "Meetings" RELATION('<id:meetings>', DUAL 'Attendees')`
+- `<id:opportunities>`: `ADD COLUMN "Contacts" RELATION('<id:people>', DUAL 'Opportunities')`
+- `<id:opportunities>`: `ADD COLUMN "Services" RELATION('<id:services>', DUAL 'Opportunities')`
+- `<id:opportunities>`: `ADD COLUMN "Meetings" RELATION('<id:meetings>', DUAL 'Opportunity')`
+- `<id:projects>`: `ADD COLUMN "Opportunity" RELATION('<id:opportunities>', DUAL 'Projects')`
+- `<id:projects>`: `ADD COLUMN "Services" RELATION('<id:services>', DUAL 'Projects')`
+- `<id:projects>`: `ADD COLUMN "Agreement" RELATION('<id:agreements>', DUAL 'Projects')`
+- `<id:projects>`: `ADD COLUMN "Team" RELATION('<id:people>', DUAL 'Projects')`
+- `<id:projects>`: `ADD COLUMN "Goals" RELATION('<id:goals>', DUAL 'Projects')`
+- `<id:projects>`: `ADD COLUMN "Tasks" RELATION('<id:tasks>', DUAL 'Project')`
+- `<id:projects>`: `ADD COLUMN "Meetings" RELATION('<id:meetings>', DUAL 'Project')`
+- `<id:projects>`: `ADD COLUMN "Knowledge" RELATION('<id:knowledge>', DUAL 'Projects')`
+- `<id:projects>`: `ADD COLUMN "Invoices" RELATION('<id:invoices>', DUAL 'Project')`
+- `<id:tasks>`: `ADD COLUMN "Parent Task" RELATION('<id:tasks>', DUAL 'Sub-Tasks')`
+- `<id:tasks>`: `ADD COLUMN "Meeting" RELATION('<id:meetings>', DUAL 'Action Items')`
+- `<id:knowledge>`: `ADD COLUMN "Services" RELATION('<id:services>', DUAL 'Knowledge')`
+- `<id:knowledge>`: `ADD COLUMN "Meetings" RELATION('<id:meetings>', DUAL 'Knowledge')`
+- `<id:knowledge>`: `ADD COLUMN "Supersedes" RELATION('<id:knowledge>', DUAL 'Superseded By')`
+- `<id:agreements>`: `ADD COLUMN "Opportunity" RELATION('<id:opportunities>', DUAL 'Agreements')`
+- `<id:agreements>`: `ADD COLUMN "Parent Agreement" RELATION('<id:agreements>', DUAL 'Child Agreements')`
+- `<id:invoices>`: `ADD COLUMN "Agreement" RELATION('<id:agreements>', DUAL 'Invoices')`
+- `<id:content>`: `ADD COLUMN "Services" RELATION('<id:services>', DUAL 'Content')`
+- `<id:content>`: `ADD COLUMN "Source Knowledge" RELATION('<id:knowledge>', DUAL 'Content')`
+- `<id:goals>`: `ADD COLUMN "Parent Goal" RELATION('<id:goals>', DUAL 'Sub-Goals')`
+
+## Step 3 — formulas (after relations; some formulas feed rollups)
+
+- `<id:opportunities>`: `ADD COLUMN "Weighted Value" FORMULA('prop("Estimated Value") * prop("Probability")')`
+- `<id:opportunities>`: `ADD COLUMN "Open Value" FORMULA('if(prop("Stage") == "Won" or prop("Stage") == "Lost" or prop("Stage") == "Disqualified", 0, prop("Weighted Value"))')`
+- `<id:projects>`: `ADD COLUMN "Is Active" FORMULA('if(prop("Status") == "Active", 1, 0)')`
+- `<id:tasks>`: `ADD COLUMN "Is Done" FORMULA('if(prop("Status") == "Done", 1, 0)')`
+- `<id:tasks>`: `ADD COLUMN "Is Overdue" FORMULA('not empty(prop("Due Date")) and prop("Due Date") < today() and prop("Status") != "Done" and prop("Status") != "Cancelled"')`
+- `<id:knowledge>`: `ADD COLUMN "Next Review" FORMULA('if(empty(prop("Last Reviewed")), today(), dateAdd(prop("Last Reviewed"), ifs(prop("Review Cycle") == "Monthly", 1, prop("Review Cycle") == "Quarterly", 3, prop("Review Cycle") == "Semi-Annual", 6, 12), "months"))')`
+- `<id:knowledge>`: `ADD COLUMN "Freshness" FORMULA('if(prop("Review Cycle") == "None", "Evergreen", if(empty(prop("Last Reviewed")), "Never Reviewed", if(prop("Next Review") < today(), "Stale", "Current")))')`
+- `<id:services>`: `ADD COLUMN "Next Review" FORMULA('if(empty(prop("Last Reviewed")), today(), dateAdd(prop("Last Reviewed"), ifs(prop("Review Cycle") == "Monthly", 1, prop("Review Cycle") == "Quarterly", 3, prop("Review Cycle") == "Semi-Annual", 6, 12), "months"))')`
+- `<id:services>`: `ADD COLUMN "Freshness" FORMULA('if(prop("Review Cycle") == "None", "Evergreen", if(empty(prop("Last Reviewed")), "Never Reviewed", if(prop("Next Review") < today(), "Stale", "Current")))')`
+- `<id:invoices>`: `ADD COLUMN "Paid Amount" FORMULA('if(prop("Status") == "Paid", prop("Amount"), 0)')`
+- `<id:invoices>`: `ADD COLUMN "Outstanding Amount" FORMULA('if(prop("Status") == "Sent", prop("Amount"), 0)')`
+- `<id:invoices>`: `ADD COLUMN "Is Overdue" FORMULA('prop("Status") == "Sent" and prop("Due Date") < today()')`
+- `<id:goals>`: `ADD COLUMN "Progress" FORMULA('if(empty(prop("Target")) or prop("Target") == prop("Baseline"), 0, (prop("Current") - prop("Baseline")) / (prop("Target") - prop("Baseline")))')`
+
+## Step 4 — rollups
+
+- `<id:organizations>`: `ADD COLUMN "Lifetime Revenue" ROLLUP('Invoices', 'Paid Amount', 'sum')`
+- `<id:organizations>`: `ADD COLUMN "Open Pipeline" ROLLUP('Opportunities', 'Open Value', 'sum')`
+- `<id:organizations>`: `ADD COLUMN "Active Projects" ROLLUP('Projects', 'Is Active', 'sum')`
+- `<id:organizations>`: `ADD COLUMN "Last Interaction" ROLLUP('Meetings', 'Date', 'latest_date')`
+- `<id:people>`: `ADD COLUMN "Last Interaction" ROLLUP('Meetings', 'Date', 'latest_date')`
+- `<id:projects>`: `ADD COLUMN "Progress" ROLLUP('Tasks', 'Is Done', 'average')`
+- `<id:projects>`: `ADD COLUMN "Invoiced" ROLLUP('Invoices', 'Amount', 'sum')`
+- `<id:projects>`: `ADD COLUMN "Collected" ROLLUP('Invoices', 'Paid Amount', 'sum')`
+- `<id:agreements>`: `ADD COLUMN "Invoiced to Date" ROLLUP('Invoices', 'Amount', 'sum')`

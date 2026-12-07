@@ -1,0 +1,27 @@
+# 04 — Notion MCP & REST API Limitations
+
+| # | Limitation | Impact | Workaround |
+|---|---|---|---|
+| 1 | **No permission/sharing management** via MCP or the public REST API | Access controls can't be scripted | Enforce access by **placement** (Restricted branch, teamspace). Use a manual checklist in Phase 5. `Confidentiality` is a label for humans and agents, not an enforcement mechanism |
+| 2 | **No teamspace creation** | Dedicated teamspace must be made by hand | Manual step in Phase 0, or start in General and `move_pages` later |
+| 3 | **No automations, buttons, default/recurring templates** | e.g. "create Weekly Review every Monday" can't be scripted | Configure in the UI (Phase 5), or use a scheduled Claude task that creates the page via MCP |
+| 4 | **Property-level permissions** can't be set (and are Business/Enterprise only) | Can't hide `Contract Value` from contractors per-property | Keep financial data in restricted databases instead of on shared ones |
+| 5 | **No native upsert / external IDs**. `search` is keyword-based and can lag behind new content | Re-running a build risks duplicates | Use the local `registry/notion_ids.json` as the primary key map. Verify with `fetch`. Fall back to a title match scoped under HQ (`search page_url=HQ`) and `query_data_sources` for rows |
+| 6 | **Unique-ID prefixes are workspace-unique** | Prefix collisions fail creation | All prefixes are namespaced `DA-*` |
+| 7 | **Title property can't be created, dropped or retyped** via DDL | Renaming the title column is the only change allowed | Names are fixed in the schema (`Name` / `Title` / `Invoice Number`) |
+| 8 | **Dependency order**: relations need both data sources, rollups need relations and target formulas | Single-shot creation fails | 4-step build: tables → relations → formulas → rollups (`build/ddl-plan.md`) |
+| 9 | **Relation "limit to 1 page"** isn't exposed in the DDL | Singular relations (Organization, Project) could hold many pages | Convention plus a page-layout hint. Set the limit in the UI if needed (verify in spike) |
+| 10 | **Rollups can't filter** (e.g. "sum only paid invoices") | Naive rollups mislead | Helper formulas on the child (`Paid Amount`, `Open Value`, `Is Active`, `Is Done`) and rollups over them |
+| 11 | **Formulas cannot be unit-tested offline** | Syntax errors only surface on apply | Phase 1 spike applies every formula to a sandbox database first |
+| 12 | **MCP runs inside an AI client (OAuth)**, not as a standalone CLI | Scripts in the repo can't call MCP directly | Repo holds the *declarative spec + generated plan*. An agent session executes it through MCP. A REST executor is optional |
+| 13 | **REST API** (integration token) | Good for records and schemas (data sources API, ~3 req/s rate limit). View/dashboard creation and some property types (historically `status` options) are limited or unsupported; verify against the current API version | Use REST only for bulk record sync later. Keep views on MCP. The token goes in an environment secret, **never in the repo** |
+| 14 | **Search filters** (title-only, last-edited, sort) need **Business** plan | Agent retrieval on lower plans is less precise | Rely on structured DB queries (`query_data_sources`) and the `Summary` property, not workspace search |
+| 15 | **Ephemeral cloud container** (this session) | The local repo disappears when the session ends | Push the repo to GitHub before implementation (Phase 0) |
+| 16 | **Plan-tier dependencies** (private teamspaces, guests, page history, Notion AI connectors) | Unknown until the plan is confirmed | Confirm the tier in Phase 0 |
+
+## Data-protection guardrails (enforced by convention + review)
+
+- No credentials, API keys, passwords or tokens anywhere in Notion or the repo. Tools are documented with a link to the password manager entry, never the secret.
+- Client data stays in the client's systems. Notion holds metadata, summaries and links. `Data Handling Notes` on Organizations records NDA constraints.
+- Anything naming a client in public content requires `Client Approved = ✔`.
+- Agent-written pages are tagged `Source = Agent-Generated` and start as `Draft` until a human publishes them.
