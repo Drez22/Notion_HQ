@@ -400,6 +400,10 @@
     {
       "date": "2026-12-08",
       "event": "Phase 3: Executive Dashboard (12 widgets, Notion max) + Goals in Flight linked view; 30 area-page linked views; nav callout on every area page. Overdue views filter on Due Date/Status (formula filters are dropped by the DSL)."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "Functional validation: 40 synthetic records, 21 checks passed. Fixes applied live: Invoices.Billed Amount (Invoiced/Invoiced to Date roll it up), Tasks.Is Done excludes Cancelled, Org/Service rollup renamed Weighted Pipeline, dashboard Open/Weighted Pipeline widgets corrected. Synthetic records trashed; 0 remain."
     }
   ]
 }

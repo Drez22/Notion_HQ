@@ -41,6 +41,8 @@ status-with-groups DDL, every formula expression, rollup over formula, self-rela
 Database tabs, area-page linked views and the Executive Dashboard from `views.yaml`. Use the stacked-views fallback if needed. **Done 2026-12-08:** 12-widget dashboard + Goals linked view, 30 area-page views, nav callout on every area page; no extra database tabs (see 03).
 **Gate:** you click through every area page.
 
+**Functional validation — done 2026-12-08.** 40 synthetic records across 12 databases; 21 checks passed, 6 defects found and fixed (pipeline widgets, Billed Amount, Progress excluding Cancelled, formula filters). Records trashed. See `docs/validation-results.md`.
+
 ## Phase 4 — Templates & seed content
 
 19 templates (03). Seed the 20 Service Offerings (`schema/seed/services.yaml`; upsert by Name). Then a **maturity assessment session** with you: set `Current Maturity` per offering, log past projects/assets where they exist, and check the *Maturity Gaps* view. Then seed canonical Knowledge pages (`schema/seed/knowledge.yaml`, starting with the Company Overview), and the Start Here / Agent Guide.
@@ -49,6 +51,11 @@ Database tabs, area-page linked views and the Executive Dashboard from `views.ya
 ## Phase 5 — Access controls & manual configuration (checklist, done in the UI)
 
 Restricted branch sharing, teamspace membership, "Collected by Month" charts grouped by Month (DSL can't set date granularity), default templates, recurring Weekly Review, automations (e.g. Opportunity → Won creates a Project), and sidebar favorites.
+
+- **Second-account check:** as a member without Restricted access, confirm Organization/Project rollups (Lifetime Revenue, Invoiced, Collected) don't reveal restricted invoice amounts. If they do, move those rollups off the shared databases.
+- Make **Organization required** on invoices (template pre-fill + weekly blank check); org-less invoices drop out of client revenue.
+- Invoice and Agreement templates pre-set `Confidentiality = Restricted`.
+- After real data lands, glance at the Open Pipeline and Weighted Pipeline widget totals (not readable via MCP).
 
 ## Phase 6 — Migration & operating rhythm
 

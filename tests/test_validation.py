@@ -140,4 +140,18 @@ w = v2["area_pages"]["executive-dashboard"]["widgets"]
 w.append(copy.deepcopy(w[0]))
 check("more than 12 dashboard widgets rejected", st.validate(schema, v2), "Notion allows 12")
 
+# ── idempotent record creation ──
+rows = [{"Name": "A"}, {"Name": "B"}, {"Name": "C"}]
+p1 = st.plan_upsert(rows, {})
+check("first run creates every row", [] if len(p1["create"]) == 3 else [p1])
+after = {r["Name"]: [f"id-{r['Name']}"] for r in p1["create"]}
+p2 = st.plan_upsert(rows, after)
+check("re-run creates nothing (idempotent)",
+      [] if not p2["create"] and len(p2["update"]) == 3 and not p2["conflict"] else [p2])
+p3 = st.plan_upsert(rows, {"A": ["x", "y"]})
+check("duplicate existing titles are a conflict, never written",
+      [] if p3["conflict"][0]["key"] == "A" and all(r["Name"] != "A" for r in p3["create"]) else [p3])
+p4 = st.plan_upsert(rows + [{"Name": "A"}], {})
+check("duplicate input rows are a conflict", [] if len(p4["create"]) == 3 and p4["conflict"] else [p4])
+
 sys.exit(1 if failures else 0)

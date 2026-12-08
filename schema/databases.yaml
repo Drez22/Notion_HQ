@@ -216,7 +216,7 @@ databases:
       - {name: Knowledge, target: knowledge, dual: Organizations}
     rollups:
       - {name: Lifetime Revenue, relation: Invoices, target_property: Paid Amount, function: sum}
-      - {name: Open Pipeline, relation: Opportunities, target_property: Open Value, function: sum}
+      - {name: Weighted Pipeline, relation: Opportunities, target_property: Open Value, function: sum}
       - {name: Active Projects, relation: Projects, target_property: Is Active, function: sum}
       - {name: Last Interaction, relation: Meetings, target_property: Date, function: latest_date}
 
@@ -383,7 +383,7 @@ databases:
     rollups:
       - {name: Industry, relation: Organization, target_property: Industry, function: show_original}
       - {name: Progress, relation: Tasks, target_property: Is Done, function: average}
-      - {name: Invoiced, relation: Invoices, target_property: Amount, function: sum}
+      - {name: Invoiced, relation: Invoices, target_property: Billed Amount, function: sum}
       - {name: Collected, relation: Invoices, target_property: Paid Amount, function: sum}
       - {name: Outcome Value, relation: Outcomes, target_property: Quantified Value, function: sum}
 
@@ -418,7 +418,9 @@ databases:
       - {name: Estimate Hours, type: number}
       - name: Is Done
         type: formula
-        expression: 'if(prop("Status") == "Done", 1, 0)'
+        # Cancelled -> empty, so the Progress average skips cancelled tasks
+        # (validated 2026-12-08: 1 done of 4 live tasks + 1 cancelled = 0.25).
+        expression: 'if(prop("Status") == "Cancelled", toNumber(""), if(prop("Status") == "Done", 1, 0))'
       - name: Is Overdue
         type: formula
         expression: 'not empty(prop("Due Date")) and prop("Due Date") < today() and prop("Status") != "Done" and prop("Status") != "Cancelled"'
@@ -588,7 +590,7 @@ databases:
       - {name: Methodologies, relation: Knowledge, target_property: Is Methodology, function: sum}
       - {name: Reusable Assets, relation: Knowledge, target_property: Is Reusable Asset, function: sum}
       - {name: Case Studies, relation: Content, target_property: Is Case Study, function: sum}
-      - {name: Open Pipeline, relation: Opportunities, target_property: Open Value, function: sum}
+      - {name: Weighted Pipeline, relation: Opportunities, target_property: Open Value, function: sum}
 
   outcomes:
     title: Outcomes
@@ -665,7 +667,7 @@ databases:
       - {name: Opportunity, target: opportunities, dual: Agreements}
       - {name: Parent Agreement, target: agreements, dual: Child Agreements}
     rollups:
-      - {name: Invoiced to Date, relation: Invoices, target_property: Amount, function: sum}
+      - {name: Invoiced to Date, relation: Invoices, target_property: Billed Amount, function: sum}
 
   invoices:
     title: Invoices
@@ -702,6 +704,10 @@ databases:
       - name: Outstanding Amount
         type: formula
         expression: 'if(prop("Status") == "Sent", prop("Amount"), 0)'
+      - name: Billed Amount
+        type: formula
+        description: Amount actually billed (Sent or Paid). Draft and Void excluded; feeds Invoiced rollups.
+        expression: 'if(prop("Status") == "Sent" or prop("Status") == "Paid", prop("Amount"), 0)'
       - name: Is Overdue
         type: formula
         expression: 'prop("Status") == "Sent" and prop("Due Date") < today()'

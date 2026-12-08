@@ -515,6 +515,29 @@ def seed_payload(schema) -> dict:
             "rows": rows}
 
 
+def plan_upsert(rows: list[dict], existing: dict[str, list[str]], key: str = "Name") -> dict:
+    """Idempotent record plan. `existing` maps title -> page IDs already in the
+    data source (from query_data_sources). Notion does not enforce unique
+    titles, so a title seen more than once is a conflict to resolve by hand,
+    never a write target. Re-running against its own output yields no creates."""
+    plan = {"create": [], "update": [], "conflict": []}
+    seen = set()
+    for r in rows:
+        k = r[key]
+        if k in seen:
+            plan["conflict"].append({"key": k, "reason": "duplicate in input"})
+            continue
+        seen.add(k)
+        ids = existing.get(k, [])
+        if not ids:
+            plan["create"].append(r)
+        elif len(ids) == 1:
+            plan["update"].append({"id": ids[0], "properties": r})
+        else:
+            plan["conflict"].append({"key": k, "reason": f"{len(ids)} existing pages", "ids": ids})
+    return plan
+
+
 # ─────────────────────────── Page layouts ───────────────────────────
 def load_layouts() -> dict:
     return yaml.safe_load(LAYOUTS.read_text())["layouts"] if LAYOUTS.exists() else {}

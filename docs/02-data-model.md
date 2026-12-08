@@ -83,7 +83,7 @@ Every external organization: clients, prospects, partners, vendors, referral sou
 | Meetings | relation → Meetings & Interactions | ↔ `Organizations` (declared here) |
 | Knowledge | relation → Knowledge Base | ↔ `Organizations` (declared here) |
 | Lifetime Revenue | rollup sum(Invoices.Paid Amount) | |
-| Open Pipeline | rollup sum(Opportunities.Open Value) | |
+| Weighted Pipeline | rollup sum(Opportunities.Open Value) | |
 | Active Projects | rollup sum(Projects.Is Active) | |
 | Last Interaction | rollup latest_date(Meetings.Date) | |
 
@@ -184,7 +184,7 @@ Client engagements AND internal initiatives (strategy, marketing, ops). Project 
 | Outcomes | relation → Outcomes | ↔ `Project` (declared here) |
 | Industry | rollup show_original(Organization.Industry) | |
 | Progress | rollup average(Tasks.Is Done) | |
-| Invoiced | rollup sum(Invoices.Amount) | |
+| Invoiced | rollup sum(Invoices.Billed Amount) | |
 | Collected | rollup sum(Invoices.Paid Amount) | |
 | Outcome Value | rollup sum(Outcomes.Quantified Value) | |
 
@@ -204,7 +204,7 @@ Every actionable item across the company. Owner = assignee.
 | Due Date | date |  |
 | Task Type | select — Delivery, Admin, Sales, Marketing, Finance, Learning, Risk / Issue |  |
 | Estimate Hours | number |  |
-| Is Done | formula `if(prop("Status") == "Done", 1, 0)` |  |
+| Is Done | formula `if(prop("Status") == "Cancelled", toNumber(""), if(prop("Status") == "Done", 1, 0))` |  |
 | Is Overdue | formula `not empty(prop("Due Date")) and prop("Due Date") < today() and prop("Status") != "Done" and prop("Status") != "Cancelled"` |  |
 | Project | relation → Projects | ↔ `Tasks` (dual) |
 | Parent Task | relation → Tasks | ↔ `Sub-Tasks` (declared here) |
@@ -306,7 +306,7 @@ Catalog of individual service offerings. Each offering belongs to one Service Li
 | Methodologies | rollup sum(Knowledge.Is Methodology) | |
 | Reusable Assets | rollup sum(Knowledge.Is Reusable Asset) | |
 | Case Studies | rollup sum(Content.Is Case Study) | |
-| Open Pipeline | rollup sum(Opportunities.Open Value) | |
+| Weighted Pipeline | rollup sum(Opportunities.Open Value) | |
 
 *Plus mixins:* core, freshness
 
@@ -360,7 +360,7 @@ MSAs, SOWs, NDAs, change orders, subcontractor agreements. Signed files stay in 
 | Parent Agreement | relation → Agreements | ↔ `Child Agreements` (declared here) |
 | Child Agreements | relation → Agreements | ↔ `Parent Agreement` (dual) |
 | Invoices | relation → Invoices | ↔ `Agreement` (dual) |
-| Invoiced to Date | rollup sum(Invoices.Amount) | |
+| Invoiced to Date | rollup sum(Invoices.Billed Amount) | |
 
 *Plus mixins:* core
 
@@ -382,6 +382,7 @@ Receivables register. With no accounting system in place, this is the system of 
 | Invoice File Link | url |  |
 | Paid Amount | formula `if(prop("Status") == "Paid", prop("Amount"), 0)` |  |
 | Outstanding Amount | formula `if(prop("Status") == "Sent", prop("Amount"), 0)` |  |
+| Billed Amount | formula `if(prop("Status") == "Sent" or prop("Status") == "Paid", prop("Amount"), 0)` |  |
 | Is Overdue | formula `prop("Status") == "Sent" and prop("Due Date") < today()` |  |
 | Organization | relation → Organizations | ↔ `Invoices` (dual) |
 | Project | relation → Projects | ↔ `Invoices` (dual) |
@@ -446,4 +447,4 @@ Annual goals, quarterly objectives and key results. Initiatives are Projects lin
 - **Hiring Pipeline** — Add when the first hire is planned; would live under Restricted.
 - **Service Lines DB** — Service lines are a 5-value select. Promote to a DB only if each line needs its own owner, P&L or strategy page.
 
-**Totals:** 13 databases · 34 two-way relations · 332 properties (incl. mixins)
+**Totals:** 13 databases · 34 two-way relations · 333 properties (incl. mixins)

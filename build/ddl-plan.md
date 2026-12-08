@@ -350,7 +350,7 @@ CREATE TABLE (
 - `<id:opportunities>`: `ADD COLUMN "Weighted Value" FORMULA('prop("Estimated Value") * prop("Probability")')`
 - `<id:projects>`: `ADD COLUMN "Is Active" FORMULA('if(prop("Status") == "Active", 1, 0)')`
 - `<id:projects>`: `ADD COLUMN "Is Delivered" FORMULA('if(prop("Status") == "Completed" and prop("Project Type") == "Client Engagement", 1, 0)') COMMENT '1 for a completed client engagement; drives maturity evidence.'`
-- `<id:tasks>`: `ADD COLUMN "Is Done" FORMULA('if(prop("Status") == "Done", 1, 0)')`
+- `<id:tasks>`: `ADD COLUMN "Is Done" FORMULA('if(prop("Status") == "Cancelled", toNumber(""), if(prop("Status") == "Done", 1, 0))')`
 - `<id:tasks>`: `ADD COLUMN "Is Overdue" FORMULA('not empty(prop("Due Date")) and prop("Due Date") < today() and prop("Status") != "Done" and prop("Status") != "Cancelled"')`
 - `<id:knowledge>`: `ADD COLUMN "Next Review" FORMULA('if(empty(prop("Last Reviewed")), today(), dateAdd(prop("Last Reviewed"), ifs(prop("Review Cycle") == "Monthly", 1, prop("Review Cycle") == "Quarterly", 3, prop("Review Cycle") == "Semi-Annual", 6, 12), "months"))')`
 - `<id:knowledge>`: `ADD COLUMN "Is Methodology" FORMULA('if((prop("Knowledge Type") == "Methodology" or prop("Knowledge Type") == "Playbook") and prop("Status") == "Published", 1, 0)') COMMENT '1 for a published Methodology or Playbook; maturity evidence.'`
@@ -358,6 +358,7 @@ CREATE TABLE (
 - `<id:services>`: `ADD COLUMN "Next Review" FORMULA('if(empty(prop("Last Reviewed")), today(), dateAdd(prop("Last Reviewed"), ifs(prop("Review Cycle") == "Monthly", 1, prop("Review Cycle") == "Quarterly", 3, prop("Review Cycle") == "Semi-Annual", 6, 12), "months"))')`
 - `<id:invoices>`: `ADD COLUMN "Paid Amount" FORMULA('if(prop("Status") == "Paid", prop("Amount"), 0)')`
 - `<id:invoices>`: `ADD COLUMN "Outstanding Amount" FORMULA('if(prop("Status") == "Sent", prop("Amount"), 0)')`
+- `<id:invoices>`: `ADD COLUMN "Billed Amount" FORMULA('if(prop("Status") == "Sent" or prop("Status") == "Paid", prop("Amount"), 0)')`
 - `<id:invoices>`: `ADD COLUMN "Is Overdue" FORMULA('prop("Status") == "Sent" and prop("Due Date") < today()')`
 - `<id:content>`: `ADD COLUMN "Is Case Study" FORMULA('if(prop("Content Type") == "Case Study" and prop("Status") == "Published" and prop("Client Approved"), 1, 0)') COMMENT '1 for a published, client-approved case study; maturity evidence.'`
 - `<id:goals>`: `ADD COLUMN "Progress" FORMULA('if(empty(prop("Target")) or prop("Target") == prop("Baseline"), 0, (prop("Current") - prop("Baseline")) / (prop("Target") - prop("Baseline")))')`
@@ -372,7 +373,7 @@ CREATE TABLE (
 - `<id:opportunities>`: `ADD COLUMN "Industry" ROLLUP('Organization', 'Industry', 'show_original')`
 - `<id:projects>`: `ADD COLUMN "Industry" ROLLUP('Organization', 'Industry', 'show_original')`
 - `<id:projects>`: `ADD COLUMN "Progress" ROLLUP('Tasks', 'Is Done', 'average')`
-- `<id:projects>`: `ADD COLUMN "Invoiced" ROLLUP('Invoices', 'Amount', 'sum')`
+- `<id:projects>`: `ADD COLUMN "Invoiced" ROLLUP('Invoices', 'Billed Amount', 'sum')`
 - `<id:projects>`: `ADD COLUMN "Collected" ROLLUP('Invoices', 'Paid Amount', 'sum')`
 - `<id:projects>`: `ADD COLUMN "Outcome Value" ROLLUP('Outcomes', 'Quantified Value', 'sum')`
 - `<id:knowledge>`: `ADD COLUMN "Freshness" FORMULA('if(prop("Review Cycle") == "None", "Evergreen", if(empty(prop("Last Reviewed")), "Never Reviewed", if(prop("Next Review") < today(), "Stale", "Current")))')`
@@ -384,14 +385,14 @@ CREATE TABLE (
 - `<id:services>`: `ADD COLUMN "Case Studies" ROLLUP('Content', 'Is Case Study', 'sum')`
 - `<id:outcomes>`: `ADD COLUMN "Client" ROLLUP('Project', 'Organization', 'show_original')`
 - `<id:outcomes>`: `ADD COLUMN "Service Lines" ROLLUP('Project', 'Service Lines', 'show_unique')`
-- `<id:agreements>`: `ADD COLUMN "Invoiced to Date" ROLLUP('Invoices', 'Amount', 'sum')`
+- `<id:agreements>`: `ADD COLUMN "Invoiced to Date" ROLLUP('Invoices', 'Billed Amount', 'sum')`
 
 ## Step 5 — dependency level 3 (formulas and rollups)
 
-- `<id:organizations>`: `ADD COLUMN "Open Pipeline" ROLLUP('Opportunities', 'Open Value', 'sum')`
+- `<id:organizations>`: `ADD COLUMN "Weighted Pipeline" ROLLUP('Opportunities', 'Open Value', 'sum')`
 - `<id:projects>`: `ADD COLUMN "Collected Value" FORMULA('prop("Collected")') COMMENT 'Formula copy of the Collected rollup. Notion cannot roll up a rollup, so Service Offerings roll up this instead.'`
 - `<id:services>`: `ADD COLUMN "Evidence Maturity" FORMULA('ifs(prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 2 and prop("Case Studies") >= 1 and not empty(prop("Indicative Deliverables")) and not empty(prop("Starting Price")), "Productized", prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 1 and not empty(prop("Indicative Deliverables")), "Standardized", prop("Projects Delivered") >= 2 and prop("Methodologies") >= 1, "Repeatable", prop("Projects Delivered") >= 1, "Custom", "Emerging")') COMMENT 'Highest stage the linked evidence supports (gates in docs/08).'`
-- `<id:services>`: `ADD COLUMN "Open Pipeline" ROLLUP('Opportunities', 'Open Value', 'sum')`
+- `<id:services>`: `ADD COLUMN "Weighted Pipeline" ROLLUP('Opportunities', 'Open Value', 'sum')`
 
 ## Step 6 — dependency level 4 (formulas and rollups)
 

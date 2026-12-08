@@ -19,6 +19,10 @@
 | 15 | **Ephemeral cloud container** (this session) | The local repo disappears when the session ends | Push the repo to GitHub before implementation (Phase 0) |
 | 16 | **Plan-tier dependencies** | Resolved: **Business** | — |
 | 17 | **Rollup of a rollup / of a relation** (`Service Offerings.Revenue Collected` ← `Projects.Collected`; `Outcomes.Client` ← `Project.Organization`) | **Spike-confirmed:** rollup of a rollup fails (`cannot_rollup_a_rollup`); rollup of a relation works | `Projects.Collected Value` formula copies the rollup; `Revenue Collected` rolls that up. Validator now rejects any rollup of a rollup |
+| 18 | **View filters on formula properties are silently dropped** by the view DSL | Views appear to filter but show every row | Filter on the formula's inputs (e.g. `Due Date` + `Status` instead of `Is Overdue`). The validator rejects formula filters |
+| 19 | **Dashboards hold at most 12 widgets** | Extra widgets are rejected | Put further views on the dashboard page as linked views. The validator caps widgets at 12 |
+| 20 | **No date-granularity option** in the view DSL | Date-grouped charts group by day | Set "group by Month" in the UI (Phase 5 checklist) |
+| 21 | **Unique-ID counters never reset** | Test records leave gaps (first real org is `DA-ORG-3`) | Harmless; IDs stay unique |
 
 ## Data-protection guardrails (enforced by convention + review)
 
