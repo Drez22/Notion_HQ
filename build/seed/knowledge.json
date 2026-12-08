@@ -1,0 +1,126 @@
+{
+  "data_source": "knowledge",
+  "upsert_key": "Title",
+  "rows": [
+    {
+      "key": "Company Overview",
+      "properties": {
+        "Title": "Company Overview",
+        "Is Canonical": "__YES__",
+        "Source": "Manual",
+        "Knowledge Type": "Company Profile",
+        "Operating Area": "Strategy",
+        "Review Cycle": "Semi-Annual",
+        "Confidentiality": "Internal",
+        "Summary": "Drezdan Analytics is a founder-led data, AI, and technology consultancy that solves business problems through end-to-end strategy, engineering, and execution.\n",
+        "Status": "Published",
+        "date:Last Reviewed:start": "2026-12-08"
+      },
+      "content": "## Who we are\nDrezdan Analytics is a founder-led data, AI, and technology consultancy that solves business problems through end-to-end strategy, engineering, and execution.\n\n## Core service lines\n- Data Engineering & Architecture\n- Analytics & Decision Science\n- AI & Intelligent Automation\n- Custom Application Development\n\n## Cross-functional capability\nData & Technology Strategy: fractional leadership, strategic advisory, discovery, technology assessments and architecture roadmaps.\n\n## Industries\n**Primary:** Private Lending, Banking, Financial Services, Legal Services.\n**Secondary / adjacent:** Real Estate, Professional Services, Media & Digital Publishing, other industries.\nWe specialize in our primary industries but are not exclusively limited to them.\n\n## Engagement models\nFractional Leadership · Ongoing Consulting & Engineering · Defined Project Engagement · Fixed-Fee Solution Development · Advisory & Discovery · Training & Workshops\n"
+    },
+    {
+      "key": "Ideal Client Profile & Buyer Personas",
+      "properties": {
+        "Title": "Ideal Client Profile & Buyer Personas",
+        "Is Canonical": "__YES__",
+        "Source": "Manual",
+        "Knowledge Type": "Company Profile",
+        "Operating Area": "Business Development",
+        "Review Cycle": "Semi-Annual",
+        "Confidentiality": "Internal",
+        "Status": "Draft"
+      },
+      "content": "<callout icon=\"⏳\" color=\"gray_bg\">**Awaiting context ingestion — no content yet.** This page has no approved content. Do not treat it as authoritative and do not fill it by inference; it is populated from structured seed files (docs/09).</callout>\n## Ideal Client Profile\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Buyer Personas\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Qualification Signals\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Disqualifiers\n<span color=\"gray\">Awaiting context ingestion.</span>"
+    },
+    {
+      "key": "Service Model & Productization Approach",
+      "properties": {
+        "Title": "Service Model & Productization Approach",
+        "Is Canonical": "__YES__",
+        "Source": "Manual",
+        "Knowledge Type": "Company Profile",
+        "Operating Area": "Strategy",
+        "Review Cycle": "Semi-Annual",
+        "Confidentiality": "Internal",
+        "Status": "Draft"
+      },
+      "content": "<callout icon=\"⏳\" color=\"gray_bg\">**Awaiting context ingestion — no content yet.** This page has no approved content. Do not treat it as authoritative and do not fill it by inference; it is populated from structured seed files (docs/09).</callout>\nMirror of docs/08-service-taxonomy.md (approved). The repo file is the source; the page links to it and to the Service Offerings database.\n## Commercial Dimensions\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Readiness Dimensions\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Maturity Evidence Gates\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Productization Roadmap\n<span color=\"gray\">Awaiting context ingestion.</span>"
+    },
+    {
+      "key": "Delivery Methodology",
+      "properties": {
+        "Title": "Delivery Methodology",
+        "Is Canonical": "__YES__",
+        "Source": "Manual",
+        "Knowledge Type": "Methodology",
+        "Operating Area": "Delivery",
+        "Review Cycle": "Semi-Annual",
+        "Confidentiality": "Internal",
+        "Status": "Draft"
+      },
+      "content": "<callout icon=\"⏳\" color=\"gray_bg\">**Awaiting context ingestion — no content yet.** This page has no approved content. Do not treat it as authoritative and do not fill it by inference; it is populated from structured seed files (docs/09).</callout>\n## Principles\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Phases\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Roles & Responsibilities\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Quality Gates\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Client Communication\n<span color=\"gray\">Awaiting context ingestion.</span>"
+    },
+    {
+      "key": "Technology Stack & Partner Ecosystem",
+      "properties": {
+        "Title": "Technology Stack & Partner Ecosystem",
+        "Is Canonical": "__YES__",
+        "Source": "Manual",
+        "Knowledge Type": "Reference",
+        "Operating Area": "Delivery",
+        "Review Cycle": "Quarterly",
+        "Confidentiality": "Internal",
+        "Status": "Draft"
+      },
+      "content": "<callout icon=\"⏳\" color=\"gray_bg\">**Awaiting context ingestion — no content yet.** This page has no approved content. Do not treat it as authoritative and do not fill it by inference; it is populated from structured seed files (docs/09).</callout>\n## Preferred Platforms\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Tooling by Service Line\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Partners & Certifications\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Evaluation Criteria\n<span color=\"gray\">Awaiting context ingestion.</span>"
+    },
+    {
+      "key": "Brand Voice & Messaging",
+      "properties": {
+        "Title": "Brand Voice & Messaging",
+        "Is Canonical": "__YES__",
+        "Source": "Manual",
+        "Knowledge Type": "Company Profile",
+        "Operating Area": "Marketing",
+        "Review Cycle": "Annual",
+        "Confidentiality": "Internal",
+        "Status": "Draft"
+      },
+      "content": "<callout icon=\"⏳\" color=\"gray_bg\">**Awaiting context ingestion — no content yet.** This page has no approved content. Do not treat it as authoritative and do not fill it by inference; it is populated from structured seed files (docs/09).</callout>\n## Positioning Statement\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Voice & Tone\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Key Messages\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Words We Use / Avoid\n<span color=\"gray\">Awaiting context ingestion.</span>"
+    },
+    {
+      "key": "Information Security & Client Data Policy",
+      "properties": {
+        "Title": "Information Security & Client Data Policy",
+        "Is Canonical": "__YES__",
+        "Source": "Manual",
+        "Knowledge Type": "Policy",
+        "Operating Area": "Operations & People",
+        "Review Cycle": "Annual",
+        "Confidentiality": "Internal",
+        "Status": "Draft"
+      },
+      "content": "<callout icon=\"📝\" color=\"yellow_bg\">**Draft.** Rules below are those already set for this workspace. The full policy (client data handling, retention, incident response) awaits context ingestion; do not extend it by inference.</callout>\n## Rules in force\n- Never store credentials (passwords, API keys, tokens) in Notion. Link to the password manager entry instead.\n- Never store client-sensitive information the client has not authorized us to hold. Describe data-handling constraints; don't copy client data.\n- Every workspace object lives under the Drezdan Analytics HQ page.\n- Restricted content (financial, contractual, HR) lives only under System › Restricted.\n- `Confidentiality` is a label, not enforcement. Enforcement is page placement and sharing.\n## Access gate\nNo one other than the founder gets access until the second-account access check passes and is recorded as a Decision Record (docs/07 § Access gate). Re-run it whenever the Restricted branch, its sharing, or a rollup over restricted data changes.\n## Client Data Handling\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Retention & Deletion\n<span color=\"gray\">Awaiting context ingestion.</span>\n## Incident Response\n<span color=\"gray\">Awaiting context ingestion.</span>\n"
+    },
+    {
+      "key": "Agent Guide — Navigating the Drezdan Analytics OS",
+      "properties": {
+        "Title": "Agent Guide — Navigating the Drezdan Analytics OS",
+        "Is Canonical": "__YES__",
+        "Source": "Manual",
+        "Knowledge Type": "Reference",
+        "Operating Area": "Knowledge",
+        "Review Cycle": "Quarterly",
+        "Confidentiality": "Internal",
+        "Status": "Draft"
+      },
+      "content": "<callout icon=\"🤖\" color=\"blue_bg\">How AI agents read and write this workspace. Describes the system, not the company.</callout>\n## Retrieval contract\n1. Start with canonical Knowledge pages (`Is Canonical` = true, `Status` = Published).\n2. Prefer structured queries on the databases over workspace search.\n3. Read `Summary` first, then the page body.\n4. Check `Freshness`. Treat Stale and Never Reviewed as unverified.\n5. Respect `Confidentiality`. Never copy Confidential or Restricted content into outputs for external audiences.\n6. When writing, set `Source` = Agent-Generated and `Status` = Draft, and link the source records.\n## What is not yet known\nDraft pages with an \"awaiting context ingestion\" note have no approved content. Report the gap; never fill it by inference.\n## Revenue figures\nService offering `Attributed Revenue` and `Attributed Pipeline` count a project or deal in full under every offering it includes. Never sum them across offerings. Company revenue comes from Invoices; client revenue from Organizations.\n## Bulk loading\nRecords are loaded from structured seed files per the context ingestion specification (docs/09 in the repository): upsert by key, relations resolved by title, `Source` = Imported.\n"
+    }
+  ],
+  "deferred": [
+    {
+      "title": "Pricing & Commercial Policy",
+      "reason": "restricted-placement"
+    }
+  ]
+}

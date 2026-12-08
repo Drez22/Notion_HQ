@@ -33,11 +33,104 @@ pages:
       ## Engagement models
       Fractional Leadership · Ongoing Consulting & Engineering · Defined Project Engagement · Fixed-Fee Solution Development · Advisory & Discovery · Training & Workshops
 
-  - {title: Ideal Client Profile & Buyer Personas, knowledge_type: Company Profile, operating_area: Business Development, is_canonical: true, review_cycle: Semi-Annual}
-  - {title: Service Model & Productization Approach, knowledge_type: Company Profile, operating_area: Strategy, is_canonical: true, review_cycle: Semi-Annual, note: "Mirror of docs/08-service-taxonomy.md"}
-  - {title: Pricing & Commercial Policy, knowledge_type: Policy, operating_area: Finance, is_canonical: true, review_cycle: Annual, confidentiality: Restricted}
-  - {title: Delivery Methodology, knowledge_type: Methodology, operating_area: Delivery, is_canonical: true, review_cycle: Semi-Annual}
-  - {title: Technology Stack & Partner Ecosystem, knowledge_type: Reference, operating_area: Delivery, is_canonical: true, review_cycle: Quarterly}
-  - {title: Brand Voice & Messaging, knowledge_type: Company Profile, operating_area: Marketing, is_canonical: true, review_cycle: Annual}
-  - {title: Information Security & Client Data Policy, knowledge_type: Policy, operating_area: Operations & People, is_canonical: true, review_cycle: Annual}
-  - {title: Agent Guide — Navigating the Drezdan Analytics OS, knowledge_type: Reference, operating_area: Knowledge, is_canonical: true, review_cycle: Quarterly}
+  # The pages below have NO approved content yet. They are created as Draft
+  # with section headings and an "awaiting context ingestion" callout. Section
+  # headings are structure, not company facts. Content arrives via ingestion
+  # (docs/09); never fill these by inference.
+  - title: Ideal Client Profile & Buyer Personas
+    knowledge_type: Company Profile
+    operating_area: Business Development
+    is_canonical: true
+    review_cycle: Semi-Annual
+    confidentiality: Internal
+    sections: [Ideal Client Profile, Buyer Personas, Qualification Signals, Disqualifiers]
+
+  - title: Service Model & Productization Approach
+    knowledge_type: Company Profile
+    operating_area: Strategy
+    is_canonical: true
+    review_cycle: Semi-Annual
+    confidentiality: Internal
+    note: "Mirror of docs/08-service-taxonomy.md (approved). The repo file is the source; the page links to it and to the Service Offerings database."
+    sections: [Commercial Dimensions, Readiness Dimensions, Maturity Evidence Gates, Productization Roadmap]
+
+  - title: Pricing & Commercial Policy
+    knowledge_type: Policy
+    operating_area: Finance
+    is_canonical: true
+    review_cycle: Annual
+    confidentiality: Restricted
+    # Restricted pages live only under System > Restricted (docs/07), not in
+    # the shared Knowledge Base. Created there when approved content exists.
+    defer: restricted-placement
+
+  - title: Delivery Methodology
+    knowledge_type: Methodology
+    operating_area: Delivery
+    is_canonical: true
+    review_cycle: Semi-Annual
+    confidentiality: Internal
+    sections: [Principles, Phases, Roles & Responsibilities, Quality Gates, Client Communication]
+
+  - title: Technology Stack & Partner Ecosystem
+    knowledge_type: Reference
+    operating_area: Delivery
+    is_canonical: true
+    review_cycle: Quarterly
+    confidentiality: Internal
+    sections: [Preferred Platforms, Tooling by Service Line, Partners & Certifications, Evaluation Criteria]
+
+  - title: Brand Voice & Messaging
+    knowledge_type: Company Profile
+    operating_area: Marketing
+    is_canonical: true
+    review_cycle: Annual
+    confidentiality: Internal
+    sections: [Positioning Statement, Voice & Tone, Key Messages, Words We Use / Avoid]
+
+  - title: Information Security & Client Data Policy
+    knowledge_type: Policy
+    operating_area: Operations & People
+    is_canonical: true
+    review_cycle: Annual
+    confidentiality: Internal
+    # Body holds only rules the founder has stated and system-design facts.
+    body: |
+      <callout icon="📝" color="yellow_bg">**Draft.** Rules below are those already set for this workspace. The full policy (client data handling, retention, incident response) awaits context ingestion; do not extend it by inference.</callout>
+      ## Rules in force
+      - Never store credentials (passwords, API keys, tokens) in Notion. Link to the password manager entry instead.
+      - Never store client-sensitive information the client has not authorized us to hold. Describe data-handling constraints; don't copy client data.
+      - Every workspace object lives under the Drezdan Analytics HQ page.
+      - Restricted content (financial, contractual, HR) lives only under System › Restricted.
+      - `Confidentiality` is a label, not enforcement. Enforcement is page placement and sharing.
+      ## Access gate
+      No one other than the founder gets access until the second-account access check passes and is recorded as a Decision Record (docs/07 § Access gate). Re-run it whenever the Restricted branch, its sharing, or a rollup over restricted data changes.
+      ## Client Data Handling
+      <span color="gray">Awaiting context ingestion.</span>
+      ## Retention & Deletion
+      <span color="gray">Awaiting context ingestion.</span>
+      ## Incident Response
+      <span color="gray">Awaiting context ingestion.</span>
+
+  - title: Agent Guide — Navigating the Drezdan Analytics OS
+    knowledge_type: Reference
+    operating_area: Knowledge
+    is_canonical: true
+    review_cycle: Quarterly
+    confidentiality: Internal
+    # System-design facts only (docs/07 retrieval contract, docs/09 ingestion).
+    body: |
+      <callout icon="🤖" color="blue_bg">How AI agents read and write this workspace. Describes the system, not the company.</callout>
+      ## Retrieval contract
+      1. Start with canonical Knowledge pages (`Is Canonical` = true, `Status` = Published).
+      2. Prefer structured queries on the databases over workspace search.
+      3. Read `Summary` first, then the page body.
+      4. Check `Freshness`. Treat Stale and Never Reviewed as unverified.
+      5. Respect `Confidentiality`. Never copy Confidential or Restricted content into outputs for external audiences.
+      6. When writing, set `Source` = Agent-Generated and `Status` = Draft, and link the source records.
+      ## What is not yet known
+      Draft pages with an "awaiting context ingestion" note have no approved content. Report the gap; never fill it by inference.
+      ## Revenue figures
+      Service offering `Attributed Revenue` and `Attributed Pipeline` count a project or deal in full under every offering it includes. Never sum them across offerings. Company revenue comes from Invoices; client revenue from Organizations.
+      ## Bulk loading
+      Records are loaded from structured seed files per the context ingestion specification (docs/09 in the repository): upsert by key, relations resolved by title, `Source` = Imported.

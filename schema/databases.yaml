@@ -585,12 +585,14 @@ databases:
         expression: 'if(empty(prop("Current Maturity")), "Not Assessed", if(ifs(prop("Current Maturity") == "Emerging", 1, prop("Current Maturity") == "Custom", 2, prop("Current Maturity") == "Repeatable", 3, prop("Current Maturity") == "Standardized", 4, 5) <= ifs(prop("Evidence Maturity") == "Emerging", 1, prop("Evidence Maturity") == "Custom", 2, prop("Evidence Maturity") == "Repeatable", 3, prop("Evidence Maturity") == "Standardized", 4, 5), "Supported", if(prop("Current Maturity") == "Standardized" or prop("Current Maturity") == "Productized", "Blocked: Insufficient Evidence", "Unverified")))'
     rollups:
       - {name: Projects Delivered, relation: Projects, target_property: Is Delivered, function: sum}
-      - {name: Revenue Collected, relation: Projects, target_property: Collected Value, function: sum}
+      # Attribution, not allocation: a project delivering several offerings
+      # counts in full under each, so these two never sum across offerings.
+      - {name: Attributed Revenue, relation: Projects, target_property: Collected Value, function: sum, comment: "Collected on projects that delivered this offering. NOT additive across offerings."}
       - {name: Outcomes Documented, relation: Outcomes, target_property: Outcome, function: count}
       - {name: Methodologies, relation: Knowledge, target_property: Is Methodology, function: sum}
       - {name: Reusable Assets, relation: Knowledge, target_property: Is Reusable Asset, function: sum}
       - {name: Case Studies, relation: Content, target_property: Is Case Study, function: sum}
-      - {name: Weighted Pipeline, relation: Opportunities, target_property: Open Value, function: sum}
+      - {name: Attributed Pipeline, relation: Opportunities, target_property: Open Value, function: sum, comment: "Weighted open value of deals that include this offering. NOT additive across offerings."}
 
   outcomes:
     title: Outcomes
@@ -711,6 +713,10 @@ databases:
       - name: Is Overdue
         type: formula
         expression: 'prop("Status") == "Sent" and prop("Due Date") < today()'
+      - name: Missing Organization
+        type: formula
+        comment: "Data-quality flag. Notion can't make a relation required; an invoice without an Organization drops out of client revenue."
+        expression: 'empty(prop("Organization")) and prop("Status") != "Void"'
     relations:
       - {name: Agreement, target: agreements, dual: Invoices}
 

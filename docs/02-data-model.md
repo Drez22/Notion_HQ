@@ -301,12 +301,12 @@ Catalog of individual service offerings. Each offering belongs to one Service Li
 | Outcomes | relation → Outcomes | ↔ `Service Offerings` (dual) |
 | Content | relation → Content | ↔ `Service Offerings` (dual) |
 | Projects Delivered | rollup sum(Projects.Is Delivered) | |
-| Revenue Collected | rollup sum(Projects.Collected Value) | |
+| Attributed Revenue | rollup sum(Projects.Collected Value) | |
 | Outcomes Documented | rollup count(Outcomes.Outcome) | |
 | Methodologies | rollup sum(Knowledge.Is Methodology) | |
 | Reusable Assets | rollup sum(Knowledge.Is Reusable Asset) | |
 | Case Studies | rollup sum(Content.Is Case Study) | |
-| Weighted Pipeline | rollup sum(Opportunities.Open Value) | |
+| Attributed Pipeline | rollup sum(Opportunities.Open Value) | |
 
 *Plus mixins:* core, freshness
 
@@ -384,6 +384,7 @@ Receivables register. With no accounting system in place, this is the system of 
 | Outstanding Amount | formula `if(prop("Status") == "Sent", prop("Amount"), 0)` |  |
 | Billed Amount | formula `if(prop("Status") == "Sent" or prop("Status") == "Paid", prop("Amount"), 0)` |  |
 | Is Overdue | formula `prop("Status") == "Sent" and prop("Due Date") < today()` |  |
+| Missing Organization | formula `empty(prop("Organization")) and prop("Status") != "Void"` | Data-quality flag. Notion can't make a relation required; an invoice without an Organization drops out of client revenue. |
 | Organization | relation → Organizations | ↔ `Invoices` (dual) |
 | Project | relation → Projects | ↔ `Invoices` (dual) |
 | Agreement | relation → Agreements | ↔ `Invoices` (declared here) |
@@ -447,4 +448,4 @@ Annual goals, quarterly objectives and key results. Initiatives are Projects lin
 - **Hiring Pipeline** — Add when the first hire is planned; would live under Restricted.
 - **Service Lines DB** — Service lines are a 5-value select. Promote to a DB only if each line needs its own owner, P&L or strategy page.
 
-**Totals:** 13 databases · 34 two-way relations · 333 properties (incl. mixins)
+**Totals:** 13 databases · 34 two-way relations · 334 properties (incl. mixins)

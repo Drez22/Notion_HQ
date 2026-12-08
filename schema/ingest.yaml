@@ -1,0 +1,83 @@
+# Context ingestion contract (docs/09). Source of truth for the ingestion
+# validator (`schema_tool.py ingest-validate`) and the rendered spec
+# (`schema_tool.py ingest-spec`). Property names, types and accepted values
+# come from databases.yaml; this file adds only what the schema can't say.
+#
+# - upsert_key: properties that identify a record. A record whose key matches
+#   an existing row updates it; otherwise it is created.
+# - required: must be present and non-empty in every record.
+# - order: load order. Relations are set in a second pass, so order only
+#   affects review, not resolution.
+
+version: 1.0
+
+file_layout: "ingest/<NN>-<database>.yaml"   # e.g. ingest/01-organizations.yaml
+
+# Words that mean "we don't know". Leave the field out instead.
+placeholder_values: [TBD, TBC, Unknown, "N/A", NA, TODO, "?", Placeholder, Lorem ipsum, Example, Sample, Test]
+
+databases:
+  organizations:
+    order: 1
+    upsert_key: [Name]
+    required: [Name, Relationship]
+  people:
+    order: 2
+    upsert_key: [Name]
+    required: [Name, Person Type]
+    note: "Business contact details only, and only for people who gave them to us in a business context. No personal addresses, IDs or anything a client hasn't authorized."
+  services:
+    order: 3
+    upsert_key: [Name]
+    required: [Name]
+    closed_set: true   # only the 20 approved offerings (schema/seed/services.yaml); no new rows
+    note: "Updates existing offerings only. Set Current Maturity / Technical Capability only from the founder's assessment."
+  opportunities:
+    order: 4
+    upsert_key: [Name]
+    required: [Name, Organization, Stage]
+  agreements:
+    order: 5
+    upsert_key: [Name]
+    required: [Name, Agreement Type, Status, Organization]
+    restricted: true
+  projects:
+    order: 6
+    upsert_key: [Name]
+    required: [Name, Project Type, Status]
+    required_when:
+      - {if: {Project Type: Client Engagement}, then: [Organization]}
+  invoices:
+    order: 7
+    upsert_key: [Invoice Number]
+    required: [Invoice Number, Organization, Amount, Issue Date, Status]
+    restricted: true
+    note: "Organization is mandatory: an invoice without one drops out of client revenue (Missing Organization flag)."
+  goals:
+    order: 8
+    upsert_key: [Name, Period]
+    required: [Name, Level, Period, Status]
+  tasks:
+    order: 9
+    upsert_key: [Name, Project]
+    required: [Name, Status]
+  meetings:
+    order: 10
+    upsert_key: [Name, Date]
+    required: [Name, Date, Interaction Type]
+  knowledge:
+    order: 11
+    upsert_key: [Title]
+    required: [Title, Knowledge Type]
+    required_when:
+      - {if: {Status: Published}, then: [Summary, Last Reviewed]}
+  outcomes:
+    order: 12
+    upsert_key: [Outcome]
+    required: [Outcome, Evidence Level, Project]
+  content:
+    order: 13
+    upsert_key: [Title]
+    required: [Title, Content Type, Status]
+    required_when:
+      - {if: {Content Type: Case Study, Status: Published}, then: [Client Approved]}

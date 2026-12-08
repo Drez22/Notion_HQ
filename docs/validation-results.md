@@ -60,7 +60,7 @@ The tests used 40 synthetic records, all titled `ZZ TEST …`, across 12 databas
 - **Company total collected** = sum of invoice `Paid Amount` = 47,000. This is the only figure that is always complete.
 - **By client** (`Lifetime Revenue`) is additive across clients, *provided each invoice has exactly one Organization*. The org-less test invoice (2,000) appeared under its project but not under any client. **Rule:** Organization is required on every invoice. The Phase 4 invoice template pre-fills it, and the weekly review checks for blanks.
 - **By project** (`Collected`) excludes invoices without a project, such as retainers (5,000 here). That is correct, but project totals are not a company total.
-- **By service** (`Revenue Collected`) is *attribution*, not a split. A project delivering two offerings counts in full under each (S1 42,000 + S2 30,000 = 72,000 > 42,000 project revenue). Never sum it across services. No dashboard widget does.
+- **By service** (`Attributed Revenue`, renamed from `Revenue Collected` on 2026-12-08) is *attribution*, not a split. A project delivering two offerings counts in full under each (S1 42,000 + S2 30,000 = 72,000 > 42,000 project revenue). Never sum it across services. No dashboard widget does.
 
 ## Confidentiality and permission boundaries
 

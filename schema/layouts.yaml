@@ -97,7 +97,7 @@ layouts:
     pinned: [Service Line, Current Maturity, Commercial Availability, Strategic Priority]
     views: [Projects, Outcomes]
     sidebar:
-      At a glance: [Maturity Check, Evidence Maturity, Projects Delivered, Revenue Collected, Weighted Pipeline, Outcomes Documented, Methodologies, Reusable Assets, Case Studies, Freshness, Next Review]
+      At a glance: [Maturity Check, Evidence Maturity, Projects Delivered, Attributed Revenue, Attributed Pipeline, Outcomes Documented, Methodologies, Reusable Assets, Case Studies, Freshness, Next Review]
       Positioning: [Summary, Target Buyer, Business Problems Solved, Industry Specializations]
       Commercial: [Engagement Models, Pricing Models, Billing Cadences, Starting Price~, Indicative Duration~, Duration Drivers~, Indicative Deliverables~]
       Maturity: [Target Maturity, Technical Capability, Standardization Opportunities~]
@@ -127,7 +127,7 @@ layouts:
     pinned: [Status, Organization, Amount, Due Date]
     views: []
     sidebar:
-      At a glance: [Outstanding Amount, Paid Amount, Billed Amount, Is Overdue]
+      At a glance: [Missing Organization, Outstanding Amount, Paid Amount, Billed Amount, Is Overdue]
       Billing: [Issue Date, Paid Date~, Payment Method~, Invoice File Link~]
       Links: [Project, Agreement~, Owner]
       Record: *record_ns

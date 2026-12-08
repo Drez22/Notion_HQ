@@ -4,7 +4,7 @@ The exact view definitions (DSL) are in `schema/views.yaml`. This doc summarizes
 
 ## Database templates (created with `create_pages as_template: true`)
 
-Each template pre-sets the metadata (Confidentiality, Source, Operating Area, Status) and gives the page body a fixed heading structure. Agents rely on those fixed headings to parse pages.
+Source of truth: `schema/templates.yaml` (validated: database, property names and option values; upsert key = database + name). **20 templates, created 2026-12-08**; IDs in the registry under `template.*`. Each template pre-sets the metadata (Confidentiality, Source, Operating Area, Status) and gives the page body a fixed heading structure. Agents rely on those fixed headings to parse pages. Templates contain guidance only, never company facts.
 
 | # | Database | Template | Pre-set properties | Body sections |
 |---|---|---|---|---|
@@ -21,12 +21,13 @@ Each template pre-sets the metadata (Confidentiality, Source, Operating Area, St
 | 11 | Knowledge | **Decision Record** | Knowledge Type=Decision Record, Review Cycle=None | Context · Decision · Options Considered · Consequences · Status |
 | 12 | Knowledge | **Technical Guide / Architecture** | Knowledge Type=Technical Guide, Review Cycle=Quarterly | Summary · Context · Design · How-To · Gotchas · References |
 | 13 | Knowledge | **Lesson Learned** | Knowledge Type=Lesson Learned | What Happened · Why · What We Change |
-| 14 | Agreements | **SOW** | Agreement Type=SOW, Status=Draft | Scope · Deliverables · Fees & Schedule · Assumptions (file link) |
+| 14 | Agreements | **SOW** | Agreement Type=SOW, Status=Draft, Confidentiality=Restricted | Scope · Deliverables · Fees & Schedule · Assumptions (file link) |
 | 15 | Content | **Case Study** | Content Type=Case Study, Client Approved=☐ | Client Context · Challenge · Approach · Results (→ linked Outcomes) · Quote (approval required) |
 | 16 | Goals | **Key Result** | Level=Key Result | Metric definition · Data source · Check-ins |
 | 17 | Service Offerings | **Service Offering** (`templates/service-offering.md`) | Commercial Availability=In Development, Current Maturity=Emerging, Strategic Priority=Core, Review Cycle=Quarterly | 11 living sections: Overview · Business Problems · Target Buyers · Discovery Questions · Delivery Methodology · Reference Architecture · Reusable Assets & Accelerators · Commercial & Pricing Framework · Related Client Projects · Case Studies & Outcomes · Standardization Roadmap |
 | 18 | Outcomes | **Business Outcome** | Evidence Level=Estimated, Approved for Public Use=☐ | Context · Metric & Measurement Method · Before / After · Client Quote · Consent Notes |
 | 19 | Knowledge | **Reusable Asset** | Knowledge Type=Reusable Asset, Review Cycle=Quarterly | What It Is · When To Use · How To Use · Dependencies · Projects Used In · Repository Link |
+| 20 | Invoices | **Invoice** | Status=Draft, Confidentiality=Restricted | Callout: set Organization before sending · Line Items · Notes |
 
 **Manual step:** set the default template per database in the UI. MCP cannot set it.
 

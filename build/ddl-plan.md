@@ -386,15 +386,16 @@ CREATE TABLE (
 - `<id:outcomes>`: `ADD COLUMN "Client" ROLLUP('Project', 'Organization', 'show_original')`
 - `<id:outcomes>`: `ADD COLUMN "Service Lines" ROLLUP('Project', 'Service Lines', 'show_unique')`
 - `<id:agreements>`: `ADD COLUMN "Invoiced to Date" ROLLUP('Invoices', 'Billed Amount', 'sum')`
+- `<id:invoices>`: `ADD COLUMN "Missing Organization" FORMULA('empty(prop("Organization")) and prop("Status") != "Void"') COMMENT 'Data-quality flag. Notion can''t make a relation required; an invoice without an Organization drops out of client revenue.'`
 
 ## Step 5 — dependency level 3 (formulas and rollups)
 
 - `<id:organizations>`: `ADD COLUMN "Weighted Pipeline" ROLLUP('Opportunities', 'Open Value', 'sum')`
 - `<id:projects>`: `ADD COLUMN "Collected Value" FORMULA('prop("Collected")') COMMENT 'Formula copy of the Collected rollup. Notion cannot roll up a rollup, so Service Offerings roll up this instead.'`
 - `<id:services>`: `ADD COLUMN "Evidence Maturity" FORMULA('ifs(prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 2 and prop("Case Studies") >= 1 and not empty(prop("Indicative Deliverables")) and not empty(prop("Starting Price")), "Productized", prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 1 and not empty(prop("Indicative Deliverables")), "Standardized", prop("Projects Delivered") >= 2 and prop("Methodologies") >= 1, "Repeatable", prop("Projects Delivered") >= 1, "Custom", "Emerging")') COMMENT 'Highest stage the linked evidence supports (gates in docs/08).'`
-- `<id:services>`: `ADD COLUMN "Weighted Pipeline" ROLLUP('Opportunities', 'Open Value', 'sum')`
+- `<id:services>`: `ADD COLUMN "Attributed Pipeline" ROLLUP('Opportunities', 'Open Value', 'sum')`
 
 ## Step 6 — dependency level 4 (formulas and rollups)
 
 - `<id:services>`: `ADD COLUMN "Maturity Check" FORMULA('if(empty(prop("Current Maturity")), "Not Assessed", if(ifs(prop("Current Maturity") == "Emerging", 1, prop("Current Maturity") == "Custom", 2, prop("Current Maturity") == "Repeatable", 3, prop("Current Maturity") == "Standardized", 4, 5) <= ifs(prop("Evidence Maturity") == "Emerging", 1, prop("Evidence Maturity") == "Custom", 2, prop("Evidence Maturity") == "Repeatable", 3, prop("Evidence Maturity") == "Standardized", 4, 5), "Supported", if(prop("Current Maturity") == "Standardized" or prop("Current Maturity") == "Productized", "Blocked: Insufficient Evidence", "Unverified")))') COMMENT 'Blocked = Standardized/Productized claimed without evidence.'`
-- `<id:services>`: `ADD COLUMN "Revenue Collected" ROLLUP('Projects', 'Collected Value', 'sum')`
+- `<id:services>`: `ADD COLUMN "Attributed Revenue" ROLLUP('Projects', 'Collected Value', 'sum')`

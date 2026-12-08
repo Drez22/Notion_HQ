@@ -85,6 +85,7 @@ area_pages:
       - {source: invoices, name: Collected by Month, type: chart, configure: 'FILTER "Status" = "Paid"; GROUP BY "Paid Date"; CHART column AGGREGATE sum ON "Amount"'}
       - {source: organizations, name: Revenue by Client, type: table, configure: 'FILTER "Relationship" CONTAINS "Client"; SORT BY "Lifetime Revenue" DESC; SHOW "Name", "Lifetime Revenue", "Weighted Pipeline", "Active Projects"'}
       - {source: agreements, name: Active Agreements, type: table, configure: 'FILTER "Status" = "Active"; SORT BY "End Date" ASC; SHOW "Name", "Organization", "Agreement Type", "Contract Value", "Invoiced to Date", "End Date"'}
+      - {source: invoices, name: Invoices Missing Organization, type: table, configure: 'FILTER "Organization" IS EMPTY; FILTER "Status" != "Void"; SORT BY "Issue Date" DESC; SHOW "Invoice Number", "Status", "Amount", "Issue Date", "Project"'}
 
   marketing:
     title: Marketing & Brand
@@ -108,7 +109,7 @@ area_pages:
     views:
       - {source: goals, name: Goal Tree, type: table, configure: 'FILTER "Status" != "Complete"; GROUP BY "Level"; SHOW "Name", "Period", "Health", "Progress", "Current", "Target", "Owner"'}
       - {source: services, name: Productization Pipeline, type: board, configure: 'FILTER "Commercial Availability" != "Retired"; GROUP BY "Current Maturity"; SHOW "Service Line", "Strategic Priority", "Maturity Check"'}
-      - {source: services, name: Maturity Evidence, type: table, configure: 'SORT BY "Projects Delivered" DESC; SHOW "Name", "Service Line", "Current Maturity", "Evidence Maturity", "Maturity Check", "Projects Delivered", "Methodologies", "Reusable Assets", "Case Studies", "Revenue Collected", "Weighted Pipeline"'}
+      - {source: services, name: Maturity Evidence, type: table, configure: 'SORT BY "Projects Delivered" DESC; SHOW "Name", "Service Line", "Current Maturity", "Evidence Maturity", "Maturity Check", "Projects Delivered", "Methodologies", "Reusable Assets", "Case Studies", "Attributed Revenue", "Attributed Pipeline"'}
       - {source: projects, name: Strategic Initiatives, type: table, configure: 'FILTER "Project Type" = "Internal Initiative"; FILTER "Status" != "Complete"; SHOW "Name", "Status", "Health", "Goals", "Owner"'}
 
   knowledge-hub:

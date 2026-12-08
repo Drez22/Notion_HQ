@@ -22,6 +22,9 @@ SCHEMA = ROOT / "schema" / "databases.yaml"
 VIEWS = ROOT / "schema" / "views.yaml"
 SEED_SERVICES = ROOT / "schema" / "seed" / "services.yaml"
 LAYOUTS = ROOT / "schema" / "layouts.yaml"
+TEMPLATES = ROOT / "schema" / "templates.yaml"
+SEED_KNOWLEDGE = ROOT / "schema" / "seed" / "knowledge.yaml"
+INGEST = ROOT / "schema" / "ingest.yaml"
 
 import re
 
@@ -140,6 +143,12 @@ def validate(schema, views) -> list[str]:
                 errors.append(f"{key}.{ru['name']}: {target} has no {ru['target_property']}")
             if ru["function"] not in ROLLUP_FUNCS:
                 errors.append(f"{key}.{ru['name']}: unknown function {ru['function']}")
+    # Service-level money rollups are attribution, not allocation: a project
+    # delivering several offerings counts in full under each. Name them
+    # "Attributed ..." so nobody sums them across offerings.
+    for ru in dbs.get("services", {}).get("rollups", []):
+        if re.search(r"Revenue|Pipeline|Collected|Invoiced", ru["name"]) and not ru["name"].startswith("Attributed "):
+            errors.append(f"services.{ru['name']}: service revenue is attribution; name it 'Attributed ...'")
     # formulas: every prop("X") exists; formulas reading rollups (or other
     # after_rollups formulas) must be flagged after_rollups so the DDL plan
     # creates them after the rollups exist.
@@ -196,6 +205,9 @@ def validate(schema, views) -> list[str]:
             check_view(v["source"], v, f"area_pages.{page_key}.{v['name']}")
     errors += validate_service_seed(schema)
     errors += validate_layouts(schema)
+    errors += validate_templates(schema)
+    errors += validate_knowledge_seed(schema)
+    errors += validate_ingest_config(schema)
     if not errors and SERVICE_TEMPLATE.exists():
         try:
             render_service_page(None)
@@ -515,6 +527,342 @@ def seed_payload(schema) -> dict:
             "rows": rows}
 
 
+def title_prop(schema, key) -> str:
+    return next(p["name"] for p in own_props(schema, key) if p["type"] == "title")
+
+
+def prop_options(prop) -> set:
+    return {o["name"] if isinstance(o, dict) else o for o in prop.get("options", [])}
+
+
+def check_values(schema, key, values: dict, where: str) -> list[str]:
+    """Property names exist and select/multi-select/status values are valid options."""
+    errors = []
+    props = {p["name"]: p for p in own_props(schema, key)}
+    for name, val in values.items():
+        p = props.get(name)
+        if not p:
+            errors.append(f"{where}: unknown property '{name}' on {key}")
+            continue
+        t = p["type"]
+        vals = val if isinstance(val, list) else [val]
+        if t in ("select", "status") and isinstance(val, list):
+            errors.append(f"{where}.{name}: single value expected")
+        if t == "multi_select" and not isinstance(val, list):
+            errors.append(f"{where}.{name}: list expected")
+        if t in ("select", "multi_select", "status"):
+            bad = [v for v in vals if v not in prop_options(p)]
+            if bad:
+                errors.append(f"{where}.{name}: invalid option(s) {bad}")
+        if t in ("formula", "rollup", "created_time", "last_edited_time", "unique_id"):
+            errors.append(f"{where}.{name}: computed property can't be set")
+    return errors
+
+
+KNOWLEDGE_SEED_FIELDS = {"knowledge_type": "Knowledge Type", "operating_area": "Operating Area",
+                         "review_cycle": "Review Cycle", "confidentiality": "Confidentiality",
+                         "summary": "Summary"}
+AWAITING = ('<callout icon="⏳" color="gray_bg">**Awaiting context ingestion — no content yet.** '
+            'This page has no approved content. Do not treat it as authoritative and do not fill it '
+            'by inference; it is populated from structured seed files (docs/09).</callout>')
+
+
+def knowledge_body(p: dict) -> str:
+    if "body" in p:
+        return p["body"]
+    note = f"\n{p['note']}" if p.get("note") else ""
+    return AWAITING + note + "\n" + "\n".join(
+        f"## {h}\n<span color=\"gray\">Awaiting context ingestion.</span>" for h in p["sections"])
+
+
+def knowledge_payload(today: str) -> dict:
+    """Canonical Knowledge pages. Upsert key = Title. Pages with approved
+    content (summary + body, no sections) are Published; the rest are Draft
+    stubs. Deferred pages (Restricted placement) are listed, not created."""
+    rows, deferred = [], []
+    for p in yaml.safe_load(SEED_KNOWLEDGE.read_text())["pages"]:
+        if p.get("defer"):
+            deferred.append({"title": p["title"], "reason": p["defer"]})
+            continue
+        props = {"Title": p["title"], "Is Canonical": "__YES__" if p.get("is_canonical") else "__NO__",
+                 "Source": "Manual"}
+        props.update({prop: p[k] for k, prop in KNOWLEDGE_SEED_FIELDS.items() if p.get(k)})
+        approved = bool(p.get("summary")) and "sections" not in p and "body" in p
+        props["Status"] = "Published" if approved else "Draft"
+        if approved:
+            props["date:Last Reviewed:start"] = today
+        rows.append({"key": p["title"], "properties": props, "content": knowledge_body(p)})
+    return {"data_source": "knowledge", "upsert_key": "Title", "rows": rows, "deferred": deferred}
+
+
+def validate_knowledge_seed(schema) -> list[str]:
+    if not SEED_KNOWLEDGE.exists():
+        return []
+    errors, seen = [], set()
+    for p in yaml.safe_load(SEED_KNOWLEDGE.read_text())["pages"]:
+        where = f"seed.knowledge.{p.get('title')}"
+        if p["title"] in seen:
+            errors.append(f"{where}: duplicate title (breaks upsert)")
+        seen.add(p["title"])
+        if p.get("confidentiality") == "Restricted" and not p.get("defer"):
+            errors.append(f"{where}: Restricted pages belong under System › Restricted, not the Knowledge Base")
+        if not p.get("defer") and not ("body" in p or p.get("sections")):
+            errors.append(f"{where}: needs a body or section headings")
+        vals = {prop: p[k] for k, prop in KNOWLEDGE_SEED_FIELDS.items() if p.get(k)}
+        errors += check_values(schema, "knowledge", vals, where)
+    return errors
+
+
+# ───────────────────────────── Context ingestion (docs/09) ─────────────────
+COMPUTED = {"formula", "rollup", "unique_id", "created_time", "last_edited_time"}
+SECRET_RE = re.compile(r"(?i)(password\s*[:=]|passwd|api[_ -]?key\s*[:=]|secret\s*[:=]|token\s*[:=]|"
+                       r"\bsk-[A-Za-z0-9]{16,}|\bghp_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{16}\b|-----BEGIN [A-Z ]*PRIVATE KEY)")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def load_ingest_config() -> dict:
+    return yaml.safe_load(INGEST.read_text())
+
+
+def ingest_props(schema, key) -> dict:
+    """name -> (type, prop-or-relation-target) for everything on a database."""
+    out = {p["name"]: (p["type"], p) for p in own_props(schema, key)}
+    for name, target, _, _ in relation_props(schema)[key]:
+        out[name] = ("relation", target)
+    for ru in schema["databases"][key].get("rollups", []):
+        out[ru["name"]] = ("rollup", ru)
+    return out
+
+
+def record_key(rec: dict, key_props: list[str]) -> tuple:
+    return tuple(tuple(v) if isinstance(v := rec.get(k), list) else v for k in key_props)
+
+
+def _empty(v) -> bool:
+    return v is None or v == "" or v == []
+
+
+def ingest_validate(schema, files: dict[str, list[dict]], existing: dict[str, list[str]] | None = None,
+                    cfg: dict | None = None) -> list[str]:
+    """Validate ingestion files before anything is written to Notion.
+
+    files:    {db_key: [record, ...]}  (records are {property: value}, plus optional `_body`)
+    existing: {db_key: [title, ...]}   titles already in Notion, for relation resolution
+    """
+    import datetime
+    cfg = cfg or load_ingest_config()
+    existing = existing or {}
+    approved_services = {o["name"] for o in yaml.safe_load(SEED_SERVICES.read_text())["offerings"]}
+    errors = []
+    # Titles available for relation resolution: ingest records + existing rows.
+    titles: dict[str, list[str]] = {k: list(existing.get(k, [])) for k in schema["databases"]}
+    titles["services"] = sorted(set(titles["services"]) | approved_services)
+    for db, recs in files.items():
+        if db in schema["databases"]:
+            t = title_prop(schema, db)
+            titles[db] += [r[t] for r in recs if isinstance(r.get(t), str)]
+    placeholders = {str(x).lower() for x in cfg["placeholder_values"]}
+
+    for db, recs in files.items():
+        if db not in schema["databases"] or db not in cfg["databases"]:
+            errors.append(f"ingest: unknown database '{db}'")
+            continue
+        rules, props = cfg["databases"][db], ingest_props(schema, db)
+        seen = {}
+        for i, rec in enumerate(recs):
+            where = f"{db}[{i}] {rec.get(title_prop(schema, db), '?')!s}"
+            for name, val in rec.items():
+                if name == "_body":
+                    if isinstance(val, str) and SECRET_RE.search(val):
+                        errors.append(f"{where}._body: looks like a credential; never store secrets")
+                    continue
+                if name not in props:
+                    errors.append(f"{where}: unknown property '{name}'")
+                    continue
+                t, meta = props[name]
+                if t in COMPUTED:
+                    errors.append(f"{where}.{name}: computed property can't be set")
+                    continue
+                if t == "people":
+                    errors.append(f"{where}.{name}: people properties are set in Notion, not by ingestion")
+                    continue
+                if _empty(val):
+                    errors.append(f"{where}.{name}: empty value; leave the field out when unknown")
+                    continue
+                for v in (val if isinstance(val, list) else [val]):
+                    if isinstance(v, str) and v.strip().lower() in placeholders:
+                        errors.append(f"{where}.{name}: placeholder '{v}'; leave the field out when unknown")
+                    if isinstance(v, str) and SECRET_RE.search(v):
+                        errors.append(f"{where}.{name}: looks like a credential; never store secrets")
+                if t in ("select", "status"):
+                    if isinstance(val, list):
+                        errors.append(f"{where}.{name}: single value expected")
+                    elif val not in prop_options(meta):
+                        errors.append(f"{where}.{name}: invalid option '{val}'")
+                elif t == "multi_select":
+                    if not isinstance(val, list):
+                        errors.append(f"{where}.{name}: list expected")
+                    else:
+                        bad = [v for v in val if v not in prop_options(meta)]
+                        if bad:
+                            errors.append(f"{where}.{name}: invalid option(s) {bad}")
+                elif t == "number" and (isinstance(val, bool) or not isinstance(val, (int, float))):
+                    errors.append(f"{where}.{name}: number expected (no currency symbols or commas)")
+                elif t == "checkbox" and not isinstance(val, bool):
+                    errors.append(f"{where}.{name}: true/false expected")
+                elif t == "date" and not (isinstance(val, datetime.date) or (isinstance(val, str) and DATE_RE.match(val))):
+                    errors.append(f"{where}.{name}: date must be YYYY-MM-DD")
+                elif t == "url" and not (isinstance(val, str) and val.startswith(("http://", "https://"))):
+                    errors.append(f"{where}.{name}: URL must start with http(s)://")
+                elif t == "email" and not (isinstance(val, str) and "@" in val):
+                    errors.append(f"{where}.{name}: invalid email")
+                elif t in ("title", "rich_text", "phone_number") and not isinstance(val, str):
+                    errors.append(f"{where}.{name}: text expected")
+                elif t == "relation":
+                    if not isinstance(val, list) or not all(isinstance(v, str) for v in val):
+                        errors.append(f"{where}.{name}: list of record titles expected")
+                        continue
+                    for ref in val:
+                        n = titles[meta].count(ref)
+                        if n == 0:
+                            errors.append(f"{where}.{name}: unresolved reference '{ref}' in {meta}")
+                        elif n > 1:
+                            errors.append(f"{where}.{name}: ambiguous reference '{ref}' ({n} records in {meta})")
+            for name in rules["required"]:
+                if _empty(rec.get(name)):
+                    errors.append(f"{where}: missing required '{name}'")
+            for cond in rules.get("required_when", []):
+                if all(rec.get(k) == v for k, v in cond["if"].items()):
+                    for name in cond["then"]:
+                        if _empty(rec.get(name)) or rec.get(name) is False:
+                            errors.append(f"{where}: '{name}' required when {cond['if']}")
+            if rules.get("restricted") and rec.get("Confidentiality", "Restricted") != "Restricted":
+                errors.append(f"{where}: {db} records are Restricted; Confidentiality must be Restricted")
+            if rules.get("closed_set") and rec.get("Name") not in approved_services:
+                errors.append(f"{where}: not an approved service offering; the catalog is closed")
+            k = record_key(rec, rules["upsert_key"])
+            if k in seen:
+                errors.append(f"{where}: duplicate upsert key {k} (also record {seen[k]})")
+            seen.setdefault(k, i)
+    return errors
+
+
+def validate_ingest_config(schema, cfg=None) -> list[str]:
+    if cfg is None and not INGEST.exists():
+        return []
+    cfg = cfg or load_ingest_config()
+    errors = []
+    missing = set(schema["databases"]) - set(cfg["databases"])
+    if missing:
+        errors.append(f"ingest.yaml: no rules for {sorted(missing)}")
+    for db, rules in cfg["databases"].items():
+        if db not in schema["databases"]:
+            errors.append(f"ingest.{db}: unknown database")
+            continue
+        props = ingest_props(schema, db)
+        names = set(rules["upsert_key"]) | set(rules["required"])
+        names |= {k for c in rules.get("required_when", []) for k in [*c["if"], *c["then"]]}
+        for n in sorted(names):
+            if n not in props:
+                errors.append(f"ingest.{db}: unknown property '{n}'")
+            elif props[n][0] in COMPUTED:
+                errors.append(f"ingest.{db}: '{n}' is computed and can't be required")
+        if title_prop(schema, db) not in rules["upsert_key"]:
+            errors.append(f"ingest.{db}: upsert key must include the title")
+    return errors
+
+
+def load_ingest_dir(path: Path) -> dict[str, list[dict]]:
+    files: dict[str, list[dict]] = {}
+    for f in sorted(path.glob("*.y*ml")):
+        doc = yaml.safe_load(f.read_text()) or {}
+        files.setdefault(doc.get("database", f"?{f.name}"), []).extend(doc.get("records", []))
+    return files
+
+
+def render_ingest_spec(schema) -> str:
+    cfg = load_ingest_config()
+    rels = relation_props(schema)
+    head = (ROOT / "templates" / "ingest-spec-intro.md").read_text()
+    out = [head.rstrip(), "", "## Per-database reference", "",
+           "Generated from `schema/databases.yaml` and `schema/ingest.yaml`. "
+           "**R** = required. Computed and people properties are not listed: they can't be ingested.", ""]
+    for db, rules in sorted(cfg["databases"].items(), key=lambda kv: kv[1]["order"]):
+        d = schema["databases"][db]
+        out += [f"### {rules['order']}. {d['title']} — `database: {db}`", ""]
+        out.append(f"**Upsert key:** {' + '.join(f'`{k}`' for k in rules['upsert_key'])}  ")
+        flags = []
+        if rules.get("restricted"):
+            flags.append("Restricted: `Confidentiality` is forced to Restricted")
+        if rules.get("closed_set"):
+            flags.append("closed set: updates the 20 approved offerings only")
+        for c in rules.get("required_when", []):
+            cond = ", ".join(f"`{k}` = {v}" for k, v in c["if"].items())
+            flags.append(f"when {cond}: {', '.join(f'`{x}`' for x in c['then'])} required")
+        if flags:
+            out.append("**Rules:** " + "; ".join(flags) + "  ")
+        if rules.get("note"):
+            out.append(f"**Note:** {rules['note']}  ")
+        out += ["", "| Property | Type | R | Accepted values |", "|---|---|---|---|"]
+        for p in own_props(schema, db):
+            if p["type"] in COMPUTED or p["type"] == "people":
+                continue
+            t = {"rich_text": "text", "multi_select": "list", "phone_number": "text"}.get(p["type"], p["type"])
+            if p["type"] in ("select", "status", "multi_select"):
+                vals = " · ".join(o["name"] if isinstance(o, dict) else o for o in p.get("options", []))
+            else:
+                vals = {"date": "YYYY-MM-DD", "number": "plain number", "checkbox": "true / false",
+                        "url": "https://…", "email": "name@domain"}.get(p["type"], "")
+            req = "R" if p["name"] in rules["required"] else ""
+            out.append(f"| {p['name']} | {t} | {req} | {vals} |")
+        for name, target, _, _ in rels[db]:
+            req = "R" if name in rules["required"] else ""
+            out.append(f"| {name} | relation | {req} | titles in `{target}` |")
+        out.append("")
+    return "\n".join(out) + "\n"
+
+
+def load_templates() -> list[dict]:
+    return yaml.safe_load(TEMPLATES.read_text())["templates"] if TEMPLATES.exists() else []
+
+
+def template_body(t: dict) -> str:
+    if "body_file" in t:
+        return render_service_page(None) if t["body_file"].endswith("service-offering.md") \
+            else (ROOT / t["body_file"]).read_text()
+    return t["body"]
+
+
+def validate_templates(schema, templates=None) -> list[str]:
+    templates = load_templates() if templates is None else templates
+    errors, seen = [], set()
+    for t in templates:
+        where = f"templates.{t.get('db')}.{t.get('name')}"
+        if t.get("db") not in schema["databases"]:
+            errors.append(f"{where}: unknown database")
+            continue
+        if (t["db"], t["name"]) in seen:
+            errors.append(f"{where}: duplicate template (breaks idempotent upsert)")
+        seen.add((t["db"], t["name"]))
+        if ("body" in t) == ("body_file" in t):
+            errors.append(f"{where}: needs exactly one of body / body_file")
+        elif "body_file" in t and not (ROOT / t["body_file"]).exists():
+            errors.append(f"{where}: missing {t['body_file']}")
+        errors += check_values(schema, t["db"], t.get("properties", {}), where)
+    return errors
+
+
+def template_payloads(schema) -> dict:
+    """create_pages payloads grouped by database; upsert key = (db, name)."""
+    out = {}
+    for t in load_templates():
+        props = {title_prop(schema, t["db"]): t["name"]}
+        props.update(t.get("properties", {}))
+        out.setdefault(t["db"], []).append(
+            {"as_template": True, "properties": props, "content": template_body(t)})
+    return out
+
+
 def plan_upsert(rows: list[dict], existing: dict[str, list[str]], key: str = "Name") -> dict:
     """Idempotent record plan. `existing` maps title -> page IDs already in the
     data source (from query_data_sources). Notion does not enforce unique
@@ -621,6 +969,29 @@ def main():
         out = ROOT / "build" / "seed"; out.mkdir(parents=True, exist_ok=True)
         (out / "services.json").write_text(json.dumps(seed_payload(schema), indent=2, ensure_ascii=False))
         print("wrote build/seed/services.json")
+    elif cmd == "knowledge":
+        import json, datetime
+        out = ROOT / "build" / "seed"; out.mkdir(parents=True, exist_ok=True)
+        today = sys.argv[2] if len(sys.argv) > 2 else datetime.date.today().isoformat()
+        (out / "knowledge.json").write_text(json.dumps(knowledge_payload(today), indent=2, ensure_ascii=False))
+        print("wrote build/seed/knowledge.json")
+    elif cmd == "ingest-spec":
+        (ROOT / "docs" / "09-context-ingestion-spec.md").write_text(render_ingest_spec(schema))
+        print("wrote docs/09-context-ingestion-spec.md")
+    elif cmd == "ingest-validate":
+        import json
+        path = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "ingest"
+        existing = json.loads(Path(sys.argv[3]).read_text()) if len(sys.argv) > 3 else None
+        files = load_ingest_dir(path)
+        errs = ingest_validate(schema, files, existing)
+        n = sum(len(v) for v in files.values())
+        if errs:
+            print(f"{len(errs)} problem(s) in {n} records:\n  " + "\n  ".join(errs))
+            sys.exit(1)
+        print(f"OK: {n} records in {len(files)} databases ready to load")
+    elif cmd == "templates":
+        import json
+        print(json.dumps(template_payloads(schema), ensure_ascii=False))
     elif cmd == "layout":
         import json
         print(json.dumps(layout_json(sys.argv[2]), separators=(",", ":")))

@@ -80,8 +80,8 @@ Opportunities and Projects relate to **multiple Service Offerings** (many-to-man
 | Reusable Assets | Published Reusable Asset pages | `Knowledge.Is Reusable Asset` |
 | Case Studies | Published, client-approved case studies | `Content.Is Case Study` |
 | Outcomes Documented | Linked Outcomes | — |
-| Revenue Collected | Sum of collected invoices across delivered projects | `Projects.Collected Value` (attribution: not additive across services) |
-| Weighted Pipeline | Weighted open opportunity value (Won/Lost excluded) | `Opportunities.Open Value` |
+| Attributed Revenue | Collected on projects that delivered this offering | `Projects.Collected Value` (attribution: not additive across services) |
+| Attributed Pipeline | Weighted open value of deals that include this offering (Won/Lost excluded). Not additive across offerings | `Opportunities.Open Value` |
 
 ## Property evaluation (requested → implemented)
 
@@ -107,7 +107,7 @@ Relation names follow the workspace convention of naming the target database (`P
 ## Relationship graph for an offering
 
 ```
-                    ┌──────────── Opportunities (demand: Weighted Pipeline)
+                    ┌──────────── Opportunities (demand: Attributed Pipeline)
                     │
 Service Offering ───┼──────────── Projects (Is Delivered, Reuse Notes) ──► Outcomes ──► Content (case studies)
  (Service Line,     │                                                       ▲

@@ -17,11 +17,12 @@ Version-controlled design for the Drezdan Analytics company operating system in 
 | `docs/06-simplification-review.md` | What we simplified and what else could be cut |
 | `docs/07-conventions-and-governance.md` | Naming, metadata, confidentiality, access, agent contract |
 | `docs/08-service-taxonomy.md` | Service lines vs offerings vs industries vs engagement models; productization model |
+| `docs/09-context-ingestion-spec.md` | Seed file format, required properties, accepted values, upsert keys, relationship resolution (generated) |
 | `schema/databases.yaml` | **Source of truth** for the data model |
 | `schema/views.yaml` | View and area-page definitions (Notion view DSL) |
 | `schema/seed/*.yaml` | Seed data: 20 service offerings (approved), canonical knowledge pages |
 | `templates/service-offering.md` | Living service page structure (database template + seeded page bodies) |
-| `scripts/schema_tool.py` | `validate` (schema, views, formulas, seed rules) · `render` · `ddl` |
+| `scripts/schema_tool.py` | `validate` (schema, views, formulas, seed, templates, ingest rules) · `render` · `ddl` · `seed` · `knowledge` · `templates` · `ingest-spec` · `ingest-validate <dir>` |
 | `tests/test_validation.py` | Proves the validation rules (incl. the maturity evidence gate) |
 | `registry/notion_ids.json` | Logical key → Notion ID map (empty until build) |
 | `build/ddl-plan.md` | Generated, ordered DDL for the build |

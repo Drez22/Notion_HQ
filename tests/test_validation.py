@@ -108,12 +108,12 @@ check("formula reference to unknown property rejected",
       st.validate(s3, views), "unknown property 'Nope'")
 
 s4 = copy.deepcopy(schema)
-next(r for r in s4["databases"]["services"]["rollups"] if r["name"] == "Revenue Collected")["target_property"] = "Collected"
+next(r for r in s4["databases"]["services"]["rollups"] if r["name"] == "Attributed Revenue")["target_property"] = "Collected"
 check("rollup of a rollup rejected", st.validate(s4, views), "roll up a formula copy")
 
 lv = st.build_levels(schema)
 check("formula copy builds after its rollup, service rollup after the copy",
-      [] if lv[("projects", "Collected")] < lv[("projects", "Collected Value")] < lv[("services", "Revenue Collected")]
+      [] if lv[("projects", "Collected")] < lv[("projects", "Collected Value")] < lv[("services", "Attributed Revenue")]
       else [f"levels {lv}"])
 
 # ── page layouts ──
@@ -134,6 +134,11 @@ check("layout json hides view relations in last section",
 v1 = copy.deepcopy(views)
 v1["area_pages"]["delivery"]["views"][0]["configure"] = 'FILTER "Is Done" = TRUE'
 v1["area_pages"]["delivery"]["views"][0]["source"] = "tasks"
+s5 = copy.deepcopy(schema)
+next(r for r in s5["databases"]["services"]["rollups"] if r["name"] == "Attributed Revenue")["name"] = "Revenue Collected"
+check("service revenue rollup must be named Attributed", st.validate(s5, views), "name it 'Attributed ...'")
+check("invoices flag a missing Organization",
+      [] if any(p["name"] == "Missing Organization" for p in st.own_props(schema, "invoices")) else ["missing"])
 check("view filter on a formula rejected", st.validate(schema, v1), "filters on formula 'Is Done'")
 v2 = copy.deepcopy(views)
 w = v2["area_pages"]["executive-dashboard"]["widgets"]
@@ -153,5 +158,64 @@ check("duplicate existing titles are a conflict, never written",
       [] if p3["conflict"][0]["key"] == "A" and all(r["Name"] != "A" for r in p3["create"]) else [p3])
 p4 = st.plan_upsert(rows + [{"Name": "A"}], {})
 check("duplicate input rows are a conflict", [] if len(p4["create"]) == 3 and p4["conflict"] else [p4])
+
+# ── knowledge seed ──
+kp = st.knowledge_payload("2026-12-08")
+check("knowledge seed: only approved pages are Published",
+      [] if [r["key"] for r in kp["rows"] if r["properties"]["Status"] == "Published"] == ["Company Overview"] else [kp["rows"]])
+check("knowledge seed: Restricted pricing page is deferred, not put in the Knowledge Base",
+      [] if [d["title"] for d in kp["deferred"]] == ["Pricing & Commercial Policy"] else [kp["deferred"]])
+stubs = {p["title"] for p in yaml.safe_load(st.SEED_KNOWLEDGE.read_text())["pages"] if p.get("sections")}
+check("knowledge seed: stubs without approved content say they await ingestion",
+      [r["key"] for r in kp["rows"] if r["key"] in stubs
+       and ("Awaiting context ingestion" not in r["content"] or r["properties"]["Status"] != "Draft")])
+
+# ── context ingestion validator (docs/09) ──
+cfg = st.load_ingest_config()
+check("ingest config is valid", st.validate_ingest_config(schema, cfg))
+org = {"Name": "Org A", "Relationship": ["Client"]}
+inv = {"Invoice Number": "INV-1", "Organization": ["Org A"], "Amount": 1000, "Issue Date": "2026-03-01", "Status": "Sent"}
+check("valid ingest files pass", st.ingest_validate(schema, {"organizations": [org], "invoices": [inv]}, cfg=cfg))
+check("ingest: invoice without Organization rejected",
+      st.ingest_validate(schema, {"invoices": [{k: v for k, v in inv.items() if k != "Organization"}]}, cfg=cfg),
+      "missing required 'Organization'")
+check("ingest: unknown option rejected",
+      st.ingest_validate(schema, {"organizations": [{**org, "Relationship": ["Customer"]}]}, cfg=cfg),
+      "invalid option(s) ['Customer']")
+check("ingest: unresolved relation reported",
+      st.ingest_validate(schema, {"invoices": [{**inv, "Organization": ["Nobody Inc"]}]}, cfg=cfg),
+      "unresolved reference 'Nobody Inc'")
+check("ingest: ambiguous relation reported",
+      st.ingest_validate(schema, {"invoices": [inv]}, existing={"organizations": ["Org A", "Org A"]}, cfg=cfg),
+      "ambiguous reference 'Org A'")
+check("ingest: computed property rejected",
+      st.ingest_validate(schema, {"invoices": [{**inv, "Organization": ["Org A"], "Billed Amount": 5}],
+                                  "organizations": [org]}, cfg=cfg),
+      "computed property can't be set")
+check("ingest: Attributed Revenue can't be ingested (no allocation)",
+      st.ingest_validate(schema, {"services": [{"Name": "Custom AI Agents & Assistants", "Attributed Revenue": 1}]}, cfg=cfg),
+      "computed property can't be set")
+check("ingest: duplicate upsert key is a conflict",
+      st.ingest_validate(schema, {"organizations": [org, dict(org)]}, cfg=cfg), "duplicate upsert key")
+check("ingest: placeholder values rejected",
+      st.ingest_validate(schema, {"organizations": [{**org, "Location": "TBD"}]}, cfg=cfg), "placeholder 'TBD'")
+check("ingest: credentials rejected",
+      st.ingest_validate(schema, {"organizations": [{**org, "_body": "admin password: hunter2"}]}, cfg=cfg),
+      "looks like a credential")
+check("ingest: restricted records can't be downgraded",
+      st.ingest_validate(schema, {"organizations": [org], "invoices": [{**inv, "Confidentiality": "Internal"}]}, cfg=cfg),
+      "Confidentiality must be Restricted")
+check("ingest: new service offerings rejected (closed catalog)",
+      st.ingest_validate(schema, {"services": [{"Name": "Blockchain Consulting"}]}, cfg=cfg), "not an approved service offering")
+check("ingest: client engagement project needs an Organization",
+      st.ingest_validate(schema, {"projects": [{"Name": "P", "Project Type": "Client Engagement", "Status": "Active"}]}, cfg=cfg),
+      "'Organization' required when")
+check("ingest: bad date and currency-formatted number rejected",
+      st.ingest_validate(schema, {"organizations": [org], "invoices": [{**inv, "Amount": "$1,000", "Issue Date": "03/01/2026"}]}, cfg=cfg),
+      "number expected")
+check("ingest: people properties can't be ingested",
+      st.ingest_validate(schema, {"organizations": [{**org, "Owner": ["someone"]}]}, cfg=cfg), "people properties")
+c2 = copy.deepcopy(cfg); c2["databases"]["invoices"]["required"].append("Billed Amount")
+check("ingest config: computed property can't be required", st.validate_ingest_config(schema, c2), "is computed")
 
 sys.exit(1 if failures else 0)

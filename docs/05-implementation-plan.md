@@ -45,17 +45,29 @@ Database tabs, area-page linked views and the Executive Dashboard from `views.ya
 
 ## Phase 4 — Templates & seed content
 
-19 templates (03). Seed the 20 Service Offerings (`schema/seed/services.yaml`; upsert by Name). Then a **maturity assessment session** with you: set `Current Maturity` per offering, log past projects/assets where they exist, and check the *Maturity Gaps* view. Then seed canonical Knowledge pages (`schema/seed/knowledge.yaml`, starting with the Company Overview), and the Start Here / Agent Guide.
+20 templates (03, `schema/templates.yaml`). Seed the 20 Service Offerings (`schema/seed/services.yaml`; upsert by Name). Then a **maturity assessment session** with you: set `Current Maturity` per offering, log past projects/assets where they exist, and check the *Maturity Gaps* view. Then seed canonical Knowledge pages (`schema/seed/knowledge.yaml`, starting with the Company Overview), and the Start Here / Agent Guide.
+
+**Progress 2026-12-08:**
+- [x] 20 templates created (incl. new Invoice template).
+- [x] 20 approved Service Offerings seeded. `Current Maturity`, `Technical Capability` and `Starting Price` deliberately unset (Maturity Check = Not Assessed).
+- [x] 8 canonical Knowledge pages: Company Overview Published; Agent Guide and InfoSec policy Draft with system rules only; 5 Draft stubs marked "awaiting context ingestion". *Pricing & Commercial Policy* deferred: Restricted pages live under System › Restricted.
+- [x] Start Here links Company Overview, Agent Guide and InfoSec policy.
+- [x] Context ingestion spec (docs/09) and validator (`schema_tool.py ingest-validate`).
+- [ ] Maturity assessment session with you.
+- [ ] Populate Knowledge stubs and real records from the 2026 context files (docs/09).
+
 **Gate:** you create one real client, one opportunity and one project end-to-end using the templates.
 
 ## Phase 5 — Access controls & manual configuration (checklist, done in the UI)
 
 Restricted branch sharing, teamspace membership, "Collected by Month" charts grouped by Month (DSL can't set date granularity), default templates, recurring Weekly Review, automations (e.g. Opportunity → Won creates a Project), and sidebar favorites.
 
-- **Second-account check:** as a member without Restricted access, confirm Organization/Project rollups (Lifetime Revenue, Invoiced, Collected) don't reveal restricted invoice amounts. If they do, move those rollups off the shared databases.
-- Make **Organization required** on invoices (template pre-fill + weekly blank check); org-less invoices drop out of client revenue.
+- **Access gate (mandatory, blocks every invitation):** run the second-account check in `docs/07` § Access gate. No team member, contractor, guest or new integration is given access until it passes and the result is recorded as a Decision Record. Tracked as a P1 task in Tasks.
+- **Organization on invoices:** Notion can't make a relation required, so it is flagged instead. `Missing Organization` formula on every invoice, the *Invoices Missing Organization* view on Finance (empty = healthy), the Weekly Review template's Cash section, and the ingestion validator, which rejects invoice rows without an organization (docs/09).
 - Invoice and Agreement templates pre-set `Confidentiality = Restricted`.
 - After real data lands, glance at the Open Pipeline and Weighted Pipeline widget totals (not readable via MCP).
+
+**Gate:** the access gate has passed and is recorded. Until then the workspace stays founder-only.
 
 ## Phase 6 — Migration & operating rhythm
 

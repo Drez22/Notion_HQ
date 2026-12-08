@@ -1,0 +1,230 @@
+# Database templates (Phase 4). Source of truth for docs/03 § Database templates.
+#
+# - `properties` are pre-set values (exact Notion property names). Multi-select
+#   and relation values are lists.
+# - `body` is Notion-flavored Markdown. Headings are a fixed contract: agents
+#   parse pages by these headings, so rename only with a schema change.
+# - Gray text is guidance, not content. Templates never contain company facts.
+# - `body_file` loads the body from a file; {{placeholders}} in it are replaced
+#   with guidance text for the template and with seed values for seeded pages.
+# - Upsert key: (database, name). Re-running creates nothing that exists.
+
+version: 1.0
+
+templates:
+  - db: organizations
+    name: Client Account
+    properties: {Relationship: [Client], Status: Active, Confidentiality: Confidential, Source: Manual}
+    body: |
+      ## Overview
+      <span color="gray">Who they are, what they do, why they work with us. Keep the Summary property to 2-3 sentences.</span>
+      ## Stakeholders
+      <span color="gray">Link People records; note role and decision authority.</span>
+      ## Engagement History
+      <span color="gray">Projects and Opportunities show above. Add context the records don't capture.</span>
+      ## Data Handling & Constraints
+      <span color="gray">NDA and data-use constraints. Describe them; never store client data or credentials here. Mirror the key points in Data Handling Notes.</span>
+      ## Open Questions
+
+  - db: organizations
+    name: Prospect
+    properties: {Relationship: [Prospect], Confidentiality: Internal, Source: Manual}
+    body: |
+      ## Why Them
+      ## Pain Points
+      ## Decision Makers
+      <span color="gray">Link People records.</span>
+      ## Next Step
+      <span color="gray">When it becomes real, create an Opportunity linked to this organization.</span>
+
+  - db: opportunities
+    name: New Opportunity / Discovery
+    properties: {Stage: Lead, Source: Manual, Confidentiality: Confidential}
+    body: |
+      ## Problem
+      ## Desired Outcome
+      <span color="gray">How the client will measure success.</span>
+      ## Budget & Timing
+      ## Decision Process
+      ## Proposed Approach
+      <span color="gray">Link the Service Offerings being proposed. Use their Discovery Questions.</span>
+      ## Risks
+
+  - db: projects
+    name: Client Engagement
+    properties: {Project Type: Client Engagement, Status: Planning, Operating Area: Delivery, Confidentiality: Confidential}
+    body: |
+      ## Objectives
+      ## Scope / Out of Scope
+      <span color="gray">Contracted scope lives in the SOW (Agreement relation). Summarize here.</span>
+      ## Deliverables
+      ## Milestones
+      ## RAID (Risks, Assumptions, Issues, Decisions)
+      ## Stakeholders
+      ## Closeout & Lessons
+      <span color="gray">At close: set Status = Completed, link Outcomes, fill Reuse Notes, and add a Lesson Learned page if useful.</span>
+
+  - db: projects
+    name: Internal Initiative
+    properties: {Project Type: Internal Initiative, Status: Planning, Operating Area: Strategy, Confidentiality: Internal}
+    body: |
+      ## Why
+      <span color="gray">Link the Goal this initiative serves.</span>
+      ## Success Metric
+      ## Plan
+      ## Status Updates
+
+  - db: tasks
+    name: Standard Task
+    properties: {Status: To Do, Priority: P3 Normal, Confidentiality: Internal}
+    body: |
+      ## Definition of Done
+      ## Notes
+
+  - db: meetings
+    name: Client Meeting
+    properties: {Interaction Type: Client Meeting, Source: Meeting, Operating Area: Clients, Confidentiality: Confidential}
+    body: |
+      ## Agenda
+      ## Notes
+      ## Decisions
+      ## Action Items
+      <span color="gray">Create each action as a Task linked to this meeting (Action Items relation).</span>
+
+  - db: meetings
+    name: Weekly Review
+    properties: {Interaction Type: Weekly Review, Operating Area: Executive, Source: Meeting, Confidentiality: Internal}
+    body: |
+      ## Wins
+      ## Pipeline
+      <span color="gray">Executive Dashboard → Open Pipeline, Weighted Pipeline, Next Steps Due.</span>
+      ## Delivery Health
+      <span color="gray">Active Projects by Health; Blocked & Overdue tasks.</span>
+      ## Cash
+      <span color="gray">Outstanding Receivables and Overdue Invoices. Check Finance → Invoices Missing Organization is empty; fix any row before closing the review.</span>
+      ## Priorities Next Week
+
+  - db: meetings
+    name: Monthly / Quarterly Review
+    properties: {Interaction Type: Monthly Review, Operating Area: Executive, Source: Meeting, Confidentiality: Internal}
+    body: |
+      ## KPIs
+      ## Goals Progress
+      ## Lessons
+      ## Decisions
+      <span color="gray">Record significant decisions as Decision Records in the Knowledge Base.</span>
+      ## Next Period Focus
+
+  - db: knowledge
+    name: SOP
+    properties: {Knowledge Type: SOP, Status: Draft, Review Cycle: Semi-Annual, Operating Area: Operations & People, Confidentiality: Internal}
+    body: |
+      ## Purpose
+      ## Scope
+      ## Trigger
+      ## Steps
+      ## Tools
+      <span color="gray">Link tools; never record credentials. Point to the password manager entry instead.</span>
+      ## Owner
+      ## Change Log
+
+  - db: knowledge
+    name: Decision Record
+    properties: {Knowledge Type: Decision Record, Status: Draft, Review Cycle: None, Operating Area: Strategy, Confidentiality: Internal}
+    body: |
+      ## Context
+      ## Decision
+      ## Options Considered
+      ## Consequences
+      ## Status
+      <span color="gray">Proposed · Accepted · Superseded (link the superseding record via Supersedes).</span>
+
+  - db: knowledge
+    name: Technical Guide / Architecture
+    properties: {Knowledge Type: Technical Guide, Status: Draft, Review Cycle: Quarterly, Operating Area: Delivery, Confidentiality: Internal}
+    body: |
+      ## Summary
+      ## Context
+      ## Design
+      ## How-To
+      ## Gotchas
+      ## References
+
+  - db: knowledge
+    name: Lesson Learned
+    properties: {Knowledge Type: Lesson Learned, Status: Draft, Review Cycle: None, Operating Area: Delivery, Confidentiality: Internal}
+    body: |
+      ## What Happened
+      ## Why
+      ## What We Change
+      <span color="gray">Link the Project and, if it changes how an offering is delivered, the Service Offering.</span>
+
+  - db: knowledge
+    name: Reusable Asset
+    properties: {Knowledge Type: Reusable Asset, Status: Draft, Review Cycle: Quarterly, Operating Area: Delivery, Confidentiality: Internal}
+    body: |
+      ## What It Is
+      ## When To Use
+      ## How To Use
+      ## Dependencies
+      ## Projects Used In
+      ## Repository Link
+      <span color="gray">Set the Repository Link property. Never store credentials or client data. Counts as maturity evidence only once Published and linked to a Service Offering.</span>
+
+  - db: agreements
+    name: SOW
+    properties: {Agreement Type: SOW, Status: Draft, Confidentiality: Restricted}
+    body: |
+      ## Scope
+      ## Deliverables
+      ## Fees & Schedule
+      ## Assumptions
+      <span color="gray">The signed document stays in Drive / e-sign; set Document Link. Link Organization, Opportunity and Projects.</span>
+
+  - db: invoices
+    name: Invoice
+    properties: {Status: Draft, Confidentiality: Restricted}
+    body: |
+      <callout icon="⚠️" color="yellow_bg">Set **Organization** before sending. Invoices without one are flagged (Missing Organization) and drop out of client revenue.</callout>
+      ## Line Items
+      <span color="gray">Summary only. The invoice PDF is generated elsewhere; set Invoice File Link.</span>
+      ## Notes
+
+  - db: content
+    name: Case Study
+    properties: {Content Type: Case Study, Status: Idea, Campaign: Case Studies, Confidentiality: Confidential}
+    body: |
+      <callout icon="🔒" color="red_bg">Do not publish until the client has approved in writing and **Client Approved** is checked.</callout>
+      ## Client Context
+      ## Challenge
+      ## Approach
+      ## Results
+      <span color="gray">Link Outcomes; only those Approved for Public Use may be quoted.</span>
+      ## Quote
+      <span color="gray">Approval required.</span>
+
+  - db: goals
+    name: Key Result
+    properties: {Level: Key Result, Status: Not Started, Operating Area: Strategy, Confidentiality: Internal}
+    body: |
+      ## Metric definition
+      <span color="gray">Set Metric, Baseline and Target. Progress handles decreasing metrics.</span>
+      ## Data source
+      ## Check-ins
+
+  - db: services
+    name: Service Offering
+    properties: {Commercial Availability: In Development, Current Maturity: Emerging, Strategic Priority: Core, Review Cycle: Quarterly, Confidentiality: Internal}
+    body_file: templates/service-offering.md
+
+  - db: outcomes
+    name: Business Outcome
+    properties: {Evidence Level: Estimated, Source: Manual, Confidentiality: Confidential}
+    body: |
+      ## Context
+      ## Metric & Measurement Method
+      ## Before / After
+      <span color="gray">Mirror in the Before / After properties; set Quantified Value only when measurable.</span>
+      ## Client Quote
+      ## Consent Notes
+      <span color="gray">Check Approved for Public Use only with written client consent.</span>

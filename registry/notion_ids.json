@@ -309,6 +309,11 @@
       "title": "Active Agreements",
       "schema": "views.yaml v1.0"
     },
+    "view.finance.invoices-missing-organization": {
+      "id": "4305841b-2fb6-81d5-b620-000ccb02eae9",
+      "title": "Invoices Missing Organization",
+      "schema": "views.yaml v1.1"
+    },
     "view.marketing.content-pipeline": {
       "id": "4305841b-2fb6-8169-8b61-000cb8be995d",
       "title": "Content Pipeline",
@@ -378,6 +383,250 @@
       "id": "4305841b-2fb6-8178-b3d0-000cf0ccc542",
       "title": "Decision Log",
       "schema": "views.yaml v1.0"
+    },
+    "template.organizations.client-account": {
+      "id": "4305841b-2fb6-817b-b07b-d64a8ad59299",
+      "title": "Client Account",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.organizations.prospect": {
+      "id": "4305841b-2fb6-8101-a58f-d87d46c0971e",
+      "title": "Prospect",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.opportunities.new-opportunity-discovery": {
+      "id": "4305841b-2fb6-8157-a521-d517d7e601cc",
+      "title": "New Opportunity / Discovery",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.projects.client-engagement": {
+      "id": "4305841b-2fb6-81ad-8a9f-c5552be8214f",
+      "title": "Client Engagement",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.projects.internal-initiative": {
+      "id": "4305841b-2fb6-81fa-969f-c700d374d4e4",
+      "title": "Internal Initiative",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.tasks.standard-task": {
+      "id": "4305841b-2fb6-811c-a14e-ced0ab2a30b1",
+      "title": "Standard Task",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.meetings.client-meeting": {
+      "id": "4305841b-2fb6-81fb-8e3d-cb03b3ff155e",
+      "title": "Client Meeting",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.meetings.weekly-review": {
+      "id": "4305841b-2fb6-8178-b65e-e2e861c926dd",
+      "title": "Weekly Review",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.meetings.monthly-quarterly-review": {
+      "id": "4305841b-2fb6-8103-8bd1-da9d59c5ab5d",
+      "title": "Monthly / Quarterly Review",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.knowledge.sop": {
+      "id": "4305841b-2fb6-8172-925c-d8cfd6734511",
+      "title": "SOP",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.knowledge.decision-record": {
+      "id": "4305841b-2fb6-8194-9734-f2416d36c9d6",
+      "title": "Decision Record",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.knowledge.technical-guide-architecture": {
+      "id": "4305841b-2fb6-8157-a57e-f10e056afd40",
+      "title": "Technical Guide / Architecture",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.knowledge.lesson-learned": {
+      "id": "4305841b-2fb6-812f-89e0-dccc64eec01b",
+      "title": "Lesson Learned",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.knowledge.reusable-asset": {
+      "id": "4305841b-2fb6-8184-a1d9-cf659cf75d90",
+      "title": "Reusable Asset",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.agreements.sow": {
+      "id": "4305841b-2fb6-81d7-8dc3-c048bd7c649f",
+      "title": "SOW",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.invoices.invoice": {
+      "id": "4305841b-2fb6-8102-9d0b-c8011faf7add",
+      "title": "Invoice",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.content.case-study": {
+      "id": "4305841b-2fb6-81e5-b405-c1d68f9249e0",
+      "title": "Case Study",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.goals.key-result": {
+      "id": "4305841b-2fb6-8188-9cda-c15205aeb673",
+      "title": "Key Result",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.outcomes.business-outcome": {
+      "id": "4305841b-2fb6-81a0-8b4c-d133601300b3",
+      "title": "Business Outcome",
+      "schema": "templates.yaml v1.0"
+    },
+    "template.services.service-offering": {
+      "id": "4305841b-2fb6-81d1-b039-c89c7f3630b8",
+      "title": "Service Offering",
+      "schema": "templates.yaml v1.0"
+    },
+    "record.services.enterprise-ai-training-workshops": {
+      "id": "4305841b-2fb6-810c-8e3a-e5a988379466",
+      "title": "Enterprise AI Training & Workshops",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.custom-ai-agents-assistants": {
+      "id": "4305841b-2fb6-812c-ae72-ede954dc47d0",
+      "title": "Custom AI Agents & Assistants",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.custom-business-applications-decision-platforms": {
+      "id": "4305841b-2fb6-8144-a0b1-ebc6ecb7a97a",
+      "title": "Custom Business Applications & Decision Platforms",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.data-products-saas-development": {
+      "id": "4305841b-2fb6-818a-b204-e54d4231a342",
+      "title": "Data Products & SaaS Development",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.intelligent-workflow-automation": {
+      "id": "4305841b-2fb6-81f7-9e2d-ff9c4015aede",
+      "title": "Intelligent Workflow Automation",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.marketing-attribution-performance-analytics": {
+      "id": "4305841b-2fb6-8108-949f-c03c7987176b",
+      "title": "Marketing Attribution & Performance Analytics",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.ai-readiness-enablement": {
+      "id": "4305841b-2fb6-8126-b198-dfbaedb722b8",
+      "title": "AI Readiness & Enablement",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.intelligent-document-processing": {
+      "id": "4305841b-2fb6-816e-bcfc-cdb1481fb0a1",
+      "title": "Intelligent Document Processing",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.predictive-analytics-statistical-modeling": {
+      "id": "4305841b-2fb6-817c-b279-f28207951f88",
+      "title": "Predictive Analytics & Statistical Modeling",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.financial-operational-decision-modeling": {
+      "id": "4305841b-2fb6-819a-bc1f-ea786b047a89",
+      "title": "Financial & Operational Decision Modeling",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.data-modeling-semantic-layer-development": {
+      "id": "4305841b-2fb6-812b-abcb-cdcdf22bb11c",
+      "title": "Data Modeling & Semantic Layer Development",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.enterprise-data-governance-context-layers": {
+      "id": "4305841b-2fb6-8149-99e5-d1e52333cdae",
+      "title": "Enterprise Data Governance & Context Layers",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.data-pipeline-systems-integration": {
+      "id": "4305841b-2fb6-815d-8008-ef75a54afe36",
+      "title": "Data Pipeline & Systems Integration",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.loan-portfolio-lending-analytics": {
+      "id": "4305841b-2fb6-81c6-b51d-c1a4255bffa4",
+      "title": "Loan Portfolio & Lending Analytics",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.enterprise-reporting-business-intelligence": {
+      "id": "4305841b-2fb6-81e9-9683-d6dfcdec7bee",
+      "title": "Enterprise Reporting & Business Intelligence",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.modern-data-platform-implementation": {
+      "id": "4305841b-2fb6-817f-b5dd-c550091df5ec",
+      "title": "Modern Data Platform Implementation",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.business-discovery-solution-design": {
+      "id": "4305841b-2fb6-8181-be78-e67405681987",
+      "title": "Business Discovery & Solution Design",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.technology-architecture-assessment": {
+      "id": "4305841b-2fb6-81b2-bab5-c205839c292b",
+      "title": "Technology & Architecture Assessment",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.enterprise-data-ai-strategy": {
+      "id": "4305841b-2fb6-81d7-9867-cd54aeb8c4bc",
+      "title": "Enterprise Data & AI Strategy",
+      "schema": "seed/services.yaml"
+    },
+    "record.services.fractional-data-ai-leadership": {
+      "id": "4305841b-2fb6-81e0-9b50-c21851812175",
+      "title": "Fractional Data & AI Leadership",
+      "schema": "seed/services.yaml"
+    },
+    "record.knowledge.company-overview": {
+      "id": "4305841b-2fb6-81ed-bd11-d8aeb884f1b6",
+      "title": "Company Overview",
+      "schema": "seed/knowledge.yaml"
+    },
+    "record.knowledge.ideal-client-profile-buyer-personas": {
+      "id": "4305841b-2fb6-814d-97dc-d62e7adebe2d",
+      "title": "Ideal Client Profile & Buyer Personas",
+      "schema": "seed/knowledge.yaml"
+    },
+    "record.knowledge.service-model-productization-approach": {
+      "id": "4305841b-2fb6-81e2-afa5-eb188157037b",
+      "title": "Service Model & Productization Approach",
+      "schema": "seed/knowledge.yaml"
+    },
+    "record.knowledge.delivery-methodology": {
+      "id": "4305841b-2fb6-817e-9133-e0cf1ee81bff",
+      "title": "Delivery Methodology",
+      "schema": "seed/knowledge.yaml"
+    },
+    "record.knowledge.technology-stack-partner-ecosystem": {
+      "id": "4305841b-2fb6-81a7-931a-cc40f22716a2",
+      "title": "Technology Stack & Partner Ecosystem",
+      "schema": "seed/knowledge.yaml"
+    },
+    "record.knowledge.brand-voice-messaging": {
+      "id": "4305841b-2fb6-811d-a691-d0e49711e936",
+      "title": "Brand Voice & Messaging",
+      "schema": "seed/knowledge.yaml"
+    },
+    "record.knowledge.information-security-client-data-policy": {
+      "id": "4305841b-2fb6-8100-a498-dbf5717fd45c",
+      "title": "Information Security & Client Data Policy",
+      "schema": "seed/knowledge.yaml"
+    },
+    "record.knowledge.agent-guide-navigating-the-drezdan-analytics-os": {
+      "id": "4305841b-2fb6-8144-9a09-d58551e3ed71",
+      "title": "Agent Guide — Navigating the Drezdan Analytics OS",
+      "schema": "seed/knowledge.yaml"
+    },
+    "record.tasks.access-gate": {
+      "id": "4305841b-2fb6-81c5-9150-c29e56a5478e",
+      "title": "Access gate: verify Restricted data is hidden before inviting anyone"
     }
   },
   "teamspace_id": "42f5841b-2fb6-81ad-8289-0042615b0f26",
@@ -404,6 +653,10 @@
     {
       "date": "2026-12-08",
       "event": "Functional validation: 40 synthetic records, 21 checks passed. Fixes applied live: Invoices.Billed Amount (Invoiced/Invoiced to Date roll it up), Tasks.Is Done excludes Cancelled, Org/Service rollup renamed Weighted Pipeline, dashboard Open/Weighted Pipeline widgets corrected. Synthetic records trashed; 0 remain."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "Phase 4 (part 1): service revenue rollups renamed Attributed Revenue / Attributed Pipeline; Invoices.Missing Organization flag + Finance view 'Invoices Missing Organization'; access gate made mandatory (docs/07, P1 task, Start Here callout). 20 templates created from schema/templates.yaml (incl. new Invoice). 20 approved Service Offerings seeded (Current Maturity / Technical Capability unset, pricing blank: Maturity Check = Not Assessed). 8 canonical Knowledge pages: Company Overview Published; 7 Draft (5 'awaiting context ingestion' stubs, InfoSec with stated rules only, Agent Guide with system rules). Pricing & Commercial Policy deferred to System > Restricted. Start Here links Company Overview, Agent Guide, InfoSec policy."
     }
   ]
 }
