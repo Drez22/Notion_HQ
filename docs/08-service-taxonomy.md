@@ -106,6 +106,17 @@ Service Offering ───┼──────────── Projects (Is D
                     └──────────── Content (case studies, marketing proof)
 ```
 
+## Outcomes database (needs approval)
+
+Business outcomes are separate records rather than text inside project pages, because they feed three things: case studies, value-based pricing and the maturity evidence gates. Each outcome has:
+- **Outcome Category:** Revenue Growth, Cost Reduction, Time Savings, Risk Reduction, Decision Quality, Compliance, Customer Experience, Capability Built.
+- **Metric, Before, After** and **Quantified Value** (annualized $, optional).
+- **Evidence Level:** Client-Verified, Measured, Estimated, Anecdotal.
+- **Approved for Public Use** (client consent) and **Date Achieved**.
+- Links to its **Project** (the client and service lines roll up from there), its **Service Offerings** and the **Content** that cites it.
+
+**Alternative:** two properties on Projects (`Outcome Summary`, `Value Delivered`). It's simpler, but it allows only one outcome per project, has no per-outcome consent flag, and the maturity gate could no longer count "documented outcomes".
+
 ## Standardization workflow (operating rhythm)
 
 1. **Every project close-out:** fill `Reuse Notes`, link Outcomes, and link or create Methodology / Reusable Asset pages.
