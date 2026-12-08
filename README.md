@@ -2,7 +2,7 @@
 
 Version-controlled design for the Drezdan Analytics company operating system in Notion.
 
-**Status: PROPOSED v0.2. Founder decisions recorded, service model added. Nothing has been created in Notion yet.**
+**Status: PROPOSED v0.3. Service catalog (20 offerings) and maturity framework added. Nothing has been created in Notion yet.**
 
 ## Contents
 
@@ -20,19 +20,20 @@ Version-controlled design for the Drezdan Analytics company operating system in 
 | `schema/databases.yaml` | **Source of truth** for the data model |
 | `schema/views.yaml` | View and area-page definitions (Notion view DSL) |
 | `schema/seed/*.yaml` | Draft seed data: service offerings, canonical knowledge pages |
-| `scripts/schema_tool.py` | `validate` · `render` · `ddl` |
+| `scripts/schema_tool.py` | `validate` (schema, views, formulas, seed rules) · `render` · `ddl` |
+| `tests/test_validation.py` | Proves the validation rules (incl. the maturity evidence gate) |
 | `registry/notion_ids.json` | Logical key → Notion ID map (empty until build) |
 | `build/ddl-plan.md` | Generated, ordered DDL for the build |
 
 ```bash
-python3 scripts/schema_tool.py validate && python3 scripts/schema_tool.py render && python3 scripts/schema_tool.py ddl
+python3 scripts/schema_tool.py validate && python3 tests/test_validation.py && python3 scripts/schema_tool.py render && python3 scripts/schema_tool.py ddl
 ```
 
 ## Summary
 
 - **13 master databases** in two layers. *Operational:* Organizations, People, Opportunities, Projects, Tasks, Meetings & Interactions, Agreements, Invoices, Content, Goals. *Knowledge/reference:* Knowledge Base, Service Offerings, Outcomes.
-- **34 two-way relations** and 19 rollups, plus helper formulas so rollups stay accurate.
-- **Service model:** Service Lines, Service Offerings, Industries and Engagement Models are separate dimensions. Projects and opportunities can carry multiple service lines. Offerings track maturity from Custom to Productized, backed by projects, outcomes, case studies and reusable assets (docs/08).
+- **34 two-way relations** and 21 rollups, plus helper formulas so rollups count only real evidence.
+- **Service model:** Service Lines, Service Offerings, Industries and Engagement Models are separate dimensions. Projects and opportunities can carry multiple service lines. 20 offerings, 5 flagships, and a 5-stage maturity framework (Emerging → Productized). Standardized/Productized is evidence-gated in both Notion and the validator (docs/08).
 - **9 operating-area pages + Executive Dashboard** made only of linked views. Data lives once under `System`.
 - **Uniform metadata:** Record ID, Owner, Confidentiality, Source, Freshness, Operating Area.
 - **Restricted branch** for financial and contractual data, so permissions are enforced by placement.
@@ -47,9 +48,11 @@ python3 scripts/schema_tool.py validate && python3 scripts/schema_tool.py render
 | D4 | **Full build**, not the 8-database cut. v0.2 adds a 13th database, **Outcomes** (needed for the service model) | 2026-12-08 |
 | D5 | Repo: `Drez22/notion_hq` | 2026-12-08 |
 | D6 | Service lines, industries and engagement models adopted as given (docs/08) | 2026-12-08 |
+| D7 | 20 service offerings, 5 preliminary flagships, 5-stage maturity framework. Pricing models are multi-select, pricing left blank. No Standardized/Productized claims without evidence | 2026-12-08 |
 
 ## Remaining open items
 
-1. Review the **draft service offerings** in `schema/seed/services.yaml` (examples, not final).
+1. Review the drafted descriptions (problems, buyers, duration, deliverables) in `schema/seed/services.yaml`, and the defaults: non-flagship priority = Core, target = Repeatable, market status = Available.
+   Current Maturity is set per offering during Phase 4, not now.
 2. Approve **Outcomes** as the 13th database (or fold it into Projects; see 06).
 3. Recommended: adopt bookkeeping software for tax and expenses. Otherwise add an Expenses database in Phase 6.

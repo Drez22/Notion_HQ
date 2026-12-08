@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Negative/positive tests for scripts/schema_tool.py validation rules.
+
+Run: python3 tests/test_validation.py   (exit 1 on any failure)
+"""
+import copy
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import schema_tool as st  # noqa: E402
+
+schema, views = st.load()
+SEED = yaml.safe_load(st.SEED_SERVICES.read_text())
+failures = 0
+
+
+def seed_errors(mutate):
+    seed = copy.deepcopy(SEED)
+    mutate(seed)
+    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False) as f:
+        yaml.safe_dump(seed, f)
+    orig, st.SEED_SERVICES = st.SEED_SERVICES, Path(f.name)
+    try:
+        return st.validate_service_seed(schema)
+    finally:
+        st.SEED_SERVICES = orig
+        Path(f.name).unlink()
+
+
+def check(label, errors, expect=None):
+    global failures
+    ok = (not errors) if expect is None else any(expect in e for e in errors)
+    failures += not ok
+    print(f"{'PASS' if ok else 'FAIL'}  {label}" + ("" if ok else f"  -> {errors}"))
+
+
+def off(seed, name):
+    return next(o for o in seed["offerings"] if o["name"] == name)
+
+
+PIPE = "Data Pipeline & Systems Integration"
+FLAG = "Modern Data Platform Implementation"
+
+check("baseline schema, views and seed are valid", st.validate(schema, views))
+check("Standardized without evidence is rejected",
+      seed_errors(lambda s: off(s, PIPE).update(current_maturity="Standardized", target_maturity="Standardized")),
+      "claims Standardized without evidence")
+check("Productized without evidence is rejected",
+      seed_errors(lambda s: off(s, PIPE).update(current_maturity="Productized", target_maturity="Productized")),
+      "claims Productized without evidence")
+check("Standardized WITH evidence is accepted",
+      seed_errors(lambda s: off(s, PIPE).update(
+          current_maturity="Standardized", target_maturity="Standardized",
+          evidence={"delivered_projects": 3, "methodology_docs": 1,
+                    "reusable_assets": 1, "documented_outcomes": 1})))
+check("flagship must have Flagship priority",
+      seed_errors(lambda s: off(s, FLAG).update(strategic_priority="Core")), "listed as flagship")
+check("Flagship priority must be in flagships list",
+      seed_errors(lambda s: off(s, PIPE).update(strategic_priority="Flagship")), "not listed in flagships")
+check("flagship target must be >= Standardized",
+      seed_errors(lambda s: off(s, FLAG).update(target_maturity="Repeatable")), "flagship target_maturity")
+check("target below current is rejected",
+      seed_errors(lambda s: off(s, PIPE).update(current_maturity="Repeatable", target_maturity="Custom")),
+      "below current_maturity")
+check("offering count enforced",
+      seed_errors(lambda s: s["offerings"].pop()), "expected 20")
+check("per-line count enforced",
+      seed_errors(lambda s: off(s, PIPE).update(service_line="Analytics & Decision Science")), "expected 4")
+check("duplicate names rejected (idempotency key)",
+      seed_errors(lambda s: s["offerings"].append(copy.deepcopy(s["offerings"][0]))), "duplicate offering")
+check("unknown option rejected",
+      seed_errors(lambda s: off(s, PIPE).update(pricing_models=["Barter"])), "not in Pricing Models")
+check("pricing must stay blank",
+      seed_errors(lambda s: off(s, PIPE).update(starting_price=5000)), "pricing must stay blank")
+
+s2 = copy.deepcopy(schema)
+next(p for p in s2["databases"]["services"]["properties"] if p["name"] == "Evidence Maturity").pop("after_rollups")
+check("formula reading rollups must be after_rollups",
+      [e for e in st.validate(s2, views) if "after_rollups" in e], "after_rollups")
+
+s3 = copy.deepcopy(schema)
+next(p for p in s3["databases"]["tasks"]["properties"] if p["name"] == "Is Done")["expression"] = 'prop("Nope")'
+check("formula reference to unknown property rejected",
+      st.validate(s3, views), "unknown property 'Nope'")
+
+sys.exit(1 if failures else 0)

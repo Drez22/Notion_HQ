@@ -98,7 +98,7 @@ CREATE TABLE (
   "Budget" NUMBER FORMAT 'dollar',
   "Summary" RICH_TEXT,
   "Workspace Link" URL COMMENT 'Client repo / Drive folder pointer. No client data in Notion unless authorized.',
-  "Reuse Notes" RICH_TEXT COMMENT 'What from this project could be standardized or reused.'
+  "Reuse Notes" RICH_TEXT COMMENT 'What from this project could be standardized or reused. Feeds Service Offerings → Standardization Opportunities.'
 )
 ```
 
@@ -179,15 +179,20 @@ CREATE TABLE (
   "Review Cycle" SELECT('Monthly', 'Quarterly', 'Semi-Annual', 'Annual', 'None'),
   "Name" TITLE,
   "Service Line" SELECT('Data Engineering & Architecture', 'Analytics & Decision Science', 'AI & Intelligent Automation', 'Custom Application Development', 'Data & Technology Strategy'),
-  "Status" SELECT('Active', 'Pilot', 'Idea', 'Retired'),
-  "Maturity" SELECT('Custom', 'Repeatable', 'Standardized', 'Productized') COMMENT 'Custom → Repeatable → Standardized → Productized. See docs/08.',
+  "Market Status" SELECT('In Development', 'Available', 'Featured', 'Paused', 'Retired'),
+  "Strategic Priority" SELECT('Flagship', 'Core', 'Opportunistic', 'Sunset'),
+  "Current Maturity" SELECT('Emerging', 'Custom', 'Repeatable', 'Standardized', 'Productized') COMMENT 'Founder assessment. Standardized/Productized only with evidence (see Maturity Check).',
+  "Target Maturity" SELECT('Emerging', 'Custom', 'Repeatable', 'Standardized', 'Productized'),
+  "Summary" RICH_TEXT COMMENT 'What the offering is, 1-2 sentences (agent abstract).',
+  "Business Problems Solved" RICH_TEXT,
+  "Target Buyer" MULTI_SELECT('CEO / Founder', 'CFO / Finance Leader', 'COO / Operations Leader', 'CIO / CTO', 'Chief Data / Analytics Officer', 'Head of Lending / Credit', 'Managing Partner / Legal Ops', 'Marketing Leader', 'Product Leader'),
+  "Target Industries" MULTI_SELECT('Private Lending', 'Banking', 'Financial Services', 'Legal Services', 'Real Estate', 'Professional Services', 'Media & Digital Publishing', 'Other') COMMENT 'Empty = industry-agnostic.',
   "Engagement Models" MULTI_SELECT('Fractional Leadership', 'Ongoing Consulting & Engineering', 'Defined Project Engagement', 'Fixed-Fee Solution Development', 'Advisory & Discovery', 'Training & Workshops'),
-  "Pricing Model" SELECT('Fixed Fee', 'Time & Materials', 'Monthly Retainer', 'Value-Based', 'Non-Billable'),
-  "Target Industries" MULTI_SELECT('Private Lending', 'Banking', 'Financial Services', 'Legal Services', 'Real Estate', 'Professional Services', 'Media & Digital Publishing', 'Other'),
-  "Starting Price" NUMBER FORMAT 'dollar',
-  "Typical Duration Weeks" NUMBER,
-  "Summary" RICH_TEXT COMMENT 'Problem solved + who it is for, 1-3 sentences.',
-  "Standard Deliverables" RICH_TEXT
+  "Pricing Models" MULTI_SELECT('Fixed Fee', 'Time & Materials', 'Monthly Retainer', 'Value-Based', 'Non-Billable'),
+  "Starting Price" NUMBER FORMAT 'dollar' COMMENT 'Left blank until pricing is set.',
+  "Typical Duration" SELECT('1-2 Weeks', '3-6 Weeks', '2-3 Months', '3-6 Months', '6+ Months', 'Ongoing'),
+  "Typical Deliverables" RICH_TEXT,
+  "Standardization Opportunities" RICH_TEXT COMMENT 'What to template, automate or package next. Fed by Projects → Reuse Notes.'
 )
 ```
 
@@ -338,15 +343,19 @@ CREATE TABLE (
 - `<id:opportunities>`: `ADD COLUMN "Weighted Value" FORMULA('prop("Estimated Value") * prop("Probability")')`
 - `<id:opportunities>`: `ADD COLUMN "Open Value" FORMULA('if(prop("Stage") == "Won" or prop("Stage") == "Lost" or prop("Stage") == "Disqualified", 0, prop("Weighted Value"))')`
 - `<id:projects>`: `ADD COLUMN "Is Active" FORMULA('if(prop("Status") == "Active", 1, 0)')`
+- `<id:projects>`: `ADD COLUMN "Is Delivered" FORMULA('if(prop("Status") == "Completed" and prop("Project Type") == "Client Engagement", 1, 0)') COMMENT '1 for a completed client engagement; drives maturity evidence.'`
 - `<id:tasks>`: `ADD COLUMN "Is Done" FORMULA('if(prop("Status") == "Done", 1, 0)')`
 - `<id:tasks>`: `ADD COLUMN "Is Overdue" FORMULA('not empty(prop("Due Date")) and prop("Due Date") < today() and prop("Status") != "Done" and prop("Status") != "Cancelled"')`
 - `<id:knowledge>`: `ADD COLUMN "Next Review" FORMULA('if(empty(prop("Last Reviewed")), today(), dateAdd(prop("Last Reviewed"), ifs(prop("Review Cycle") == "Monthly", 1, prop("Review Cycle") == "Quarterly", 3, prop("Review Cycle") == "Semi-Annual", 6, 12), "months"))')`
 - `<id:knowledge>`: `ADD COLUMN "Freshness" FORMULA('if(prop("Review Cycle") == "None", "Evergreen", if(empty(prop("Last Reviewed")), "Never Reviewed", if(prop("Next Review") < today(), "Stale", "Current")))')`
+- `<id:knowledge>`: `ADD COLUMN "Is Methodology" FORMULA('if((prop("Knowledge Type") == "Methodology" or prop("Knowledge Type") == "Playbook") and prop("Status") == "Published", 1, 0)') COMMENT '1 for a published Methodology or Playbook; maturity evidence.'`
+- `<id:knowledge>`: `ADD COLUMN "Is Reusable Asset" FORMULA('if(prop("Knowledge Type") == "Reusable Asset" and prop("Status") == "Published", 1, 0)') COMMENT '1 for a published Reusable Asset; maturity evidence.'`
 - `<id:services>`: `ADD COLUMN "Next Review" FORMULA('if(empty(prop("Last Reviewed")), today(), dateAdd(prop("Last Reviewed"), ifs(prop("Review Cycle") == "Monthly", 1, prop("Review Cycle") == "Quarterly", 3, prop("Review Cycle") == "Semi-Annual", 6, 12), "months"))')`
 - `<id:services>`: `ADD COLUMN "Freshness" FORMULA('if(prop("Review Cycle") == "None", "Evergreen", if(empty(prop("Last Reviewed")), "Never Reviewed", if(prop("Next Review") < today(), "Stale", "Current")))')`
 - `<id:invoices>`: `ADD COLUMN "Paid Amount" FORMULA('if(prop("Status") == "Paid", prop("Amount"), 0)')`
 - `<id:invoices>`: `ADD COLUMN "Outstanding Amount" FORMULA('if(prop("Status") == "Sent", prop("Amount"), 0)')`
 - `<id:invoices>`: `ADD COLUMN "Is Overdue" FORMULA('prop("Status") == "Sent" and prop("Due Date") < today()')`
+- `<id:content>`: `ADD COLUMN "Is Case Study" FORMULA('if(prop("Content Type") == "Case Study" and prop("Status") == "Published" and prop("Client Approved"), 1, 0)') COMMENT '1 for a published, client-approved case study; maturity evidence.'`
 - `<id:goals>`: `ADD COLUMN "Progress" FORMULA('if(empty(prop("Target")) or prop("Target") == prop("Baseline"), 0, (prop("Current") - prop("Baseline")) / (prop("Target") - prop("Baseline")))')`
 
 ## Step 4 — rollups
@@ -362,11 +371,18 @@ CREATE TABLE (
 - `<id:projects>`: `ADD COLUMN "Invoiced" ROLLUP('Invoices', 'Amount', 'sum')`
 - `<id:projects>`: `ADD COLUMN "Collected" ROLLUP('Invoices', 'Paid Amount', 'sum')`
 - `<id:projects>`: `ADD COLUMN "Outcome Value" ROLLUP('Outcomes', 'Quantified Value', 'sum')`
-- `<id:services>`: `ADD COLUMN "Projects Delivered" ROLLUP('Projects', 'Name', 'count')`
+- `<id:services>`: `ADD COLUMN "Projects Delivered" ROLLUP('Projects', 'Is Delivered', 'sum')`
 - `<id:services>`: `ADD COLUMN "Revenue Collected" ROLLUP('Projects', 'Collected', 'sum')`
 - `<id:services>`: `ADD COLUMN "Outcomes Documented" ROLLUP('Outcomes', 'Outcome', 'count')`
-- `<id:services>`: `ADD COLUMN "Reusable Assets" ROLLUP('Knowledge', 'Title', 'count')`
-- `<id:services>`: `ADD COLUMN "Case Studies" ROLLUP('Content', 'Title', 'count')`
+- `<id:services>`: `ADD COLUMN "Methodologies" ROLLUP('Knowledge', 'Is Methodology', 'sum')`
+- `<id:services>`: `ADD COLUMN "Reusable Assets" ROLLUP('Knowledge', 'Is Reusable Asset', 'sum')`
+- `<id:services>`: `ADD COLUMN "Case Studies" ROLLUP('Content', 'Is Case Study', 'sum')`
+- `<id:services>`: `ADD COLUMN "Open Pipeline" ROLLUP('Opportunities', 'Open Value', 'sum')`
 - `<id:outcomes>`: `ADD COLUMN "Client" ROLLUP('Project', 'Organization', 'show_original')`
 - `<id:outcomes>`: `ADD COLUMN "Service Lines" ROLLUP('Project', 'Service Lines', 'show_unique')`
 - `<id:agreements>`: `ADD COLUMN "Invoiced to Date" ROLLUP('Invoices', 'Amount', 'sum')`
+
+## Step 5 — formulas that read rollups
+
+- `<id:services>`: `ADD COLUMN "Evidence Maturity" FORMULA('ifs(prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 2 and prop("Case Studies") >= 1 and not empty(prop("Typical Deliverables")) and not empty(prop("Starting Price")), "Productized", prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 1 and not empty(prop("Typical Deliverables")), "Standardized", prop("Projects Delivered") >= 2 and prop("Methodologies") >= 1, "Repeatable", prop("Projects Delivered") >= 1, "Custom", "Emerging")') COMMENT 'Highest stage the linked evidence supports (gates in docs/08).'`
+- `<id:services>`: `ADD COLUMN "Maturity Check" FORMULA('if(empty(prop("Current Maturity")), "Not Assessed", if(ifs(prop("Current Maturity") == "Emerging", 1, prop("Current Maturity") == "Custom", 2, prop("Current Maturity") == "Repeatable", 3, prop("Current Maturity") == "Standardized", 4, 5) <= ifs(prop("Evidence Maturity") == "Emerging", 1, prop("Evidence Maturity") == "Custom", 2, prop("Evidence Maturity") == "Repeatable", 3, prop("Evidence Maturity") == "Standardized", 4, 5), "Supported", if(prop("Current Maturity") == "Standardized" or prop("Current Maturity") == "Productized", "Blocked: Insufficient Evidence", "Unverified")))') COMMENT 'Blocked = Standardized/Productized claimed without evidence.'`

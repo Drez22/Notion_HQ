@@ -2,7 +2,7 @@
 """Validate the schema, render the data-model doc, and emit an ordered DDL plan.
 
 Usage:
-  python3 scripts/schema_tool.py validate
+  python3 scripts/schema_tool.py validate   # schema + views + seed files
   python3 scripts/schema_tool.py render     # writes docs/02-data-model.md
   python3 scripts/schema_tool.py ddl        # writes build/ddl-plan.md
 
@@ -19,6 +19,33 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schema" / "databases.yaml"
 VIEWS = ROOT / "schema" / "views.yaml"
+SEED_SERVICES = ROOT / "schema" / "seed" / "services.yaml"
+
+import re
+
+# Seed key -> Service Offerings property (select/multi-select values are
+# checked against the property's options).
+SERVICE_SEED_FIELDS = {
+    "service_line": "Service Line",
+    "market_status": "Market Status",
+    "strategic_priority": "Strategic Priority",
+    "current_maturity": "Current Maturity",
+    "target_maturity": "Target Maturity",
+    "target_buyer": "Target Buyer",
+    "target_industries": "Target Industries",
+    "engagement_models": "Engagement Models",
+    "pricing_models": "Pricing Models",
+    "typical_duration": "Typical Duration",
+}
+# Evidence required in a seed row before it may claim a maturity stage.
+# Mirrors the Notion "Evidence Maturity" formula (docs/08).
+MATURITY_GATES = {
+    "Standardized": {"delivered_projects": 3, "methodology_docs": 1, "reusable_assets": 1,
+                     "documented_outcomes": 1, "typical_deliverables": True},
+    "Productized":  {"delivered_projects": 3, "methodology_docs": 1, "reusable_assets": 1,
+                     "documented_outcomes": 2, "case_studies": 1, "typical_deliverables": True,
+                     "starting_price": True},
+}
 
 STATUS_GROUPS = {"to_do", "in_progress", "complete"}
 ROLLUP_FUNCS = {
@@ -106,8 +133,29 @@ def validate(schema, views) -> list[str]:
                 errors.append(f"{key}.{ru['name']}: {target} has no {ru['target_property']}")
             if ru["function"] not in ROLLUP_FUNCS:
                 errors.append(f"{key}.{ru['name']}: unknown function {ru['function']}")
+    # formulas: every prop("X") exists; formulas reading rollups (or other
+    # after_rollups formulas) must be flagged after_rollups so the DDL plan
+    # creates them after the rollups exist.
+    for key in dbs:
+        names = set(all_prop_names(schema, key, rels))
+        rollup_names = {r["name"] for r in dbs[key].get("rollups", [])}
+        late = {p["name"] for p in own_props(schema, key) if p.get("after_rollups")}
+        for prop in own_props(schema, key):
+            if prop["type"] != "formula":
+                continue
+            refs = set(re.findall(r'prop\("([^"]+)"\)', prop["expression"]))
+            for ref in refs - names:
+                errors.append(f"{key}.{prop['name']}: formula references unknown property '{ref}'")
+            if refs & (rollup_names | (late - {prop["name"]})) and not prop.get("after_rollups"):
+                errors.append(f"{key}.{prop['name']}: reads a rollup; set after_rollups: true")
+        # rollups must not target an after_rollups formula (circular build order)
+        for ru in dbs[key].get("rollups", []):
+            rel = next((r for r in rels[key] if r[0] == ru["relation"]), None)
+            if rel:
+                tgt = {p["name"]: p for p in own_props(schema, rel[1])}.get(ru["target_property"])
+                if tgt and tgt.get("after_rollups"):
+                    errors.append(f"{key}.{ru['name']}: targets late formula {rel[1]}.{tgt['name']}")
     # views reference real databases and properties (quoted names in configure)
-    import re
     def check_view(db_key, v, where):
         if db_key not in dbs:
             errors.append(f"{where}: unknown source {db_key}")
@@ -115,8 +163,8 @@ def validate(schema, views) -> list[str]:
         names = set(all_prop_names(schema, db_key, rels))
         cfg = v.get("configure", "")
         refs = re.findall(r'(?:FILTER|BY|ON|TO|AND|OR)\s+\(?"([^"]+)"', cfg)
-        for sort in re.findall(r'SORT BY ([^;]+)', cfg):
-            refs += re.findall(r'"([^"]+)"', sort)
+        for clause in re.findall(r'(?:SORT BY|SHOW|HIDE) ([^;]+)', cfg):
+            refs += re.findall(r'"([^"]+)"', clause)
         for ref in refs:
             if ref not in names:
                 errors.append(f"{where}: property '{ref}' not on {db_key}")
@@ -126,6 +174,73 @@ def validate(schema, views) -> list[str]:
     for page_key, page in views["area_pages"].items():
         for v in page.get("views", []) + page.get("widgets", []):
             check_view(v["source"], v, f"area_pages.{page_key}.{v['name']}")
+    errors += validate_service_seed(schema)
+    return errors
+
+
+def validate_service_seed(schema) -> list[str]:
+    """Seed rules: expected count, unique names, valid options, flagship
+    designation, maturity ordering, and evidence gates for Standardized /
+    Productized claims."""
+    if not SEED_SERVICES.exists():
+        return []
+    seed = yaml.safe_load(SEED_SERVICES.read_text())
+    errors = []
+    props = {p["name"]: p for p in own_props(schema, "services")}
+    stages = props["Current Maturity"]["options"]
+    rows = seed.get("offerings", [])
+    where = "seed/services"
+    if len(rows) != seed.get("expected_count", len(rows)):
+        errors.append(f"{where}: {len(rows)} offerings, expected {seed['expected_count']}")
+    names = [r["name"] for r in rows]
+    for n in {n for n in names if names.count(n) > 1}:
+        errors.append(f"{where}: duplicate offering '{n}' (breaks idempotent upsert)")
+    for line, expected in (seed.get("expected_per_line") or {}).items():
+        got = sum(1 for r in rows if r.get("service_line") == line)
+        if got != expected:
+            errors.append(f"{where}: {line} has {got} offerings, expected {expected}")
+    flagships = set(seed.get("flagships", []))
+    for f in flagships - set(names):
+        errors.append(f"{where}: flagship '{f}' is not an offering")
+    for r in rows:
+        w = f"{where}.{r['name']}"
+        unknown = set(r) - set(SERVICE_SEED_FIELDS) - {
+            "name", "summary", "business_problems", "typical_deliverables",
+            "standardization_opportunities", "evidence"}
+        if unknown:
+            errors.append(f"{w}: unknown keys {sorted(unknown)}")
+        if not r.get("service_line"):
+            errors.append(f"{w}: service_line required")
+        for key, prop_name in SERVICE_SEED_FIELDS.items():
+            val = r.get(key)
+            if val in (None, [], ""):
+                continue
+            opts = props[prop_name]["options"]
+            vals = val if isinstance(val, list) else [val]
+            if props[prop_name]["type"] == "select" and isinstance(val, list):
+                errors.append(f"{w}: {key} must be a single value")
+            for v in vals:
+                if v not in opts:
+                    errors.append(f"{w}: {key} '{v}' not in {prop_name} options")
+        if r.get("strategic_priority") == "Flagship" and r["name"] not in flagships:
+            errors.append(f"{w}: Flagship priority but not listed in flagships")
+        if r["name"] in flagships and r.get("strategic_priority") != "Flagship":
+            errors.append(f"{w}: listed as flagship but strategic_priority != Flagship")
+        cur, tgt = r.get("current_maturity"), r.get("target_maturity")
+        if cur and tgt and stages.index(tgt) < stages.index(cur):
+            errors.append(f"{w}: target_maturity {tgt} is below current_maturity {cur}")
+        if r["name"] in flagships and tgt and stages.index(tgt) < stages.index("Standardized"):
+            errors.append(f"{w}: flagship target_maturity must be Standardized or higher")
+        gate = MATURITY_GATES.get(cur)
+        if gate:
+            ev = r.get("evidence") or {}
+            for k, need in gate.items():
+                have = ev.get(k) if k in ev else r.get(k)
+                ok = bool(have) if need is True else (isinstance(have, int) and have >= need)
+                if not ok:
+                    errors.append(f"{w}: claims {cur} without evidence '{k}' (need {need})")
+        if r.get("starting_price") is not None:
+            errors.append(f"{w}: pricing must stay blank in seed")
     return errors
 
 
@@ -169,12 +284,17 @@ def ddl_plan(schema) -> str:
     lines += ["", "## Step 3 — formulas (after relations; some formulas feed rollups)", ""]
     for key, db in dbs.items():
         for p in own_props(schema, key):
-            if p["type"] == "formula":
+            if p["type"] == "formula" and not p.get("after_rollups"):
                 lines.append(f"- `<id:{key}>`: `ADD COLUMN {ddl_for(p, db)}`")
     lines += ["", "## Step 4 — rollups", ""]
     for key, db in dbs.items():
         for r in db.get("rollups", []):
             lines.append(f"- `<id:{key}>`: `ADD COLUMN \"{r['name']}\" ROLLUP('{r['relation']}', '{r['target_property']}', '{r['function']}')`")
+    lines += ["", "## Step 5 — formulas that read rollups", ""]
+    for key, db in dbs.items():
+        for p in own_props(schema, key):
+            if p["type"] == "formula" and p.get("after_rollups"):
+                lines.append(f"- `<id:{key}>`: `ADD COLUMN {ddl_for(p, db)}`")
     return "\n".join(lines) + "\n"
 
 
@@ -243,7 +363,8 @@ def main():
         print("Schema errors:\n  " + "\n  ".join(errors))
         sys.exit(1)
     if cmd == "validate":
-        print(f"OK: {len(schema['databases'])} databases valid")
+        n = len(yaml.safe_load(SEED_SERVICES.read_text())["offerings"]) if SEED_SERVICES.exists() else 0
+        print(f"OK: {len(schema['databases'])} databases, views and {n} seed offerings valid")
     elif cmd == "render":
         (ROOT / "docs" / "02-data-model.md").write_text(render(schema, views))
         print("wrote docs/02-data-model.md")

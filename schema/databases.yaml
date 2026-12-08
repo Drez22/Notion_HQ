@@ -1,6 +1,6 @@
 # Drezdan Analytics OS — master database schema (source of truth)
 #
-# Status: PROPOSED (v0.2) — not yet applied to Notion.
+# Status: PROPOSED (v0.3) — not yet applied to Notion.
 # Rendered to docs/02-data-model.md and to DDL by scripts/schema_tool.py.
 #
 # Rules
@@ -12,7 +12,7 @@
 # - Controlled vocabularies are defined once under `taxonomies` and reused
 #   via YAML anchors so every database uses identical option names.
 
-version: 0.2.0
+version: 0.3.0
 
 # ─────────────────────────── Controlled vocabularies ───────────────────────
 # See docs/08-service-taxonomy.md for the business meaning of each dimension.
@@ -64,12 +64,45 @@ taxonomies:
     - Value-Based
     - Non-Billable
 
-  # Productization path for an offering
+  # Productization path for an offering (ordered; see docs/08 for evidence gates)
   maturity_stages: &maturity_stages
-    - Custom
-    - Repeatable
-    - Standardized
-    - Productized
+    - Emerging        # capability being explored or developed
+    - Custom          # successfully delivered but largely bespoke
+    - Repeatable      # established expertise and reusable delivery approach
+    - Standardized    # documented methodology, deliverables, scope, reusable assets
+    - Productized     # packaged offering: predictable delivery, pricing, outcomes
+
+  strategic_priorities: &strategic_priorities
+    - Flagship        # designated for standardization investment
+    - Core            # actively sold, not a standardization focus yet
+    - Opportunistic   # delivered when asked; not marketed
+    - Sunset          # being wound down
+
+  market_statuses: &market_statuses
+    - In Development
+    - Available
+    - Featured
+    - Paused
+    - Retired
+
+  target_buyers: &target_buyers
+    - CEO / Founder
+    - CFO / Finance Leader
+    - COO / Operations Leader
+    - CIO / CTO
+    - Chief Data / Analytics Officer
+    - Head of Lending / Credit
+    - Managing Partner / Legal Ops
+    - Marketing Leader
+    - Product Leader
+
+  durations: &durations
+    - 1-2 Weeks
+    - 3-6 Weeks
+    - 2-3 Months
+    - 3-6 Months
+    - 6+ Months
+    - Ongoing
 
 # Mixins applied through `include:` on each database.
 mixins:
@@ -297,10 +330,14 @@ databases:
       - {name: Budget, type: number, format: dollar}
       - {name: Summary, type: rich_text}
       - {name: Workspace Link, type: url, comment: "Client repo / Drive folder pointer. No client data in Notion unless authorized."}
-      - {name: Reuse Notes, type: rich_text, comment: "What from this project could be standardized or reused."}
+      - {name: Reuse Notes, type: rich_text, comment: "What from this project could be standardized or reused. Feeds Service Offerings → Standardization Opportunities."}
       - name: Is Active
         type: formula
         expression: 'if(prop("Status") == "Active", 1, 0)'
+      - name: Is Delivered
+        type: formula
+        comment: "1 for a completed client engagement; drives maturity evidence."
+        expression: 'if(prop("Status") == "Completed" and prop("Project Type") == "Client Engagement", 1, 0)'
     relations:
       - {name: Opportunity, target: opportunities, dual: Projects}
       - {name: Service Offerings, target: services, dual: Projects}
@@ -422,6 +459,14 @@ databases:
       - {name: Summary, type: rich_text, comment: "1-3 sentence abstract. Required before Published."}
       - {name: Is Canonical, type: checkbox, comment: "Authoritative page for its topic."}
       - {name: Version, type: rich_text}
+      - name: Is Methodology
+        type: formula
+        comment: "1 for a published Methodology or Playbook; maturity evidence."
+        expression: 'if((prop("Knowledge Type") == "Methodology" or prop("Knowledge Type") == "Playbook") and prop("Status") == "Published", 1, 0)'
+      - name: Is Reusable Asset
+        type: formula
+        comment: "1 for a published Reusable Asset; maturity evidence."
+        expression: 'if(prop("Knowledge Type") == "Reusable Asset" and prop("Status") == "Published", 1, 0)'
     relations:
       - {name: Service Offerings, target: services, dual: Knowledge}
       - {name: Meetings, target: meetings, dual: Knowledge}
@@ -441,37 +486,67 @@ databases:
       it, the methodologies/assets that make it repeatable and the outcomes
       it produced. Maturity tracks the path from custom work to a product.
     include: [core, freshness]
+    # Relations (all duals declared elsewhere — reused, not duplicated):
+    #   Projects (Related Projects) · Knowledge (Related Knowledge, incl.
+    #   Methodologies + Reusable Assets) · Content (incl. Case Studies) ·
+    #   Outcomes · Opportunities. See docs/08 "Property evaluation".
     properties:
       - {name: Name, type: title}
       - name: Service Line
         type: select
         options: *service_lines
-      - name: Status
+      - name: Market Status
         type: select
-        options: [Active, Pilot, Idea, Retired]
-      - name: Maturity
+        options: *market_statuses
+      - name: Strategic Priority
         type: select
-        comment: "Custom → Repeatable → Standardized → Productized. See docs/08."
+        options: *strategic_priorities
+      - name: Current Maturity
+        type: select
+        comment: "Founder assessment. Standardized/Productized only with evidence (see Maturity Check)."
         options: *maturity_stages
+      - name: Target Maturity
+        type: select
+        options: *maturity_stages
+      - {name: Summary, type: rich_text, comment: "What the offering is, 1-2 sentences (agent abstract)."}
+      - {name: Business Problems Solved, type: rich_text}
+      - name: Target Buyer
+        type: multi_select
+        options: *target_buyers
+      - name: Target Industries
+        type: multi_select
+        comment: "Empty = industry-agnostic."
+        options: *industries
       - name: Engagement Models
         type: multi_select
         options: *engagement_models
-      - name: Pricing Model
-        type: select
-        options: *pricing_models
-      - name: Target Industries
+      - name: Pricing Models
         type: multi_select
-        options: *industries
-      - {name: Starting Price, type: number, format: dollar}
-      - {name: Typical Duration Weeks, type: number}
-      - {name: Summary, type: rich_text, comment: "Problem solved + who it is for, 1-3 sentences."}
-      - {name: Standard Deliverables, type: rich_text}
+        options: *pricing_models
+      - {name: Starting Price, type: number, format: dollar, comment: "Left blank until pricing is set."}
+      - name: Typical Duration
+        type: select
+        options: *durations
+      - {name: Typical Deliverables, type: rich_text}
+      - {name: Standardization Opportunities, type: rich_text, comment: "What to template, automate or package next. Fed by Projects → Reuse Notes."}
+      - name: Evidence Maturity
+        type: formula
+        after_rollups: true
+        comment: "Highest stage the linked evidence supports (gates in docs/08)."
+        expression: 'ifs(prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 2 and prop("Case Studies") >= 1 and not empty(prop("Typical Deliverables")) and not empty(prop("Starting Price")), "Productized", prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 1 and not empty(prop("Typical Deliverables")), "Standardized", prop("Projects Delivered") >= 2 and prop("Methodologies") >= 1, "Repeatable", prop("Projects Delivered") >= 1, "Custom", "Emerging")'
+      - name: Maturity Check
+        type: formula
+        after_rollups: true
+        comment: "Blocked = Standardized/Productized claimed without evidence."
+        expression: 'if(empty(prop("Current Maturity")), "Not Assessed", if(ifs(prop("Current Maturity") == "Emerging", 1, prop("Current Maturity") == "Custom", 2, prop("Current Maturity") == "Repeatable", 3, prop("Current Maturity") == "Standardized", 4, 5) <= ifs(prop("Evidence Maturity") == "Emerging", 1, prop("Evidence Maturity") == "Custom", 2, prop("Evidence Maturity") == "Repeatable", 3, prop("Evidence Maturity") == "Standardized", 4, 5), "Supported", if(prop("Current Maturity") == "Standardized" or prop("Current Maturity") == "Productized", "Blocked: Insufficient Evidence", "Unverified")))'
     rollups:
-      - {name: Projects Delivered, relation: Projects, target_property: Name, function: count}
+      - {name: Projects Delivered, relation: Projects, target_property: Is Delivered, function: sum}
       - {name: Revenue Collected, relation: Projects, target_property: Collected, function: sum}
       - {name: Outcomes Documented, relation: Outcomes, target_property: Outcome, function: count}
-      - {name: Reusable Assets, relation: Knowledge, target_property: Title, function: count}
-      - {name: Case Studies, relation: Content, target_property: Title, function: count}
+      - {name: Methodologies, relation: Knowledge, target_property: Is Methodology, function: sum}
+      - {name: Reusable Assets, relation: Knowledge, target_property: Is Reusable Asset, function: sum}
+      - {name: Case Studies, relation: Content, target_property: Is Case Study, function: sum}
+      - {name: Open Pipeline, relation: Opportunities, target_property: Open Value, function: sum}
 
   outcomes:
     title: Outcomes
@@ -623,6 +698,10 @@ databases:
       - {name: Campaign, type: select, options: [Brand Launch, Thought Leadership, Case Studies, Service Launch]}
       - {name: Published URL, type: url}
       - {name: Client Approved, type: checkbox, comment: "Required before publishing anything naming a client."}
+      - name: Is Case Study
+        type: formula
+        comment: "1 for a published, client-approved case study; maturity evidence."
+        expression: 'if(prop("Content Type") == "Case Study" and prop("Status") == "Published" and prop("Client Approved"), 1, 0)'
     relations:
       - {name: Service Offerings, target: services, dual: Content}
       - {name: Source Knowledge, target: knowledge, dual: Content}

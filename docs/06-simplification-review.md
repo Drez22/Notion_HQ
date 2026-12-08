@@ -21,10 +21,11 @@
 3. **Agreements + Invoices.** ✅ *Resolved (D3):* no accounting system, so **Invoices is kept** as the receivables system of record. Expenses stay deferred. Adopting bookkeeping software is recommended over building an expense ledger in Notion.
 4. **Goals with three levels** (Annual → Quarterly → KR). *Option:* two levels (Goal → Key Result) for year one.
 5. **Service Offerings** as a database. **Keep it.** It is the hub of the productization model (docs/08).
-8. **Outcomes database (new, v0.2).** *Alternative:* `Outcome Summary` + `Value Delivered` properties on Projects. **Recommendation:** keep it as a database. A project has several outcomes, and outcomes need their own evidence level and consent flag to feed case studies, pricing and productization.
-9. **Service Lines as a select vs a database.** Kept as a select (5 stable values). Promote it only when lines need owners or P&Ls.
-6. **16 templates** is a lot to maintain. *MVP:* build 8 (Client Account, Opportunity, Client Engagement, Task, Client Meeting, Weekly Review, SOP, Decision Record) and add the rest on demand.
-7. **Executive Dashboard widgets.** Start with 4 (Open Pipeline, Outstanding AR, Active Projects by Health, Overdue Tasks).
+6. **Outcomes database (new, v0.2).** *Alternative:* `Outcome Summary` + `Value Delivered` properties on Projects. **Recommendation:** keep it as a database. A project has several outcomes, and outcomes need their own evidence level and consent flag to feed case studies, pricing and productization.
+7. **Service Lines as a select vs a database.** Kept as a select (5 stable values). Promote it only when lines need owners or P&Ls.
+8. **Service Offerings evidence (v0.3).** "Reusable Assets" and "Related Case Studies" reuse the existing Knowledge and Content relations, with helper-formula counts, instead of adding two more relations. No new databases were added for the maturity framework.
+9. **19 templates** is a lot to maintain. *MVP:* build 8 (Client Account, Opportunity, Client Engagement, Task, Client Meeting, Weekly Review, SOP, Decision Record) and add the rest on demand.
+10. **Executive Dashboard widgets.** Start with 4 (Open Pipeline, Outstanding AR, Active Projects by Health, Overdue Tasks).
 
 ## MVP cut (not chosen — D4: full build)
 

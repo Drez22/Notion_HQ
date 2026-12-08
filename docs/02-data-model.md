@@ -167,8 +167,9 @@ Client engagements AND internal initiatives (strategy, marketing, ops). Project 
 | Budget | number (dollar) |  |
 | Summary | rich_text |  |
 | Workspace Link | url | Client repo / Drive folder pointer. No client data in Notion unless authorized. |
-| Reuse Notes | rich_text | What from this project could be standardized or reused. |
+| Reuse Notes | rich_text | What from this project could be standardized or reused. Feeds Service Offerings → Standardization Opportunities. |
 | Is Active | formula `if(prop("Status") == "Active", 1, 0)` |  |
+| Is Delivered | formula `if(prop("Status") == "Completed" and prop("Project Type") == "Client Engagement", 1, 0)` | 1 for a completed client engagement; drives maturity evidence. |
 | Organization | relation → Organizations | ↔ `Projects` (dual) |
 | Opportunity | relation → Opportunities | ↔ `Projects` (declared here) |
 | Service Offerings | relation → Service Offerings | ↔ `Projects` (declared here) |
@@ -252,6 +253,8 @@ The institutional context layer: company profile, SOPs, playbooks, methodologies
 | Summary | rich_text | 1-3 sentence abstract. Required before Published. |
 | Is Canonical | checkbox | Authoritative page for its topic. |
 | Version | rich_text |  |
+| Is Methodology | formula `if((prop("Knowledge Type") == "Methodology" or prop("Knowledge Type") == "Playbook") and prop("Status") == "Published", 1, 0)` | 1 for a published Methodology or Playbook; maturity evidence. |
+| Is Reusable Asset | formula `if(prop("Knowledge Type") == "Reusable Asset" and prop("Status") == "Published", 1, 0)` | 1 for a published Reusable Asset; maturity evidence. |
 | Organizations | relation → Organizations | ↔ `Knowledge` (dual) |
 | Projects | relation → Projects | ↔ `Knowledge` (dual) |
 | Service Offerings | relation → Service Offerings | ↔ `Knowledge` (declared here) |
@@ -272,25 +275,34 @@ Catalog of individual service offerings. Each offering belongs to one Service Li
 |---|---|---|
 | Name | title |  |
 | Service Line | select — Data Engineering & Architecture, Analytics & Decision Science, AI & Intelligent Automation, Custom Application Development, Data & Technology Strategy |  |
-| Status | select — Active, Pilot, Idea, Retired |  |
-| Maturity | select — Custom, Repeatable, Standardized, Productized | Custom → Repeatable → Standardized → Productized. See docs/08. |
+| Market Status | select — In Development, Available, Featured, Paused, Retired |  |
+| Strategic Priority | select — Flagship, Core, Opportunistic, Sunset |  |
+| Current Maturity | select — Emerging, Custom, Repeatable, Standardized, Productized | Founder assessment. Standardized/Productized only with evidence (see Maturity Check). |
+| Target Maturity | select — Emerging, Custom, Repeatable, Standardized, Productized |  |
+| Summary | rich_text | What the offering is, 1-2 sentences (agent abstract). |
+| Business Problems Solved | rich_text |  |
+| Target Buyer | multi_select — CEO / Founder, CFO / Finance Leader, COO / Operations Leader, CIO / CTO, Chief Data / Analytics Officer, Head of Lending / Credit, Managing Partner / Legal Ops, Marketing Leader, Product Leader |  |
+| Target Industries | multi_select — Private Lending, Banking, Financial Services, Legal Services, Real Estate, Professional Services, Media & Digital Publishing, Other | Empty = industry-agnostic. |
 | Engagement Models | multi_select — Fractional Leadership, Ongoing Consulting & Engineering, Defined Project Engagement, Fixed-Fee Solution Development, Advisory & Discovery, Training & Workshops |  |
-| Pricing Model | select — Fixed Fee, Time & Materials, Monthly Retainer, Value-Based, Non-Billable |  |
-| Target Industries | multi_select — Private Lending, Banking, Financial Services, Legal Services, Real Estate, Professional Services, Media & Digital Publishing, Other |  |
-| Starting Price | number (dollar) |  |
-| Typical Duration Weeks | number |  |
-| Summary | rich_text | Problem solved + who it is for, 1-3 sentences. |
-| Standard Deliverables | rich_text |  |
+| Pricing Models | multi_select — Fixed Fee, Time & Materials, Monthly Retainer, Value-Based, Non-Billable |  |
+| Starting Price | number (dollar) | Left blank until pricing is set. |
+| Typical Duration | select — 1-2 Weeks, 3-6 Weeks, 2-3 Months, 3-6 Months, 6+ Months, Ongoing |  |
+| Typical Deliverables | rich_text |  |
+| Standardization Opportunities | rich_text | What to template, automate or package next. Fed by Projects → Reuse Notes. |
+| Evidence Maturity | formula `ifs(prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 2 and prop("Case Studies") >= 1 and not empty(prop("Typical Deliverables")) and not empty(prop("Starting Price")), "Productized", prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 1 and not empty(prop("Typical Deliverables")), "Standardized", prop("Projects Delivered") >= 2 and prop("Methodologies") >= 1, "Repeatable", prop("Projects Delivered") >= 1, "Custom", "Emerging")` | Highest stage the linked evidence supports (gates in docs/08). |
+| Maturity Check | formula `if(empty(prop("Current Maturity")), "Not Assessed", if(ifs(prop("Current Maturity") == "Emerging", 1, prop("Current Maturity") == "Custom", 2, prop("Current Maturity") == "Repeatable", 3, prop("Current Maturity") == "Standardized", 4, 5) <= ifs(prop("Evidence Maturity") == "Emerging", 1, prop("Evidence Maturity") == "Custom", 2, prop("Evidence Maturity") == "Repeatable", 3, prop("Evidence Maturity") == "Standardized", 4, 5), "Supported", if(prop("Current Maturity") == "Standardized" or prop("Current Maturity") == "Productized", "Blocked: Insufficient Evidence", "Unverified")))` | Blocked = Standardized/Productized claimed without evidence. |
 | Opportunities | relation → Opportunities | ↔ `Service Offerings` (dual) |
 | Projects | relation → Projects | ↔ `Service Offerings` (dual) |
 | Knowledge | relation → Knowledge Base | ↔ `Service Offerings` (dual) |
 | Outcomes | relation → Outcomes | ↔ `Service Offerings` (dual) |
 | Content | relation → Content | ↔ `Service Offerings` (dual) |
-| Projects Delivered | rollup count(Projects.Name) | |
+| Projects Delivered | rollup sum(Projects.Is Delivered) | |
 | Revenue Collected | rollup sum(Projects.Collected) | |
 | Outcomes Documented | rollup count(Outcomes.Outcome) | |
-| Reusable Assets | rollup count(Knowledge.Title) | |
-| Case Studies | rollup count(Content.Title) | |
+| Methodologies | rollup sum(Knowledge.Is Methodology) | |
+| Reusable Assets | rollup sum(Knowledge.Is Reusable Asset) | |
+| Case Studies | rollup sum(Content.Is Case Study) | |
+| Open Pipeline | rollup sum(Opportunities.Open Value) | |
 
 *Plus mixins:* core, freshness
 
@@ -389,6 +401,7 @@ Content pipeline — posts, articles, newsletters, talks, case studies.
 | Campaign | select — Brand Launch, Thought Leadership, Case Studies, Service Launch |  |
 | Published URL | url |  |
 | Client Approved | checkbox | Required before publishing anything naming a client. |
+| Is Case Study | formula `if(prop("Content Type") == "Case Study" and prop("Status") == "Published" and prop("Client Approved"), 1, 0)` | 1 for a published, client-approved case study; maturity evidence. |
 | Service Offerings | relation → Service Offerings | ↔ `Content` (declared here) |
 | Source Knowledge | relation → Knowledge Base | ↔ `Content` (declared here) |
 | Outcomes | relation → Outcomes | ↔ `Content` (declared here) |
@@ -428,4 +441,4 @@ Annual goals, quarterly objectives and key results. Initiatives are Projects lin
 - **Hiring Pipeline** — Add when the first hire is planned; would live under Restricted.
 - **Service Lines DB** — Service lines are a 5-value select. Promote to a DB only if each line needs its own owner, P&L or strategy page.
 
-**Totals:** 13 databases · 34 two-way relations · 314 properties (incl. mixins)
+**Totals:** 13 databases · 34 two-way relations · 327 properties (incl. mixins)
