@@ -5,6 +5,7 @@ Usage:
   python3 scripts/schema_tool.py validate   # schema + views + seed files
   python3 scripts/schema_tool.py render     # writes docs/02-data-model.md
   python3 scripts/schema_tool.py ddl        # writes build/ddl-plan.md
+  python3 scripts/schema_tool.py seed       # writes build/seed/services.json
 
 Read-only with respect to Notion: it never calls Notion. The DDL plan is the
 input for the (agent-run) MCP build or a later REST executor.
@@ -27,23 +28,25 @@ import re
 # checked against the property's options).
 SERVICE_SEED_FIELDS = {
     "service_line": "Service Line",
-    "market_status": "Market Status",
+    "commercial_availability": "Commercial Availability",
+    "technical_capability": "Technical Capability",
     "strategic_priority": "Strategic Priority",
     "current_maturity": "Current Maturity",
     "target_maturity": "Target Maturity",
     "target_buyer": "Target Buyer",
-    "target_industries": "Target Industries",
+    "industry_specializations": "Industry Specializations",
     "engagement_models": "Engagement Models",
     "pricing_models": "Pricing Models",
-    "typical_duration": "Typical Duration",
+    "indicative_duration": "Indicative Duration",
+    "billing_cadences": "Billing Cadences",
 }
 # Evidence required in a seed row before it may claim a maturity stage.
 # Mirrors the Notion "Evidence Maturity" formula (docs/08).
 MATURITY_GATES = {
     "Standardized": {"delivered_projects": 3, "methodology_docs": 1, "reusable_assets": 1,
-                     "documented_outcomes": 1, "typical_deliverables": True},
+                     "documented_outcomes": 1, "indicative_deliverables": True},
     "Productized":  {"delivered_projects": 3, "methodology_docs": 1, "reusable_assets": 1,
-                     "documented_outcomes": 2, "case_studies": 1, "typical_deliverables": True,
+                     "documented_outcomes": 2, "case_studies": 1, "indicative_deliverables": True,
                      "starting_price": True},
 }
 
@@ -175,6 +178,13 @@ def validate(schema, views) -> list[str]:
         for v in page.get("views", []) + page.get("widgets", []):
             check_view(v["source"], v, f"area_pages.{page_key}.{v['name']}")
     errors += validate_service_seed(schema)
+    if not errors and SERVICE_TEMPLATE.exists():
+        try:
+            render_service_page(None)
+            for r in yaml.safe_load(SEED_SERVICES.read_text())["offerings"]:
+                render_service_page(r)
+        except ValueError as e:
+            errors.append(f"templates/service-offering.md: {e}")
     return errors
 
 
@@ -202,10 +212,13 @@ def validate_service_seed(schema) -> list[str]:
     flagships = set(seed.get("flagships", []))
     for f in flagships - set(names):
         errors.append(f"{where}: flagship '{f}' is not an offering")
+    emerging = set(seed.get("emerging_offerings", []))
+    for f in emerging - set(names):
+        errors.append(f"{where}: emerging offering '{f}' is not an offering")
     for r in rows:
         w = f"{where}.{r['name']}"
         unknown = set(r) - set(SERVICE_SEED_FIELDS) - {
-            "name", "summary", "business_problems", "typical_deliverables",
+            "name", "summary", "business_problems", "indicative_deliverables", "duration_drivers",
             "standardization_opportunities", "evidence"}
         if unknown:
             errors.append(f"{w}: unknown keys {sorted(unknown)}")
@@ -222,6 +235,19 @@ def validate_service_seed(schema) -> list[str]:
             for v in vals:
                 if v not in opts:
                     errors.append(f"{w}: {key} '{v}' not in {prop_name} options")
+        durs = r.get("indicative_duration") or []
+        if durs:
+            order = props["Indicative Duration"]["options"]
+            idx = sorted(order.index(d) for d in durs if d in order)
+            if "Ongoing" not in durs and idx != list(range(idx[0], idx[-1] + 1)):
+                errors.append(f"{w}: indicative_duration must be a contiguous span, got {durs}")
+        if "Retainer" in (r.get("pricing_models") or []) and not (
+                set(r.get("billing_cadences") or []) & {"Weekly", "Bi-Weekly", "Monthly", "Quarterly"}):
+            errors.append(f"{w}: Retainer pricing needs a recurring billing cadence")
+        if r["name"] in emerging and r.get("commercial_availability") != "Emerging":
+            errors.append(f"{w}: listed in emerging_offerings but commercial_availability != Emerging")
+        if r.get("commercial_availability") == "Emerging" and r["name"] not in emerging:
+            errors.append(f"{w}: Emerging availability but not listed in emerging_offerings")
         if r.get("strategic_priority") == "Flagship" and r["name"] not in flagships:
             errors.append(f"{w}: Flagship priority but not listed in flagships")
         if r["name"] in flagships and r.get("strategic_priority") != "Flagship":
@@ -355,6 +381,71 @@ def render(schema, views) -> str:
     return "\n".join(out)
 
 
+SERVICE_TEMPLATE = ROOT / "templates" / "service-offering.md"
+
+
+def render_service_page(row: dict | None) -> str:
+    """Fill templates/service-offering.md. row=None renders the blank database
+    template (placeholders become prompts)."""
+    text = SERVICE_TEMPLATE.read_text()
+    blank = '<span color="gray">To be written.</span>'
+    def fmt(v):
+        if v in (None, "", []):
+            return blank
+        return ", ".join(v) if isinstance(v, list) else str(v)
+    r = row or {}
+    buyers = r.get("target_buyer") or []
+    values = {
+        "summary": fmt(r.get("summary")),
+        "service_line": fmt(r.get("service_line")),
+        "industry_specializations": fmt(r.get("industry_specializations")) if r.get("industry_specializations") or not row
+            else "None specific (all industries)",
+        "engagement_models": fmt(r.get("engagement_models")),
+        "business_problems": fmt(r.get("business_problems")),
+        "target_buyers": "\n".join(f"- {b}" for b in buyers) if buyers else blank,
+        "indicative_duration": fmt(r.get("indicative_duration")),
+        "duration_drivers": fmt(r.get("duration_drivers")),
+        "indicative_deliverables": fmt(r.get("indicative_deliverables")),
+        "pricing_models": fmt(r.get("pricing_models")),
+        "billing_cadences": fmt(r.get("billing_cadences")),
+        "target_maturity": fmt(r.get("target_maturity")),
+    }
+    for k, v in values.items():
+        text = text.replace("{{" + k + "}}", v)
+    leftover = re.findall(r"{{(\w+)}}", text)
+    if leftover:
+        raise ValueError(f"unfilled placeholders: {leftover}")
+    return text
+
+
+def seed_payload(schema) -> dict:
+    """Idempotent seed payload: rows keyed by Name; the executor queries the
+    data source for each Name and creates only missing rows (updates
+    properties on existing rows, never overwrites edited page bodies)."""
+    seed = yaml.safe_load(SEED_SERVICES.read_text())
+    rows = []
+    for r in seed["offerings"]:
+        props = {"Name": r["name"]}
+        for key, prop in SERVICE_SEED_FIELDS.items():
+            if r.get(key) not in (None, [], ""):
+                props[prop] = r[key]
+        props["Summary"] = r["summary"]
+        props["Business Problems Solved"] = r["business_problems"]
+        props["Duration Drivers"] = r["duration_drivers"]
+        props["Indicative Deliverables"] = r["indicative_deliverables"]
+        props["Confidentiality"] = "Internal"
+        props["Review Cycle"] = "Quarterly"
+        rows.append({"key": r["name"], "properties": props, "content": render_service_page(r)})
+    return {"data_source": "services", "upsert_key": "Name",
+            "template": {"name": "Service Offering", "content": render_service_page(None),
+                         "properties": {"Commercial Availability": "In Development",
+                                        "Current Maturity": "Emerging",
+                                        "Strategic Priority": "Core",
+                                        "Confidentiality": "Internal",
+                                        "Review Cycle": "Quarterly"}},
+            "rows": rows}
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "validate"
     schema, views = load()
@@ -372,6 +463,11 @@ def main():
         (ROOT / "build").mkdir(exist_ok=True)
         (ROOT / "build" / "ddl-plan.md").write_text(ddl_plan(schema))
         print("wrote build/ddl-plan.md")
+    elif cmd == "seed":
+        import json
+        out = ROOT / "build" / "seed"; out.mkdir(parents=True, exist_ok=True)
+        (out / "services.json").write_text(json.dumps(seed_payload(schema), indent=2, ensure_ascii=False))
+        print("wrote build/seed/services.json")
     else:
         sys.exit(f"unknown command {cmd}")
 

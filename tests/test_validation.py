@@ -78,6 +78,25 @@ check("unknown option rejected",
 check("pricing must stay blank",
       seed_errors(lambda s: off(s, PIPE).update(starting_price=5000)), "pricing must stay blank")
 
+check("indicative duration must be a contiguous span",
+      seed_errors(lambda s: off(s, PIPE).update(indicative_duration=["1-2 Weeks", "3-6 Months"])),
+      "contiguous span")
+check("Retainer pricing requires a recurring billing cadence",
+      seed_errors(lambda s: off(s, PIPE).update(pricing_models=["Retainer"], billing_cadences=["Milestone-Based"])),
+      "recurring billing cadence")
+check("emerging offerings must be commercially Emerging",
+      seed_errors(lambda s: off(s, "Data Products & SaaS Development").update(commercial_availability="Available")),
+      "emerging_offerings")
+check("approved flagships are exactly the five",
+      [] if set(SEED["flagships"]) == {
+          "Fractional Data & AI Leadership", "Modern Data Platform Implementation",
+          "Enterprise Data Governance & Context Layers",
+          "Custom Business Applications & Decision Platforms",
+          "Intelligent Workflow Automation"} else ["flagship set changed"])
+check("projects and opportunities relate to services (many-to-many relation)",
+      [] if all(any(r["target"] == "services" for r in schema["databases"][db]["relations"])
+                for db in ("projects", "opportunities")) else ["missing relation"])
+
 s2 = copy.deepcopy(schema)
 next(p for p in s2["databases"]["services"]["properties"] if p["name"] == "Evidence Maturity").pop("after_rollups")
 check("formula reading rollups must be after_rollups",

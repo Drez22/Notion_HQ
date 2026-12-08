@@ -1,0 +1,798 @@
+{
+  "data_source": "services",
+  "upsert_key": "Name",
+  "template": {
+    "name": "Service Offering",
+    "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\n<span color=\"gray\">To be written.</span>\n\n**Service line:** <span color=\"gray\">To be written.</span>\\\n**Industry specializations:** <span color=\"gray\">To be written.</span>\\\n**Engagement models:** <span color=\"gray\">To be written.</span>\n\n## 2. Business Problems Solved\n\n<span color=\"gray\">To be written.</span>\n\n## 3. Target Buyers\n\n<span color=\"gray\">To be written.</span>\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** <span color=\"gray\">To be written.</span>\\\n**What drives duration:** <span color=\"gray\">To be written.</span>\n\n**Indicative deliverables:** <span color=\"gray\">To be written.</span>\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** <span color=\"gray\">To be written.</span>\\\n**Billing cadences:** <span color=\"gray\">To be written.</span>\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** <span color=\"gray\">To be written.</span>\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n",
+    "properties": {
+      "Commercial Availability": "In Development",
+      "Current Maturity": "Emerging",
+      "Strategic Priority": "Core",
+      "Confidentiality": "Internal",
+      "Review Cycle": "Quarterly"
+    }
+  },
+  "rows": [
+    {
+      "key": "Fractional Data & AI Leadership",
+      "properties": {
+        "Name": "Fractional Data & AI Leadership",
+        "Service Line": "Data & Technology Strategy",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Flagship",
+        "Target Maturity": "Standardized",
+        "Target Buyer": [
+          "CEO / Founder",
+          "COO / Operations Leader",
+          "CFO / Finance Leader"
+        ],
+        "Engagement Models": [
+          "Fractional Leadership"
+        ],
+        "Pricing Models": [
+          "Retainer"
+        ],
+        "Indicative Duration": [
+          "Ongoing"
+        ],
+        "Billing Cadences": [
+          "Monthly"
+        ],
+        "Summary": "Part-time senior data and AI leadership embedded in the client's leadership team.",
+        "Business Problems Solved": "No senior data/AI leader; scattered initiatives without a roadmap, owner or governance; hiring a full-time executive is premature.",
+        "Duration Drivers": "Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory context.",
+        "Indicative Deliverables": "Data & AI roadmap, operating cadence, vendor and hiring guidance, governance charter, board/leadership reporting.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nPart-time senior data and AI leadership embedded in the client's leadership team.\n\n**Service line:** Data & Technology Strategy\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Fractional Leadership\n\n## 2. Business Problems Solved\n\nNo senior data/AI leader; scattered initiatives without a roadmap, owner or governance; hiring a full-time executive is premature.\n\n## 3. Target Buyers\n\n- CEO / Founder\n- COO / Operations Leader\n- CFO / Finance Leader\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** Ongoing\\\n**What drives duration:** Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory context.\n\n**Indicative deliverables:** Data & AI roadmap, operating cadence, vendor and hiring guidance, governance charter, board/leadership reporting.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Retainer\\\n**Billing cadences:** Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Standardized\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Enterprise Data & AI Strategy",
+      "properties": {
+        "Name": "Enterprise Data & AI Strategy",
+        "Service Line": "Data & Technology Strategy",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "CEO / Founder",
+          "CIO / CTO",
+          "Chief Data / Analytics Officer"
+        ],
+        "Engagement Models": [
+          "Advisory & Discovery",
+          "Defined Project Engagement"
+        ],
+        "Pricing Models": [
+          "Fixed Fee"
+        ],
+        "Indicative Duration": [
+          "3-6 Weeks",
+          "2-3 Months",
+          "3-6 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Monthly"
+        ],
+        "Summary": "Organization-wide data and AI strategy tied to business goals.",
+        "Business Problems Solved": "Data and AI investments lack prioritization, business alignment or a sequenced plan.",
+        "Duration Drivers": "Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory context.",
+        "Indicative Deliverables": "Current-state assessment, prioritized use-case portfolio, target operating model, 12-18 month roadmap.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nOrganization-wide data and AI strategy tied to business goals.\n\n**Service line:** Data & Technology Strategy\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Advisory & Discovery, Defined Project Engagement\n\n## 2. Business Problems Solved\n\nData and AI investments lack prioritization, business alignment or a sequenced plan.\n\n## 3. Target Buyers\n\n- CEO / Founder\n- CIO / CTO\n- Chief Data / Analytics Officer\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Weeks, 2-3 Months, 3-6 Months\\\n**What drives duration:** Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory context.\n\n**Indicative deliverables:** Current-state assessment, prioritized use-case portfolio, target operating model, 12-18 month roadmap.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee\\\n**Billing cadences:** Milestone-Based, Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Technology & Architecture Assessment",
+      "properties": {
+        "Name": "Technology & Architecture Assessment",
+        "Service Line": "Data & Technology Strategy",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "CIO / CTO",
+          "CEO / Founder"
+        ],
+        "Engagement Models": [
+          "Advisory & Discovery"
+        ],
+        "Pricing Models": [
+          "Fixed Fee"
+        ],
+        "Indicative Duration": [
+          "3-6 Weeks",
+          "2-3 Months"
+        ],
+        "Billing Cadences": [
+          "Upfront",
+          "Milestone-Based"
+        ],
+        "Summary": "Independent review of the data and technology stack with a target architecture.",
+        "Business Problems Solved": "Fragile or costly systems, unclear build-vs-buy decisions, technical debt blocking growth.",
+        "Duration Drivers": "Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory context.",
+        "Indicative Deliverables": "Systems inventory, risk and gap findings, target architecture, migration options with cost ranges.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nIndependent review of the data and technology stack with a target architecture.\n\n**Service line:** Data & Technology Strategy\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Advisory & Discovery\n\n## 2. Business Problems Solved\n\nFragile or costly systems, unclear build-vs-buy decisions, technical debt blocking growth.\n\n## 3. Target Buyers\n\n- CIO / CTO\n- CEO / Founder\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Weeks, 2-3 Months\\\n**What drives duration:** Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory context.\n\n**Indicative deliverables:** Systems inventory, risk and gap findings, target architecture, migration options with cost ranges.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee\\\n**Billing cadences:** Upfront, Milestone-Based\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Business Discovery & Solution Design",
+      "properties": {
+        "Name": "Business Discovery & Solution Design",
+        "Service Line": "Data & Technology Strategy",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "CEO / Founder",
+          "COO / Operations Leader",
+          "Product Leader"
+        ],
+        "Engagement Models": [
+          "Advisory & Discovery"
+        ],
+        "Pricing Models": [
+          "Fixed Fee"
+        ],
+        "Indicative Duration": [
+          "1-2 Weeks",
+          "3-6 Weeks"
+        ],
+        "Billing Cadences": [
+          "Upfront",
+          "On Completion"
+        ],
+        "Summary": "Structured discovery that turns a business problem into a scoped, costed solution design.",
+        "Business Problems Solved": "Problem is real but undefined; stakeholders disagree on scope; risk of building the wrong thing.",
+        "Duration Drivers": "Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory context.",
+        "Indicative Deliverables": "Problem statement, requirements, solution design, delivery plan and estimate.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nStructured discovery that turns a business problem into a scoped, costed solution design.\n\n**Service line:** Data & Technology Strategy\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Advisory & Discovery\n\n## 2. Business Problems Solved\n\nProblem is real but undefined; stakeholders disagree on scope; risk of building the wrong thing.\n\n## 3. Target Buyers\n\n- CEO / Founder\n- COO / Operations Leader\n- Product Leader\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 1-2 Weeks, 3-6 Weeks\\\n**What drives duration:** Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory context.\n\n**Indicative deliverables:** Problem statement, requirements, solution design, delivery plan and estimate.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee\\\n**Billing cadences:** Upfront, On Completion\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Modern Data Platform Implementation",
+      "properties": {
+        "Name": "Modern Data Platform Implementation",
+        "Service Line": "Data Engineering & Architecture",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Flagship",
+        "Target Maturity": "Standardized",
+        "Target Buyer": [
+          "CIO / CTO",
+          "Chief Data / Analytics Officer",
+          "CFO / Finance Leader"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement",
+          "Ongoing Consulting & Engineering"
+        ],
+        "Pricing Models": [
+          "Fixed Fee",
+          "Time & Materials"
+        ],
+        "Indicative Duration": [
+          "2-3 Months",
+          "3-6 Months",
+          "6-12 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Monthly"
+        ],
+        "Summary": "Design and build of a cloud data platform as the single source of truth.",
+        "Business Problems Solved": "Data siloed across systems and spreadsheets; slow, unreliable reporting; no foundation for analytics or AI.",
+        "Duration Drivers": "Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements, and client team readiness.",
+        "Indicative Deliverables": "Platform architecture, ingestion pipelines, modeled core datasets, environments and CI/CD, runbook and handover.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nDesign and build of a cloud data platform as the single source of truth.\n\n**Service line:** Data Engineering & Architecture\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Defined Project Engagement, Ongoing Consulting & Engineering\n\n## 2. Business Problems Solved\n\nData siloed across systems and spreadsheets; slow, unreliable reporting; no foundation for analytics or AI.\n\n## 3. Target Buyers\n\n- CIO / CTO\n- Chief Data / Analytics Officer\n- CFO / Finance Leader\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 2-3 Months, 3-6 Months, 6-12 Months\\\n**What drives duration:** Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements, and client team readiness.\n\n**Indicative deliverables:** Platform architecture, ingestion pipelines, modeled core datasets, environments and CI/CD, runbook and handover.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee, Time & Materials\\\n**Billing cadences:** Milestone-Based, Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Standardized\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Data Pipeline & Systems Integration",
+      "properties": {
+        "Name": "Data Pipeline & Systems Integration",
+        "Service Line": "Data Engineering & Architecture",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "CIO / CTO",
+          "COO / Operations Leader"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement",
+          "Ongoing Consulting & Engineering"
+        ],
+        "Pricing Models": [
+          "Time & Materials",
+          "Fixed Fee"
+        ],
+        "Indicative Duration": [
+          "3-6 Weeks",
+          "2-3 Months",
+          "3-6 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Bi-Weekly",
+          "Monthly"
+        ],
+        "Summary": "Reliable pipelines and integrations between operational systems, APIs and the data platform.",
+        "Business Problems Solved": "Manual data movement, brittle integrations, inconsistent data between systems.",
+        "Duration Drivers": "Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements, and client team readiness.",
+        "Indicative Deliverables": "Integration design, production pipelines with monitoring, data contracts, documentation.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nReliable pipelines and integrations between operational systems, APIs and the data platform.\n\n**Service line:** Data Engineering & Architecture\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Defined Project Engagement, Ongoing Consulting & Engineering\n\n## 2. Business Problems Solved\n\nManual data movement, brittle integrations, inconsistent data between systems.\n\n## 3. Target Buyers\n\n- CIO / CTO\n- COO / Operations Leader\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Weeks, 2-3 Months, 3-6 Months\\\n**What drives duration:** Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements, and client team readiness.\n\n**Indicative deliverables:** Integration design, production pipelines with monitoring, data contracts, documentation.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Time & Materials, Fixed Fee\\\n**Billing cadences:** Milestone-Based, Bi-Weekly, Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Data Modeling & Semantic Layer Development",
+      "properties": {
+        "Name": "Data Modeling & Semantic Layer Development",
+        "Service Line": "Data Engineering & Architecture",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "Chief Data / Analytics Officer",
+          "CFO / Finance Leader"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement"
+        ],
+        "Pricing Models": [
+          "Fixed Fee",
+          "Time & Materials"
+        ],
+        "Indicative Duration": [
+          "3-6 Weeks",
+          "2-3 Months",
+          "3-6 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Monthly"
+        ],
+        "Summary": "Business-ready data models and a governed semantic layer with consistent metric definitions.",
+        "Business Problems Solved": "Conflicting numbers across reports; metrics defined differently by each team; slow ad-hoc analysis.",
+        "Duration Drivers": "Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements, and client team readiness.",
+        "Indicative Deliverables": "Dimensional/semantic models, metric catalog, tests, documentation.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nBusiness-ready data models and a governed semantic layer with consistent metric definitions.\n\n**Service line:** Data Engineering & Architecture\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Defined Project Engagement\n\n## 2. Business Problems Solved\n\nConflicting numbers across reports; metrics defined differently by each team; slow ad-hoc analysis.\n\n## 3. Target Buyers\n\n- Chief Data / Analytics Officer\n- CFO / Finance Leader\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Weeks, 2-3 Months, 3-6 Months\\\n**What drives duration:** Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements, and client team readiness.\n\n**Indicative deliverables:** Dimensional/semantic models, metric catalog, tests, documentation.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee, Time & Materials\\\n**Billing cadences:** Milestone-Based, Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Enterprise Data Governance & Context Layers",
+      "properties": {
+        "Name": "Enterprise Data Governance & Context Layers",
+        "Service Line": "Data Engineering & Architecture",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Flagship",
+        "Target Maturity": "Standardized",
+        "Target Buyer": [
+          "Chief Data / Analytics Officer",
+          "CIO / CTO",
+          "Managing Partner / Legal Ops"
+        ],
+        "Industry Specializations": [
+          "Banking",
+          "Financial Services",
+          "Private Lending",
+          "Legal Services"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement",
+          "Ongoing Consulting & Engineering"
+        ],
+        "Pricing Models": [
+          "Fixed Fee",
+          "Retainer"
+        ],
+        "Indicative Duration": [
+          "2-3 Months",
+          "3-6 Months",
+          "6-12 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Monthly"
+        ],
+        "Summary": "Governance, metadata and structured context layers that make enterprise data trustworthy and AI-ready.",
+        "Business Problems Solved": "Unclear data ownership, quality and lineage; AI tools lack reliable business context; compliance exposure.",
+        "Duration Drivers": "Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements, and client team readiness.",
+        "Indicative Deliverables": "Governance framework and roles, data catalog/glossary, quality rules, access policies, AI context layer design.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nGovernance, metadata and structured context layers that make enterprise data trustworthy and AI-ready.\n\n**Service line:** Data Engineering & Architecture\\\n**Industry specializations:** Banking, Financial Services, Private Lending, Legal Services\\\n**Engagement models:** Defined Project Engagement, Ongoing Consulting & Engineering\n\n## 2. Business Problems Solved\n\nUnclear data ownership, quality and lineage; AI tools lack reliable business context; compliance exposure.\n\n## 3. Target Buyers\n\n- Chief Data / Analytics Officer\n- CIO / CTO\n- Managing Partner / Legal Ops\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 2-3 Months, 3-6 Months, 6-12 Months\\\n**What drives duration:** Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements, and client team readiness.\n\n**Indicative deliverables:** Governance framework and roles, data catalog/glossary, quality rules, access policies, AI context layer design.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee, Retainer\\\n**Billing cadences:** Milestone-Based, Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Standardized\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Enterprise Reporting & Business Intelligence",
+      "properties": {
+        "Name": "Enterprise Reporting & Business Intelligence",
+        "Service Line": "Analytics & Decision Science",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "CEO / Founder",
+          "CFO / Finance Leader",
+          "COO / Operations Leader"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement",
+          "Fixed-Fee Solution Development"
+        ],
+        "Pricing Models": [
+          "Fixed Fee",
+          "Time & Materials"
+        ],
+        "Indicative Duration": [
+          "3-6 Weeks",
+          "2-3 Months",
+          "3-6 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Monthly"
+        ],
+        "Summary": "Executive and operational reporting built on governed data.",
+        "Business Problems Solved": "Leaders lack timely, trusted KPIs; reporting is manual and spreadsheet-driven.",
+        "Duration Drivers": "Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already exists.",
+        "Indicative Deliverables": "KPI framework, dashboards, refresh automation, user training.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nExecutive and operational reporting built on governed data.\n\n**Service line:** Analytics & Decision Science\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Defined Project Engagement, Fixed-Fee Solution Development\n\n## 2. Business Problems Solved\n\nLeaders lack timely, trusted KPIs; reporting is manual and spreadsheet-driven.\n\n## 3. Target Buyers\n\n- CEO / Founder\n- CFO / Finance Leader\n- COO / Operations Leader\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Weeks, 2-3 Months, 3-6 Months\\\n**What drives duration:** Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already exists.\n\n**Indicative deliverables:** KPI framework, dashboards, refresh automation, user training.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee, Time & Materials\\\n**Billing cadences:** Milestone-Based, Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Loan Portfolio & Lending Analytics",
+      "properties": {
+        "Name": "Loan Portfolio & Lending Analytics",
+        "Service Line": "Analytics & Decision Science",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "Head of Lending / Credit",
+          "CFO / Finance Leader",
+          "CEO / Founder"
+        ],
+        "Industry Specializations": [
+          "Private Lending",
+          "Banking",
+          "Financial Services"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement",
+          "Fixed-Fee Solution Development"
+        ],
+        "Pricing Models": [
+          "Fixed Fee"
+        ],
+        "Indicative Duration": [
+          "3-6 Weeks",
+          "2-3 Months",
+          "3-6 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based"
+        ],
+        "Summary": "Portfolio, pipeline, risk and performance analytics for lenders.",
+        "Business Problems Solved": "Limited visibility into portfolio risk, concentration, delinquency and loan pipeline performance.",
+        "Duration Drivers": "Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already exists.",
+        "Indicative Deliverables": "Lending data model, portfolio and pipeline dashboards, risk and concentration metrics.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nPortfolio, pipeline, risk and performance analytics for lenders.\n\n**Service line:** Analytics & Decision Science\\\n**Industry specializations:** Private Lending, Banking, Financial Services\\\n**Engagement models:** Defined Project Engagement, Fixed-Fee Solution Development\n\n## 2. Business Problems Solved\n\nLimited visibility into portfolio risk, concentration, delinquency and loan pipeline performance.\n\n## 3. Target Buyers\n\n- Head of Lending / Credit\n- CFO / Finance Leader\n- CEO / Founder\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Weeks, 2-3 Months, 3-6 Months\\\n**What drives duration:** Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already exists.\n\n**Indicative deliverables:** Lending data model, portfolio and pipeline dashboards, risk and concentration metrics.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee\\\n**Billing cadences:** Milestone-Based\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Predictive Analytics & Statistical Modeling",
+      "properties": {
+        "Name": "Predictive Analytics & Statistical Modeling",
+        "Service Line": "Analytics & Decision Science",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "Chief Data / Analytics Officer",
+          "CFO / Finance Leader",
+          "Head of Lending / Credit"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement"
+        ],
+        "Pricing Models": [
+          "Fixed Fee",
+          "Time & Materials"
+        ],
+        "Indicative Duration": [
+          "3-6 Weeks",
+          "2-3 Months",
+          "3-6 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Bi-Weekly"
+        ],
+        "Summary": "Forecasting, scoring and statistical models that inform decisions.",
+        "Business Problems Solved": "Decisions rely on intuition; no forecasts for demand, risk, churn or default.",
+        "Duration Drivers": "Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already exists.",
+        "Indicative Deliverables": "Validated model, methodology documentation, scoring pipeline, performance monitoring.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nForecasting, scoring and statistical models that inform decisions.\n\n**Service line:** Analytics & Decision Science\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Defined Project Engagement\n\n## 2. Business Problems Solved\n\nDecisions rely on intuition; no forecasts for demand, risk, churn or default.\n\n## 3. Target Buyers\n\n- Chief Data / Analytics Officer\n- CFO / Finance Leader\n- Head of Lending / Credit\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Weeks, 2-3 Months, 3-6 Months\\\n**What drives duration:** Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already exists.\n\n**Indicative deliverables:** Validated model, methodology documentation, scoring pipeline, performance monitoring.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee, Time & Materials\\\n**Billing cadences:** Milestone-Based, Bi-Weekly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Financial & Operational Decision Modeling",
+      "properties": {
+        "Name": "Financial & Operational Decision Modeling",
+        "Service Line": "Analytics & Decision Science",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "CFO / Finance Leader",
+          "CEO / Founder",
+          "COO / Operations Leader"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement",
+          "Advisory & Discovery"
+        ],
+        "Pricing Models": [
+          "Fixed Fee"
+        ],
+        "Indicative Duration": [
+          "1-2 Weeks",
+          "3-6 Weeks",
+          "2-3 Months"
+        ],
+        "Billing Cadences": [
+          "Upfront",
+          "Milestone-Based"
+        ],
+        "Summary": "Scenario, unit-economics and capacity models for financial and operational decisions.",
+        "Business Problems Solved": "Major decisions (pricing, hiring, capital, expansion) made without quantified scenarios.",
+        "Duration Drivers": "Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already exists.",
+        "Indicative Deliverables": "Decision model, scenario analysis, assumptions register, executive readout.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nScenario, unit-economics and capacity models for financial and operational decisions.\n\n**Service line:** Analytics & Decision Science\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Defined Project Engagement, Advisory & Discovery\n\n## 2. Business Problems Solved\n\nMajor decisions (pricing, hiring, capital, expansion) made without quantified scenarios.\n\n## 3. Target Buyers\n\n- CFO / Finance Leader\n- CEO / Founder\n- COO / Operations Leader\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 1-2 Weeks, 3-6 Weeks, 2-3 Months\\\n**What drives duration:** Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already exists.\n\n**Indicative deliverables:** Decision model, scenario analysis, assumptions register, executive readout.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee\\\n**Billing cadences:** Upfront, Milestone-Based\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Marketing Attribution & Performance Analytics",
+      "properties": {
+        "Name": "Marketing Attribution & Performance Analytics",
+        "Service Line": "Analytics & Decision Science",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "Marketing Leader",
+          "CEO / Founder"
+        ],
+        "Industry Specializations": [
+          "Media & Digital Publishing",
+          "Professional Services",
+          "Financial Services"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement",
+          "Ongoing Consulting & Engineering"
+        ],
+        "Pricing Models": [
+          "Fixed Fee",
+          "Retainer"
+        ],
+        "Indicative Duration": [
+          "3-6 Weeks",
+          "2-3 Months",
+          "3-6 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Monthly"
+        ],
+        "Summary": "Attribution and channel performance analytics that connect spend to revenue.",
+        "Business Problems Solved": "Unclear which channels drive revenue; marketing spend can't be justified or optimized.",
+        "Duration Drivers": "Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already exists.",
+        "Indicative Deliverables": "Tracking and data audit, attribution model, channel performance dashboards.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nAttribution and channel performance analytics that connect spend to revenue.\n\n**Service line:** Analytics & Decision Science\\\n**Industry specializations:** Media & Digital Publishing, Professional Services, Financial Services\\\n**Engagement models:** Defined Project Engagement, Ongoing Consulting & Engineering\n\n## 2. Business Problems Solved\n\nUnclear which channels drive revenue; marketing spend can't be justified or optimized.\n\n## 3. Target Buyers\n\n- Marketing Leader\n- CEO / Founder\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Weeks, 2-3 Months, 3-6 Months\\\n**What drives duration:** Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already exists.\n\n**Indicative deliverables:** Tracking and data audit, attribution model, channel performance dashboards.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee, Retainer\\\n**Billing cadences:** Milestone-Based, Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "AI Readiness & Enablement",
+      "properties": {
+        "Name": "AI Readiness & Enablement",
+        "Service Line": "AI & Intelligent Automation",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "CEO / Founder",
+          "CIO / CTO",
+          "COO / Operations Leader"
+        ],
+        "Engagement Models": [
+          "Advisory & Discovery",
+          "Training & Workshops"
+        ],
+        "Pricing Models": [
+          "Fixed Fee"
+        ],
+        "Indicative Duration": [
+          "3-6 Weeks",
+          "2-3 Months"
+        ],
+        "Billing Cadences": [
+          "Upfront",
+          "Milestone-Based"
+        ],
+        "Summary": "Assessment of data, process and people readiness for AI, with a prioritized enablement plan.",
+        "Business Problems Solved": "Pressure to \"do AI\" without knowing where it pays off or what must be fixed first.",
+        "Duration Drivers": "Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop design.",
+        "Indicative Deliverables": "Readiness scorecard, prioritized use cases, AI policy guidance, enablement plan.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nAssessment of data, process and people readiness for AI, with a prioritized enablement plan.\n\n**Service line:** AI & Intelligent Automation\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Advisory & Discovery, Training & Workshops\n\n## 2. Business Problems Solved\n\nPressure to \"do AI\" without knowing where it pays off or what must be fixed first.\n\n## 3. Target Buyers\n\n- CEO / Founder\n- CIO / CTO\n- COO / Operations Leader\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Weeks, 2-3 Months\\\n**What drives duration:** Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop design.\n\n**Indicative deliverables:** Readiness scorecard, prioritized use cases, AI policy guidance, enablement plan.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee\\\n**Billing cadences:** Upfront, Milestone-Based\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Intelligent Document Processing",
+      "properties": {
+        "Name": "Intelligent Document Processing",
+        "Service Line": "AI & Intelligent Automation",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "Head of Lending / Credit",
+          "Managing Partner / Legal Ops",
+          "COO / Operations Leader"
+        ],
+        "Industry Specializations": [
+          "Private Lending",
+          "Banking",
+          "Financial Services",
+          "Legal Services"
+        ],
+        "Engagement Models": [
+          "Fixed-Fee Solution Development",
+          "Defined Project Engagement"
+        ],
+        "Pricing Models": [
+          "Fixed Fee",
+          "Value-Based"
+        ],
+        "Indicative Duration": [
+          "2-3 Months",
+          "3-6 Months",
+          "6-12 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Monthly"
+        ],
+        "Summary": "AI extraction, classification and review of high-volume documents.",
+        "Business Problems Solved": "Manual review of loan files, contracts and legal documents is slow, costly and error-prone.",
+        "Duration Drivers": "Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop design.",
+        "Indicative Deliverables": "Document pipeline, extraction models/prompts, human-in-the-loop review workflow, accuracy reporting.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nAI extraction, classification and review of high-volume documents.\n\n**Service line:** AI & Intelligent Automation\\\n**Industry specializations:** Private Lending, Banking, Financial Services, Legal Services\\\n**Engagement models:** Fixed-Fee Solution Development, Defined Project Engagement\n\n## 2. Business Problems Solved\n\nManual review of loan files, contracts and legal documents is slow, costly and error-prone.\n\n## 3. Target Buyers\n\n- Head of Lending / Credit\n- Managing Partner / Legal Ops\n- COO / Operations Leader\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 2-3 Months, 3-6 Months, 6-12 Months\\\n**What drives duration:** Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop design.\n\n**Indicative deliverables:** Document pipeline, extraction models/prompts, human-in-the-loop review workflow, accuracy reporting.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee, Value-Based\\\n**Billing cadences:** Milestone-Based, Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Intelligent Workflow Automation",
+      "properties": {
+        "Name": "Intelligent Workflow Automation",
+        "Service Line": "AI & Intelligent Automation",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Flagship",
+        "Target Maturity": "Standardized",
+        "Target Buyer": [
+          "COO / Operations Leader",
+          "CEO / Founder",
+          "Head of Lending / Credit"
+        ],
+        "Engagement Models": [
+          "Fixed-Fee Solution Development",
+          "Defined Project Engagement",
+          "Ongoing Consulting & Engineering"
+        ],
+        "Pricing Models": [
+          "Fixed Fee",
+          "Value-Based",
+          "Retainer"
+        ],
+        "Indicative Duration": [
+          "3-6 Weeks",
+          "2-3 Months",
+          "3-6 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Monthly"
+        ],
+        "Summary": "Automation of multi-step business workflows combining integrations, rules and AI.",
+        "Business Problems Solved": "Teams spend hours on repetitive handoffs, data entry and approvals across systems.",
+        "Duration Drivers": "Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop design.",
+        "Indicative Deliverables": "Process map, automated workflows, monitoring and exception handling, ROI baseline.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nAutomation of multi-step business workflows combining integrations, rules and AI.\n\n**Service line:** AI & Intelligent Automation\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Fixed-Fee Solution Development, Defined Project Engagement, Ongoing Consulting & Engineering\n\n## 2. Business Problems Solved\n\nTeams spend hours on repetitive handoffs, data entry and approvals across systems.\n\n## 3. Target Buyers\n\n- COO / Operations Leader\n- CEO / Founder\n- Head of Lending / Credit\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Weeks, 2-3 Months, 3-6 Months\\\n**What drives duration:** Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop design.\n\n**Indicative deliverables:** Process map, automated workflows, monitoring and exception handling, ROI baseline.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee, Value-Based, Retainer\\\n**Billing cadences:** Milestone-Based, Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Standardized\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Custom AI Agents & Assistants",
+      "properties": {
+        "Name": "Custom AI Agents & Assistants",
+        "Service Line": "AI & Intelligent Automation",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "CEO / Founder",
+          "COO / Operations Leader",
+          "CIO / CTO"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement",
+          "Fixed-Fee Solution Development"
+        ],
+        "Pricing Models": [
+          "Fixed Fee",
+          "Time & Materials"
+        ],
+        "Indicative Duration": [
+          "3-6 Weeks",
+          "2-3 Months",
+          "3-6 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Bi-Weekly"
+        ],
+        "Summary": "Purpose-built AI agents and assistants grounded in company data and tools.",
+        "Business Problems Solved": "Knowledge is hard to find; staff need expert support; tasks need judgment that simple automation can't handle.",
+        "Duration Drivers": "Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop design.",
+        "Indicative Deliverables": "Agent design, knowledge/context integration, evaluation suite, guardrails, deployment.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nPurpose-built AI agents and assistants grounded in company data and tools.\n\n**Service line:** AI & Intelligent Automation\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Defined Project Engagement, Fixed-Fee Solution Development\n\n## 2. Business Problems Solved\n\nKnowledge is hard to find; staff need expert support; tasks need judgment that simple automation can't handle.\n\n## 3. Target Buyers\n\n- CEO / Founder\n- COO / Operations Leader\n- CIO / CTO\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Weeks, 2-3 Months, 3-6 Months\\\n**What drives duration:** Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop design.\n\n**Indicative deliverables:** Agent design, knowledge/context integration, evaluation suite, guardrails, deployment.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee, Time & Materials\\\n**Billing cadences:** Milestone-Based, Bi-Weekly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Enterprise AI Training & Workshops",
+      "properties": {
+        "Name": "Enterprise AI Training & Workshops",
+        "Service Line": "AI & Intelligent Automation",
+        "Commercial Availability": "Emerging",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "CEO / Founder",
+          "COO / Operations Leader",
+          "Managing Partner / Legal Ops"
+        ],
+        "Engagement Models": [
+          "Training & Workshops"
+        ],
+        "Pricing Models": [
+          "Fixed Fee"
+        ],
+        "Indicative Duration": [
+          "1-2 Weeks",
+          "3-6 Weeks"
+        ],
+        "Billing Cadences": [
+          "Upfront",
+          "On Completion"
+        ],
+        "Summary": "Hands-on AI training for leadership and teams.",
+        "Business Problems Solved": "Low AI literacy, inconsistent or risky tool use, no shared understanding of opportunities.",
+        "Duration Drivers": "Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop design.",
+        "Indicative Deliverables": "Tailored workshop, materials, use-case backlog, usage guidelines.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nHands-on AI training for leadership and teams.\n\n**Service line:** AI & Intelligent Automation\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Training & Workshops\n\n## 2. Business Problems Solved\n\nLow AI literacy, inconsistent or risky tool use, no shared understanding of opportunities.\n\n## 3. Target Buyers\n\n- CEO / Founder\n- COO / Operations Leader\n- Managing Partner / Legal Ops\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 1-2 Weeks, 3-6 Weeks\\\n**What drives duration:** Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop design.\n\n**Indicative deliverables:** Tailored workshop, materials, use-case backlog, usage guidelines.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee\\\n**Billing cadences:** Upfront, On Completion\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Custom Business Applications & Decision Platforms",
+      "properties": {
+        "Name": "Custom Business Applications & Decision Platforms",
+        "Service Line": "Custom Application Development",
+        "Commercial Availability": "Available",
+        "Strategic Priority": "Flagship",
+        "Target Maturity": "Standardized",
+        "Target Buyer": [
+          "CEO / Founder",
+          "COO / Operations Leader",
+          "Head of Lending / Credit"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement",
+          "Fixed-Fee Solution Development",
+          "Ongoing Consulting & Engineering"
+        ],
+        "Pricing Models": [
+          "Fixed Fee",
+          "Time & Materials",
+          "Retainer"
+        ],
+        "Indicative Duration": [
+          "2-3 Months",
+          "3-6 Months",
+          "6-12 Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Bi-Weekly",
+          "Monthly"
+        ],
+        "Summary": "Custom internal applications and decision platforms that put data and workflows in one place.",
+        "Business Problems Solved": "Critical processes run on spreadsheets and email; off-the-shelf software doesn't fit the business.",
+        "Duration Drivers": "Feature scope, user roles, integrations, security/compliance requirements, and scale targets.",
+        "Indicative Deliverables": "Requirements and UX, production application, integrations, admin documentation, support plan.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nCustom internal applications and decision platforms that put data and workflows in one place.\n\n**Service line:** Custom Application Development\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Defined Project Engagement, Fixed-Fee Solution Development, Ongoing Consulting & Engineering\n\n## 2. Business Problems Solved\n\nCritical processes run on spreadsheets and email; off-the-shelf software doesn't fit the business.\n\n## 3. Target Buyers\n\n- CEO / Founder\n- COO / Operations Leader\n- Head of Lending / Credit\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 2-3 Months, 3-6 Months, 6-12 Months\\\n**What drives duration:** Feature scope, user roles, integrations, security/compliance requirements, and scale targets.\n\n**Indicative deliverables:** Requirements and UX, production application, integrations, admin documentation, support plan.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Fixed Fee, Time & Materials, Retainer\\\n**Billing cadences:** Milestone-Based, Bi-Weekly, Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Standardized\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    },
+    {
+      "key": "Data Products & SaaS Development",
+      "properties": {
+        "Name": "Data Products & SaaS Development",
+        "Service Line": "Custom Application Development",
+        "Commercial Availability": "Emerging",
+        "Strategic Priority": "Core",
+        "Target Maturity": "Repeatable",
+        "Target Buyer": [
+          "CEO / Founder",
+          "Product Leader"
+        ],
+        "Engagement Models": [
+          "Defined Project Engagement",
+          "Ongoing Consulting & Engineering"
+        ],
+        "Pricing Models": [
+          "Time & Materials",
+          "Fixed Fee"
+        ],
+        "Indicative Duration": [
+          "3-6 Months",
+          "6-12 Months",
+          "12+ Months"
+        ],
+        "Billing Cadences": [
+          "Milestone-Based",
+          "Monthly"
+        ],
+        "Summary": "Design and build of external data products and SaaS applications.",
+        "Business Problems Solved": "A data asset or idea needs to become a commercial product, fast and on a scalable architecture.",
+        "Duration Drivers": "Feature scope, user roles, integrations, security/compliance requirements, and scale targets.",
+        "Indicative Deliverables": "Product architecture, MVP, multi-tenant data/auth foundation, launch plan.",
+        "Confidentiality": "Internal",
+        "Review Cycle": "Quarterly"
+      },
+      "content": "<callout icon=\"📘\" color=\"gray_bg\">\n<b>Living documentation.</b> This page evolves as Drezdan Analytics builds the capability. Durations and deliverables are <b>indicative, not contractual</b>; contracted scope lives in the SOW (Agreements). Industry specializations show where we specialize, not who is eligible: every offering is available to every industry.\n</callout>\n\n## 1. Service Overview\n\nDesign and build of external data products and SaaS applications.\n\n**Service line:** Custom Application Development\\\n**Industry specializations:** None specific (all industries)\\\n**Engagement models:** Defined Project Engagement, Ongoing Consulting & Engineering\n\n## 2. Business Problems Solved\n\nA data asset or idea needs to become a commercial product, fast and on a scalable architecture.\n\n## 3. Target Buyers\n\n- CEO / Founder\n- Product Leader\n\n## 4. Discovery Questions\n\n<span color=\"gray\">Questions that qualify the opportunity and size the engagement. Refine after every discovery call.</span>\n\n- What business decision or process is this meant to improve, and how is it measured today?\n- Who owns the outcome, and who signs off on scope and budget?\n- Which systems, data sources and teams are involved?\n- What has already been tried, and why did it fall short?\n- What constraints apply (timeline, regulation, security, budget)?\n\n## 5. Delivery Methodology\n\n<span color=\"gray\">Link the canonical Methodology / Playbook page from the Knowledge Base once it exists (Service Offerings → Knowledge).</span>\n\n**Indicative duration:** 3-6 Months, 6-12 Months, 12+ Months\\\n**What drives duration:** Feature scope, user roles, integrations, security/compliance requirements, and scale targets.\n\n**Indicative deliverables:** Product architecture, MVP, multi-tenant data/auth foundation, launch plan.\n\n## 6. Reference Architecture\n\n<span color=\"gray\">Link the Architecture page from the Knowledge Base (Knowledge Type = Architecture). Summarize the standard components and options here.</span>\n\n## 7. Reusable Assets & Accelerators\n\n<span color=\"gray\">Assets are Knowledge Base pages with Knowledge Type = Reusable Asset, linked through the Knowledge relation. The Reusable Assets count on this page only counts published assets.</span>\n\n## 8. Commercial & Pricing Framework\n\n**Pricing models:** Time & Materials, Fixed Fee\\\n**Billing cadences:** Milestone-Based, Monthly\\\n**Starting price:** <span color=\"gray\">Not yet set</span>\n\n<span color=\"gray\">Record the pricing rationale, packaging options, and what's included vs. charged separately here. Pricing model (how it's priced) and billing cadence (when it's invoiced) are set independently.</span>\n\n## 9. Related Client Projects\n\n<span color=\"gray\">Shown from the Projects relation. At each project's close-out, add its Reuse Notes to Section 11.</span>\n\n## 10. Case Studies & Business Outcomes\n\n<span color=\"gray\">Shown from the Outcomes and Content relations. Only client-approved outcomes and case studies may be used externally.</span>\n\n## 11. Standardization Roadmap\n\n**Current maturity:** <span color=\"gray\">see Current Maturity / Maturity Check properties</span>\\\n**Target maturity:** Repeatable\n\n<span color=\"gray\">Evidence gates (docs/08): Standardized needs ≥3 completed projects, a published methodology, a published reusable asset, a documented outcome and indicative deliverables. Productized also needs ≥2 outcomes, a client-approved case study and pricing.</span>\n\n- [ ] Document the delivery methodology\n- [ ] Publish the reference architecture\n- [ ] Package a first reusable asset or accelerator\n- [ ] Document outcomes from completed projects\n- [ ] Define the standard scope and SOW template\n"
+    }
+  ]
+}

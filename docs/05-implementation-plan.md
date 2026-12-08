@@ -13,11 +13,11 @@ Each phase ends with a review gate. Nothing is created in Notion until you appro
 
 ## Phase 0 — Decisions & foundations (you + me, ~30 min)
 
-- [ ] Review this proposal and answer the open questions (README).
+- [x] Review this proposal and answer the open questions (README).
 - [x] Confirm the Notion plan tier: **Business**.
 - [x] Choose the HQ location: **Drezdan Analytics** teamspace.
-- [ ] Approve the v0.2 service model and the Outcomes database.
-- [ ] Review the draft service offerings (`schema/seed/services.yaml`).
+- [x] Approve the service model (v0.4). Outcomes database included per recommendation.
+- [x] Approve the 20 service offerings and 5 flagships.
 - [ ] Create the **Drezdan Analytics HQ** page (MCP or manual) and record its ID in the registry.
 - [x] Push this repo to GitHub: `Drez22/notion_hq`.
 

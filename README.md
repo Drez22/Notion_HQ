@@ -2,7 +2,7 @@
 
 Version-controlled design for the Drezdan Analytics company operating system in Notion.
 
-**Status: PROPOSED v0.3. Service catalog (20 offerings) and maturity framework added. Nothing has been created in Notion yet.**
+**Status: APPROVED v0.4. Implementation in progress (see `docs/05-implementation-plan.md` and `registry/notion_ids.json`).**
 
 ## Contents
 
@@ -19,7 +19,8 @@ Version-controlled design for the Drezdan Analytics company operating system in 
 | `docs/08-service-taxonomy.md` | Service lines vs offerings vs industries vs engagement models; productization model |
 | `schema/databases.yaml` | **Source of truth** for the data model |
 | `schema/views.yaml` | View and area-page definitions (Notion view DSL) |
-| `schema/seed/*.yaml` | Draft seed data: service offerings, canonical knowledge pages |
+| `schema/seed/*.yaml` | Seed data: 20 service offerings (approved), canonical knowledge pages |
+| `templates/service-offering.md` | Living service page structure (database template + seeded page bodies) |
 | `scripts/schema_tool.py` | `validate` (schema, views, formulas, seed rules) · `render` · `ddl` |
 | `tests/test_validation.py` | Proves the validation rules (incl. the maturity evidence gate) |
 | `registry/notion_ids.json` | Logical key → Notion ID map (empty until build) |
@@ -48,11 +49,11 @@ python3 scripts/schema_tool.py validate && python3 tests/test_validation.py && p
 | D4 | **Full build**, not the 8-database cut. v0.2 adds a 13th database, **Outcomes** (needed for the service model) | 2026-12-08 |
 | D5 | Repo: `Drez22/notion_hq` | 2026-12-08 |
 | D6 | Service lines, industries and engagement models adopted as given (docs/08) | 2026-12-08 |
+| D8 | v0.4 refinements: billing cadence separated from pricing model; indicative duration spans + drivers; industry specializations (not restrictions); Commercial Availability vs Technical Capability vs Maturity; Training & Workshops and Data Products & SaaS are Emerging commercial offerings; 11-section living service pages | 2026-12-08 |
 | D7 | 20 service offerings, 5 preliminary flagships, 5-stage maturity framework. Pricing models are multi-select, pricing left blank. No Standardized/Productized claims without evidence | 2026-12-08 |
 
 ## Remaining open items
 
-1. Review the drafted descriptions (problems, buyers, duration, deliverables) in `schema/seed/services.yaml`, and the defaults: non-flagship priority = Core, target = Repeatable, market status = Available.
-   Current Maturity is set per offering during Phase 4, not now.
+1. Phase 4 assessment session: set Technical Capability and Current Maturity per offering.
 2. Approve **Outcomes** as the 13th database (or fold it into Projects; see 06).
 3. Recommended: adopt bookkeeping software for tax and expenses. Otherwise add an Expenses database in Phase 6.

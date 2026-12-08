@@ -64,7 +64,7 @@ CREATE TABLE (
   "Name" TITLE,
   "Stage" STATUS('Lead':default:to_do, 'Qualified':default:to_do, 'Discovery':default:in_progress, 'Proposal':default:in_progress, 'Negotiation':default:in_progress, 'Won':default:complete, 'Lost':default:complete, 'Disqualified':default:complete),
   "Engagement Model" SELECT('Fractional Leadership', 'Ongoing Consulting & Engineering', 'Defined Project Engagement', 'Fixed-Fee Solution Development', 'Advisory & Discovery', 'Training & Workshops'),
-  "Pricing Model" SELECT('Fixed Fee', 'Time & Materials', 'Monthly Retainer', 'Value-Based', 'Non-Billable'),
+  "Pricing Model" SELECT('Fixed Fee', 'Time & Materials', 'Retainer', 'Value-Based', 'Non-Billable'),
   "Estimated Value" NUMBER FORMAT 'dollar',
   "Probability" NUMBER FORMAT 'percent',
   "Expected Close Date" DATE,
@@ -91,7 +91,7 @@ CREATE TABLE (
   "Status" STATUS('Not Started':default:to_do, 'Planning':default:to_do, 'Active':default:in_progress, 'On Hold':default:in_progress, 'Completed':default:complete, 'Cancelled':default:complete),
   "Health" SELECT('On Track', 'At Risk', 'Off Track'),
   "Engagement Model" SELECT('Fractional Leadership', 'Ongoing Consulting & Engineering', 'Defined Project Engagement', 'Fixed-Fee Solution Development', 'Advisory & Discovery', 'Training & Workshops'),
-  "Pricing Model" SELECT('Fixed Fee', 'Time & Materials', 'Monthly Retainer', 'Value-Based', 'Non-Billable'),
+  "Pricing Model" SELECT('Fixed Fee', 'Time & Materials', 'Retainer', 'Value-Based', 'Non-Billable'),
   "Start Date" DATE,
   "Target End Date" DATE,
   "Actual End Date" DATE,
@@ -179,19 +179,22 @@ CREATE TABLE (
   "Review Cycle" SELECT('Monthly', 'Quarterly', 'Semi-Annual', 'Annual', 'None'),
   "Name" TITLE,
   "Service Line" SELECT('Data Engineering & Architecture', 'Analytics & Decision Science', 'AI & Intelligent Automation', 'Custom Application Development', 'Data & Technology Strategy'),
-  "Market Status" SELECT('In Development', 'Available', 'Featured', 'Paused', 'Retired'),
+  "Commercial Availability" SELECT('In Development', 'Emerging', 'Available', 'Featured', 'Paused', 'Retired') COMMENT 'Can we sell it today? Independent of Technical Capability and Current Maturity.',
+  "Technical Capability" SELECT('Exploring', 'Developing', 'Proficient', 'Expert') COMMENT 'Depth of delivery expertise. Independent of packaging (maturity) and sales status.',
   "Strategic Priority" SELECT('Flagship', 'Core', 'Opportunistic', 'Sunset'),
   "Current Maturity" SELECT('Emerging', 'Custom', 'Repeatable', 'Standardized', 'Productized') COMMENT 'Founder assessment. Standardized/Productized only with evidence (see Maturity Check).',
   "Target Maturity" SELECT('Emerging', 'Custom', 'Repeatable', 'Standardized', 'Productized'),
   "Summary" RICH_TEXT COMMENT 'What the offering is, 1-2 sentences (agent abstract).',
   "Business Problems Solved" RICH_TEXT,
   "Target Buyer" MULTI_SELECT('CEO / Founder', 'CFO / Finance Leader', 'COO / Operations Leader', 'CIO / CTO', 'Chief Data / Analytics Officer', 'Head of Lending / Credit', 'Managing Partner / Legal Ops', 'Marketing Leader', 'Product Leader'),
-  "Target Industries" MULTI_SELECT('Private Lending', 'Banking', 'Financial Services', 'Legal Services', 'Real Estate', 'Professional Services', 'Media & Digital Publishing', 'Other') COMMENT 'Empty = industry-agnostic.',
+  "Industry Specializations" MULTI_SELECT('Private Lending', 'Banking', 'Financial Services', 'Legal Services', 'Real Estate', 'Professional Services', 'Media & Digital Publishing', 'Other') COMMENT 'Where we specialize. NOT an eligibility restriction: every offering is available to every industry.',
   "Engagement Models" MULTI_SELECT('Fractional Leadership', 'Ongoing Consulting & Engineering', 'Defined Project Engagement', 'Fixed-Fee Solution Development', 'Advisory & Discovery', 'Training & Workshops'),
-  "Pricing Models" MULTI_SELECT('Fixed Fee', 'Time & Materials', 'Monthly Retainer', 'Value-Based', 'Non-Billable'),
+  "Pricing Models" MULTI_SELECT('Fixed Fee', 'Time & Materials', 'Retainer', 'Value-Based', 'Non-Billable'),
+  "Billing Cadences" MULTI_SELECT('Weekly', 'Bi-Weekly', 'Monthly', 'Quarterly', 'Milestone-Based', 'Upfront', 'On Completion') COMMENT 'Supported invoicing cadences, independent of pricing model.',
   "Starting Price" NUMBER FORMAT 'dollar' COMMENT 'Left blank until pricing is set.',
-  "Typical Duration" SELECT('1-2 Weeks', '3-6 Weeks', '2-3 Months', '3-6 Months', '6+ Months', 'Ongoing'),
-  "Typical Deliverables" RICH_TEXT,
+  "Indicative Duration" MULTI_SELECT('1-2 Weeks', '3-6 Weeks', '2-3 Months', '3-6 Months', '6-12 Months', '12+ Months', 'Ongoing') COMMENT 'Contiguous span of ranges from smaller to enterprise-complexity engagements. Indicative, not contractual.',
+  "Duration Drivers" RICH_TEXT COMMENT 'What pushes an engagement toward the long end (scale, systems, regulation, stakeholders).',
+  "Indicative Deliverables" RICH_TEXT COMMENT 'Indicative, not contractual. Contracted scope lives in the SOW (Agreements).',
   "Standardization Opportunities" RICH_TEXT COMMENT 'What to template, automate or package next. Fed by Projects → Reuse Notes.'
 )
 ```
@@ -230,10 +233,11 @@ CREATE TABLE (
   "Agreement Type" SELECT('MSA', 'SOW', 'NDA', 'Change Order', 'Subcontractor Agreement', 'Partner Agreement'),
   "Status" STATUS('Draft':default:to_do, 'Under Review':default:in_progress, 'Out for Signature':default:in_progress, 'Active':default:complete, 'Expired':default:complete, 'Terminated':default:complete),
   "Engagement Model" SELECT('Fractional Leadership', 'Ongoing Consulting & Engineering', 'Defined Project Engagement', 'Fixed-Fee Solution Development', 'Advisory & Discovery', 'Training & Workshops'),
-  "Pricing Model" SELECT('Fixed Fee', 'Time & Materials', 'Monthly Retainer', 'Value-Based', 'Non-Billable'),
+  "Pricing Model" SELECT('Fixed Fee', 'Time & Materials', 'Retainer', 'Value-Based', 'Non-Billable'),
   "Contract Value" NUMBER FORMAT 'dollar',
   "Start Date" DATE,
   "End Date" DATE,
+  "Billing Cadence" SELECT('Weekly', 'Bi-Weekly', 'Monthly', 'Quarterly', 'Milestone-Based', 'Upfront', 'On Completion'),
   "Payment Terms" SELECT('Due on Receipt', 'Net 15', 'Net 30', 'Net 45', 'Net 60'),
   "Document Link" URL
 )
@@ -384,5 +388,5 @@ CREATE TABLE (
 
 ## Step 5 — formulas that read rollups
 
-- `<id:services>`: `ADD COLUMN "Evidence Maturity" FORMULA('ifs(prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 2 and prop("Case Studies") >= 1 and not empty(prop("Typical Deliverables")) and not empty(prop("Starting Price")), "Productized", prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 1 and not empty(prop("Typical Deliverables")), "Standardized", prop("Projects Delivered") >= 2 and prop("Methodologies") >= 1, "Repeatable", prop("Projects Delivered") >= 1, "Custom", "Emerging")') COMMENT 'Highest stage the linked evidence supports (gates in docs/08).'`
+- `<id:services>`: `ADD COLUMN "Evidence Maturity" FORMULA('ifs(prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 2 and prop("Case Studies") >= 1 and not empty(prop("Indicative Deliverables")) and not empty(prop("Starting Price")), "Productized", prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 1 and not empty(prop("Indicative Deliverables")), "Standardized", prop("Projects Delivered") >= 2 and prop("Methodologies") >= 1, "Repeatable", prop("Projects Delivered") >= 1, "Custom", "Emerging")') COMMENT 'Highest stage the linked evidence supports (gates in docs/08).'`
 - `<id:services>`: `ADD COLUMN "Maturity Check" FORMULA('if(empty(prop("Current Maturity")), "Not Assessed", if(ifs(prop("Current Maturity") == "Emerging", 1, prop("Current Maturity") == "Custom", 2, prop("Current Maturity") == "Repeatable", 3, prop("Current Maturity") == "Standardized", 4, 5) <= ifs(prop("Evidence Maturity") == "Emerging", 1, prop("Evidence Maturity") == "Custom", 2, prop("Evidence Maturity") == "Repeatable", 3, prop("Evidence Maturity") == "Standardized", 4, 5), "Supported", if(prop("Current Maturity") == "Standardized" or prop("Current Maturity") == "Productized", "Blocked: Insufficient Evidence", "Unverified")))') COMMENT 'Blocked = Standardized/Productized claimed without evidence.'`

@@ -126,7 +126,7 @@ Sales pipeline from first lead to won/lost. Tagged with one or more Service Line
 | Name | title |  |
 | Stage | status — to_do: Lead, Qualified · in_progress: Discovery, Proposal, Negotiation · complete: Won, Lost, Disqualified |  |
 | Engagement Model | select — Fractional Leadership, Ongoing Consulting & Engineering, Defined Project Engagement, Fixed-Fee Solution Development, Advisory & Discovery, Training & Workshops |  |
-| Pricing Model | select — Fixed Fee, Time & Materials, Monthly Retainer, Value-Based, Non-Billable |  |
+| Pricing Model | select — Fixed Fee, Time & Materials, Retainer, Value-Based, Non-Billable |  |
 | Estimated Value | number (dollar) |  |
 | Probability | number (percent) |  |
 | Expected Close Date | date |  |
@@ -160,7 +160,7 @@ Client engagements AND internal initiatives (strategy, marketing, ops). Project 
 | Status | status — to_do: Not Started, Planning · in_progress: Active, On Hold · complete: Completed, Cancelled |  |
 | Health | select — On Track, At Risk, Off Track |  |
 | Engagement Model | select — Fractional Leadership, Ongoing Consulting & Engineering, Defined Project Engagement, Fixed-Fee Solution Development, Advisory & Discovery, Training & Workshops |  |
-| Pricing Model | select — Fixed Fee, Time & Materials, Monthly Retainer, Value-Based, Non-Billable |  |
+| Pricing Model | select — Fixed Fee, Time & Materials, Retainer, Value-Based, Non-Billable |  |
 | Start Date | date |  |
 | Target End Date | date |  |
 | Actual End Date | date |  |
@@ -275,21 +275,24 @@ Catalog of individual service offerings. Each offering belongs to one Service Li
 |---|---|---|
 | Name | title |  |
 | Service Line | select — Data Engineering & Architecture, Analytics & Decision Science, AI & Intelligent Automation, Custom Application Development, Data & Technology Strategy |  |
-| Market Status | select — In Development, Available, Featured, Paused, Retired |  |
+| Commercial Availability | select — In Development, Emerging, Available, Featured, Paused, Retired | Can we sell it today? Independent of Technical Capability and Current Maturity. |
+| Technical Capability | select — Exploring, Developing, Proficient, Expert | Depth of delivery expertise. Independent of packaging (maturity) and sales status. |
 | Strategic Priority | select — Flagship, Core, Opportunistic, Sunset |  |
 | Current Maturity | select — Emerging, Custom, Repeatable, Standardized, Productized | Founder assessment. Standardized/Productized only with evidence (see Maturity Check). |
 | Target Maturity | select — Emerging, Custom, Repeatable, Standardized, Productized |  |
 | Summary | rich_text | What the offering is, 1-2 sentences (agent abstract). |
 | Business Problems Solved | rich_text |  |
 | Target Buyer | multi_select — CEO / Founder, CFO / Finance Leader, COO / Operations Leader, CIO / CTO, Chief Data / Analytics Officer, Head of Lending / Credit, Managing Partner / Legal Ops, Marketing Leader, Product Leader |  |
-| Target Industries | multi_select — Private Lending, Banking, Financial Services, Legal Services, Real Estate, Professional Services, Media & Digital Publishing, Other | Empty = industry-agnostic. |
+| Industry Specializations | multi_select — Private Lending, Banking, Financial Services, Legal Services, Real Estate, Professional Services, Media & Digital Publishing, Other | Where we specialize. NOT an eligibility restriction: every offering is available to every industry. |
 | Engagement Models | multi_select — Fractional Leadership, Ongoing Consulting & Engineering, Defined Project Engagement, Fixed-Fee Solution Development, Advisory & Discovery, Training & Workshops |  |
-| Pricing Models | multi_select — Fixed Fee, Time & Materials, Monthly Retainer, Value-Based, Non-Billable |  |
+| Pricing Models | multi_select — Fixed Fee, Time & Materials, Retainer, Value-Based, Non-Billable |  |
+| Billing Cadences | multi_select — Weekly, Bi-Weekly, Monthly, Quarterly, Milestone-Based, Upfront, On Completion | Supported invoicing cadences, independent of pricing model. |
 | Starting Price | number (dollar) | Left blank until pricing is set. |
-| Typical Duration | select — 1-2 Weeks, 3-6 Weeks, 2-3 Months, 3-6 Months, 6+ Months, Ongoing |  |
-| Typical Deliverables | rich_text |  |
+| Indicative Duration | multi_select — 1-2 Weeks, 3-6 Weeks, 2-3 Months, 3-6 Months, 6-12 Months, 12+ Months, Ongoing | Contiguous span of ranges from smaller to enterprise-complexity engagements. Indicative, not contractual. |
+| Duration Drivers | rich_text | What pushes an engagement toward the long end (scale, systems, regulation, stakeholders). |
+| Indicative Deliverables | rich_text | Indicative, not contractual. Contracted scope lives in the SOW (Agreements). |
 | Standardization Opportunities | rich_text | What to template, automate or package next. Fed by Projects → Reuse Notes. |
-| Evidence Maturity | formula `ifs(prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 2 and prop("Case Studies") >= 1 and not empty(prop("Typical Deliverables")) and not empty(prop("Starting Price")), "Productized", prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 1 and not empty(prop("Typical Deliverables")), "Standardized", prop("Projects Delivered") >= 2 and prop("Methodologies") >= 1, "Repeatable", prop("Projects Delivered") >= 1, "Custom", "Emerging")` | Highest stage the linked evidence supports (gates in docs/08). |
+| Evidence Maturity | formula `ifs(prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 2 and prop("Case Studies") >= 1 and not empty(prop("Indicative Deliverables")) and not empty(prop("Starting Price")), "Productized", prop("Projects Delivered") >= 3 and prop("Methodologies") >= 1 and prop("Reusable Assets") >= 1 and prop("Outcomes Documented") >= 1 and not empty(prop("Indicative Deliverables")), "Standardized", prop("Projects Delivered") >= 2 and prop("Methodologies") >= 1, "Repeatable", prop("Projects Delivered") >= 1, "Custom", "Emerging")` | Highest stage the linked evidence supports (gates in docs/08). |
 | Maturity Check | formula `if(empty(prop("Current Maturity")), "Not Assessed", if(ifs(prop("Current Maturity") == "Emerging", 1, prop("Current Maturity") == "Custom", 2, prop("Current Maturity") == "Repeatable", 3, prop("Current Maturity") == "Standardized", 4, 5) <= ifs(prop("Evidence Maturity") == "Emerging", 1, prop("Evidence Maturity") == "Custom", 2, prop("Evidence Maturity") == "Repeatable", 3, prop("Evidence Maturity") == "Standardized", 4, 5), "Supported", if(prop("Current Maturity") == "Standardized" or prop("Current Maturity") == "Productized", "Blocked: Insufficient Evidence", "Unverified")))` | Blocked = Standardized/Productized claimed without evidence. |
 | Opportunities | relation → Opportunities | ↔ `Service Offerings` (dual) |
 | Projects | relation → Projects | ↔ `Service Offerings` (dual) |
@@ -343,10 +346,11 @@ MSAs, SOWs, NDAs, change orders, subcontractor agreements. Signed files stay in 
 | Agreement Type | select — MSA, SOW, NDA, Change Order, Subcontractor Agreement, Partner Agreement |  |
 | Status | status — to_do: Draft · in_progress: Under Review, Out for Signature · complete: Active, Expired, Terminated |  |
 | Engagement Model | select — Fractional Leadership, Ongoing Consulting & Engineering, Defined Project Engagement, Fixed-Fee Solution Development, Advisory & Discovery, Training & Workshops |  |
-| Pricing Model | select — Fixed Fee, Time & Materials, Monthly Retainer, Value-Based, Non-Billable |  |
+| Pricing Model | select — Fixed Fee, Time & Materials, Retainer, Value-Based, Non-Billable |  |
 | Contract Value | number (dollar) |  |
 | Start Date | date |  |
 | End Date | date |  |
+| Billing Cadence | select — Weekly, Bi-Weekly, Monthly, Quarterly, Milestone-Based, Upfront, On Completion |  |
 | Payment Terms | select — Due on Receipt, Net 15, Net 30, Net 45, Net 60 |  |
 | Document Link | url |  |
 | Organization | relation → Organizations | ↔ `Agreements` (dual) |
@@ -441,4 +445,4 @@ Annual goals, quarterly objectives and key results. Initiatives are Projects lin
 - **Hiring Pipeline** — Add when the first hire is planned; would live under Restricted.
 - **Service Lines DB** — Service lines are a 5-value select. Promote to a DB only if each line needs its own owner, P&L or strategy page.
 
-**Totals:** 13 databases · 34 two-way relations · 327 properties (incl. mixins)
+**Totals:** 13 databases · 34 two-way relations · 331 properties (incl. mixins)

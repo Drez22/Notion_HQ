@@ -38,10 +38,11 @@ database_views:
     - {name: Review Queue, type: table, configure: 'FILTER "Freshness" IN ("Stale", "Never Reviewed"); SORT BY "Next Review" ASC'}
     - {name: Decision Log, type: table, configure: 'FILTER "Knowledge Type" = "Decision Record"; SORT BY "Created" DESC'}
   services:
-    - {name: Catalog by Service Line, type: gallery, configure: 'FILTER "Market Status" != "Retired"; GROUP BY "Service Line"'}
-    - {name: Productization Board, type: board, configure: 'GROUP BY "Current Maturity"; FILTER "Market Status" != "Retired"'}
+    - {name: Catalog by Service Line, type: gallery, configure: 'FILTER "Commercial Availability" != "Retired"; GROUP BY "Service Line"'}
+    - {name: Productization Board, type: board, configure: 'GROUP BY "Current Maturity"; FILTER "Commercial Availability" != "Retired"'}
     - {name: Flagships, type: table, configure: 'FILTER "Strategic Priority" = "Flagship"; SHOW "Name", "Service Line", "Current Maturity", "Target Maturity", "Evidence Maturity", "Maturity Check", "Standardization Opportunities"'}
     - {name: Evidence, type: table, configure: 'SHOW "Name", "Service Line", "Current Maturity", "Evidence Maturity", "Maturity Check", "Projects Delivered", "Methodologies", "Reusable Assets", "Outcomes Documented", "Case Studies", "Revenue Collected", "Open Pipeline"; SORT BY "Projects Delivered" DESC'}
+    - {name: Capability vs Maturity vs Availability, type: table, configure: 'SHOW "Name", "Service Line", "Technical Capability", "Current Maturity", "Commercial Availability", "Strategic Priority"; GROUP BY "Service Line"'}
     - {name: Maturity Gaps, type: table, configure: 'FILTER "Maturity Check" IN ("Blocked: Insufficient Evidence", "Unverified", "Not Assessed"); SORT BY "Strategic Priority" ASC'}
   outcomes:
     - {name: All Outcomes, type: table, configure: 'SORT BY "Date Achieved" DESC'}
@@ -101,7 +102,7 @@ area_pages:
       - {source: opportunities, name: Pipeline, type: board, configure: 'FILTER "Stage" != "Complete"; GROUP BY "Stage" BY OPTION HIDE EMPTY'}
       - {source: opportunities, name: Next Steps Due, type: table, configure: 'FILTER "Stage" != "Complete"; SORT BY "Next Step Date" ASC'}
       - {source: organizations, name: Prospects (Primary Industries), type: table, configure: 'FILTER "Relationship" CONTAINS "Prospect"; FILTER "Industry Focus" = "Primary"'}
-      - {source: services, name: Offerings to Sell, type: gallery, configure: 'FILTER "Market Status" IN ("Available", "Featured"); GROUP BY "Service Line"'}
+      - {source: services, name: Offerings to Sell, type: gallery, configure: 'FILTER "Commercial Availability" IN ("Emerging", "Available", "Featured"); GROUP BY "Service Line"'}
       - {source: people, name: Warm Contacts, type: table, configure: 'FILTER "Relationship Strength" IN ("Warm", "Strong", "Champion"); SORT BY "Last Interaction" ASC'}
   finance:
     title: Finance & Commercial
@@ -119,7 +120,7 @@ area_pages:
       - {source: content, name: Content Pipeline, type: board, configure: 'GROUP BY "Status" BY OPTION'}
       - {source: content, name: Publishing Calendar, type: calendar, configure: 'CALENDAR BY "Publish Date"'}
       - {source: knowledge, name: Brand & Positioning, type: list, configure: 'FILTER "Operating Area" = "Marketing"'}
-      - {source: services, name: Service Catalog, type: gallery, configure: 'FILTER "Market Status" IN ("Available", "Featured"); GROUP BY "Service Line"'}
+      - {source: services, name: Service Catalog, type: gallery, configure: 'FILTER "Commercial Availability" IN ("Emerging", "Available", "Featured"); GROUP BY "Service Line"'}
       - {source: outcomes, name: Proof Points, type: table, configure: 'FILTER "Approved for Public Use" = TRUE'}
   operations-people:
     title: Operations & People
@@ -134,7 +135,7 @@ area_pages:
     icon: "🧭"
     views:
       - {source: goals, name: Goal Tree, type: table, configure: 'GROUP BY "Level"; FILTER "Status" != "Complete"'}
-      - {source: services, name: Productization Pipeline, type: board, configure: 'GROUP BY "Current Maturity"; SUB GROUP BY "Strategic Priority"; FILTER "Market Status" != "Retired"'}
+      - {source: services, name: Productization Pipeline, type: board, configure: 'GROUP BY "Current Maturity"; SUB GROUP BY "Strategic Priority"; FILTER "Commercial Availability" != "Retired"'}
       - {source: services, name: Flagship Offerings, type: table, configure: 'FILTER "Strategic Priority" = "Flagship"; SHOW "Name", "Current Maturity", "Target Maturity", "Maturity Check", "Standardization Opportunities"'}
       - {source: outcomes, name: Outcomes by Category, type: chart, configure: 'GROUP BY "Outcome Category"; CHART column AGGREGATE sum ON "Quantified Value"'}
       - {source: projects, name: Strategic Initiatives, type: table, configure: 'FILTER "Project Type" = "Internal Initiative"'}

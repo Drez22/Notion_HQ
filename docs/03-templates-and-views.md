@@ -24,7 +24,7 @@ Each template pre-sets the metadata (Confidentiality, Source, Operating Area, St
 | 14 | Agreements | **SOW** | Agreement Type=SOW, Status=Draft | Scope · Deliverables · Fees & Schedule · Assumptions (file link) |
 | 15 | Content | **Case Study** | Content Type=Case Study, Client Approved=☐ | Client Context · Challenge · Approach · Results (→ linked Outcomes) · Quote (approval required) |
 | 16 | Goals | **Key Result** | Level=Key Result | Metric definition · Data source · Check-ins |
-| 17 | Service Offerings | **Service Offering** | Market Status=In Development, Current Maturity=Emerging, Strategic Priority=Core | Overview · Business Problems & Target Buyer · Scope, Deliverables & Duration · Delivery Approach (→ Methodology) · Pricing Options (no prices until set) · Evidence (projects, assets, outcomes, case studies) · Standardization Roadmap |
+| 17 | Service Offerings | **Service Offering** (`templates/service-offering.md`) | Commercial Availability=In Development, Current Maturity=Emerging, Strategic Priority=Core, Review Cycle=Quarterly | 11 living sections: Overview · Business Problems · Target Buyers · Discovery Questions · Delivery Methodology · Reference Architecture · Reusable Assets & Accelerators · Commercial & Pricing Framework · Related Client Projects · Case Studies & Outcomes · Standardization Roadmap |
 | 18 | Outcomes | **Business Outcome** | Evidence Level=Estimated, Approved for Public Use=☐ | Context · Metric & Measurement Method · Before / After · Client Quote · Consent Notes |
 | 19 | Knowledge | **Reusable Asset** | Knowledge Type=Reusable Asset, Review Cycle=Quarterly | What It Is · When To Use · How To Use · Dependencies · Projects Used In · Repository Link |
 

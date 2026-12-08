@@ -1,27 +1,30 @@
-# Seed: Service Offerings (Phase 4) — v0.3
+# Seed: Service Offerings (Phase 4) — v0.4 (APPROVED structure, 2026-12-08)
 #
-# Source: founder-approved offering list (2026-12-08). 20 offerings across
-# 5 service lines. Descriptive fields (summary, problems, buyers, duration,
-# deliverables) are DRAFTS for founder review.
+# 20 founder-approved offerings across 5 service lines; 5 approved flagships.
+# Descriptive fields are living drafts — they evolve on each offering's Notion
+# page (see templates/service-offering.md).
 #
-# Rules enforced by `scripts/schema_tool.py validate`:
-# - exactly `expected_count` offerings, per-line counts as listed, unique names
-#   (Name is the idempotent upsert key in Notion)
-# - every select / multi-select value exists in the schema options
-# - flagships have Strategic Priority = Flagship and Target Maturity >=
-#   Standardized
-# - target_maturity is never below current_maturity
-# - current_maturity Standardized / Productized requires an `evidence` block
-#   meeting the gates in docs/08 (mirrors the Notion "Maturity Check" formula)
-# - starting_price must stay blank
+# Dimensions kept independent (docs/08):
+#   commercial_availability  can we sell it today?   (In Development · Emerging · Available · Featured · Paused · Retired)
+#   technical_capability     depth of our expertise  (Exploring · Developing · Proficient · Expert)   -> assessed in Phase 4
+#   current_maturity         how packaged it is      (Emerging → Productized, evidence-gated)          -> assessed in Phase 4
+#   pricing_models           commercial structure    (Fixed Fee · T&M · Retainer · Value-Based)
+#   billing_cadences         when it is invoiced     (Weekly · Bi-Weekly · Monthly · Quarterly · Milestone-Based · Upfront · On Completion)
 #
-# current_maturity is intentionally UNSET ("Not Assessed"): the founder
-# assesses each offering in Phase 4 against the evidence gates. No offering
-# may be seeded as Standardized or Productized without evidence.
+# Conventions:
+# - indicative_duration / indicative_deliverables are INDICATIVE, not
+#   contractual; contracted scope lives in the SOW (Agreements). Duration is a
+#   contiguous span from smaller to enterprise-complexity engagements.
+# - industry_specializations = where we specialize; NOT eligibility. Every
+#   offering is available to every industry. Omitted = no specialization.
+# - Pricing stays blank (validator enforces no starting_price).
+# - technical_capability and current_maturity are intentionally unset; set
+#   during the Phase 4 assessment. Standardized/Productized require an
+#   `evidence` block meeting the gates in docs/08 (validator enforces).
+# - Name is the idempotent upsert key in Notion.
 #
-# Defaults to review: market_status = Available, non-flagship
-# strategic_priority = Core, non-flagship target_maturity = Repeatable.
-# target_industries empty = industry-agnostic.
+# Defaults: non-flagship strategic_priority = Core, target_maturity = Repeatable,
+# commercial_availability = Available (except emerging_offerings).
 
 expected_count: 20
 expected_per_line:
@@ -30,281 +33,554 @@ expected_per_line:
   Analytics & Decision Science: 5
   AI & Intelligent Automation: 5
   Custom Application Development: 2
-
 flagships:
-  - Fractional Data & AI Leadership
-  - Modern Data Platform Implementation
-  - Enterprise Data Governance & Context Layers
-  - Custom Business Applications & Decision Platforms
-  - Intelligent Workflow Automation
-
+- Fractional Data & AI Leadership
+- Modern Data Platform Implementation
+- Enterprise Data Governance & Context Layers
+- Custom Business Applications & Decision Platforms
+- Intelligent Workflow Automation
+emerging_offerings:
+- Enterprise AI Training & Workshops
+- Data Products & SaaS Development
 offerings:
-
-  # ───────────────────────── Data & Technology Strategy ─────────────────────
-  - name: Fractional Data & AI Leadership
-    service_line: Data & Technology Strategy
-    market_status: Available
-    strategic_priority: Flagship
-    target_maturity: Standardized
-    summary: Part-time senior data and AI leadership embedded in the client's leadership team.
-    business_problems: No senior data/AI leader; scattered initiatives without a roadmap, owner or governance; hiring a full-time executive is premature.
-    target_buyer: [CEO / Founder, COO / Operations Leader, CFO / Finance Leader]
-    engagement_models: [Fractional Leadership]
-    pricing_models: [Monthly Retainer]
-    typical_duration: Ongoing
-    typical_deliverables: Data & AI roadmap, operating cadence, vendor and hiring guidance, governance charter, board/leadership reporting.
-
-  - name: Enterprise Data & AI Strategy
-    service_line: Data & Technology Strategy
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Organization-wide data and AI strategy tied to business goals.
-    business_problems: Data and AI investments lack prioritization, business alignment or a sequenced plan.
-    target_buyer: [CEO / Founder, CIO / CTO, Chief Data / Analytics Officer]
-    engagement_models: [Advisory & Discovery, Defined Project Engagement]
-    pricing_models: [Fixed Fee]
-    typical_duration: 3-6 Weeks
-    typical_deliverables: Current-state assessment, prioritized use-case portfolio, target operating model, 12-18 month roadmap.
-
-  - name: Technology & Architecture Assessment
-    service_line: Data & Technology Strategy
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Independent review of the data and technology stack with a target architecture.
-    business_problems: Fragile or costly systems, unclear build-vs-buy decisions, technical debt blocking growth.
-    target_buyer: [CIO / CTO, CEO / Founder]
-    engagement_models: [Advisory & Discovery]
-    pricing_models: [Fixed Fee]
-    typical_duration: 3-6 Weeks
-    typical_deliverables: Systems inventory, risk and gap findings, target architecture, migration options with cost ranges.
-
-  - name: Business Discovery & Solution Design
-    service_line: Data & Technology Strategy
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Structured discovery that turns a business problem into a scoped, costed solution design.
-    business_problems: Problem is real but undefined; stakeholders disagree on scope; risk of building the wrong thing.
-    target_buyer: [CEO / Founder, COO / Operations Leader, Product Leader]
-    engagement_models: [Advisory & Discovery]
-    pricing_models: [Fixed Fee]
-    typical_duration: 1-2 Weeks
-    typical_deliverables: Problem statement, requirements, solution design, delivery plan and estimate.
-
-  # ─────────────────────── Data Engineering & Architecture ──────────────────
-  - name: Modern Data Platform Implementation
-    service_line: Data Engineering & Architecture
-    market_status: Available
-    strategic_priority: Flagship
-    target_maturity: Standardized
-    summary: Design and build of a cloud data platform as the single source of truth.
-    business_problems: Data siloed across systems and spreadsheets; slow, unreliable reporting; no foundation for analytics or AI.
-    target_buyer: [CIO / CTO, Chief Data / Analytics Officer, CFO / Finance Leader]
-    engagement_models: [Defined Project Engagement, Ongoing Consulting & Engineering]
-    pricing_models: [Fixed Fee, Time & Materials]
-    typical_duration: 2-3 Months
-    typical_deliverables: Platform architecture, ingestion pipelines, modeled core datasets, environments and CI/CD, runbook and handover.
-
-  - name: Data Pipeline & Systems Integration
-    service_line: Data Engineering & Architecture
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Reliable pipelines and integrations between operational systems, APIs and the data platform.
-    business_problems: Manual data movement, brittle integrations, inconsistent data between systems.
-    target_buyer: [CIO / CTO, COO / Operations Leader]
-    engagement_models: [Defined Project Engagement, Ongoing Consulting & Engineering]
-    pricing_models: [Time & Materials, Fixed Fee]
-    typical_duration: 3-6 Weeks
-    typical_deliverables: Integration design, production pipelines with monitoring, data contracts, documentation.
-
-  - name: Data Modeling & Semantic Layer Development
-    service_line: Data Engineering & Architecture
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Business-ready data models and a governed semantic layer with consistent metric definitions.
-    business_problems: Conflicting numbers across reports; metrics defined differently by each team; slow ad-hoc analysis.
-    target_buyer: [Chief Data / Analytics Officer, CFO / Finance Leader]
-    engagement_models: [Defined Project Engagement]
-    pricing_models: [Fixed Fee, Time & Materials]
-    typical_duration: 3-6 Weeks
-    typical_deliverables: Dimensional/semantic models, metric catalog, tests, documentation.
-
-  - name: Enterprise Data Governance & Context Layers
-    service_line: Data Engineering & Architecture
-    market_status: Available
-    strategic_priority: Flagship
-    target_maturity: Standardized
-    summary: Governance, metadata and structured context layers that make enterprise data trustworthy and AI-ready.
-    business_problems: Unclear data ownership, quality and lineage; AI tools lack reliable business context; compliance exposure.
-    target_buyer: [Chief Data / Analytics Officer, CIO / CTO, Managing Partner / Legal Ops]
-    target_industries: [Banking, Financial Services, Private Lending, Legal Services]
-    engagement_models: [Defined Project Engagement, Ongoing Consulting & Engineering]
-    pricing_models: [Fixed Fee, Monthly Retainer]
-    typical_duration: 2-3 Months
-    typical_deliverables: Governance framework and roles, data catalog/glossary, quality rules, access policies, AI context layer design.
-
-  # ─────────────────────── Analytics & Decision Science ─────────────────────
-  - name: Enterprise Reporting & Business Intelligence
-    service_line: Analytics & Decision Science
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Executive and operational reporting built on governed data.
-    business_problems: Leaders lack timely, trusted KPIs; reporting is manual and spreadsheet-driven.
-    target_buyer: [CEO / Founder, CFO / Finance Leader, COO / Operations Leader]
-    engagement_models: [Defined Project Engagement, Fixed-Fee Solution Development]
-    pricing_models: [Fixed Fee, Time & Materials]
-    typical_duration: 3-6 Weeks
-    typical_deliverables: KPI framework, dashboards, refresh automation, user training.
-
-  - name: Loan Portfolio & Lending Analytics
-    service_line: Analytics & Decision Science
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Portfolio, pipeline, risk and performance analytics for lenders.
-    business_problems: Limited visibility into portfolio risk, concentration, delinquency and loan pipeline performance.
-    target_buyer: [Head of Lending / Credit, CFO / Finance Leader, CEO / Founder]
-    target_industries: [Private Lending, Banking, Financial Services]
-    engagement_models: [Defined Project Engagement, Fixed-Fee Solution Development]
-    pricing_models: [Fixed Fee]
-    typical_duration: 3-6 Weeks
-    typical_deliverables: Lending data model, portfolio and pipeline dashboards, risk and concentration metrics.
-
-  - name: Predictive Analytics & Statistical Modeling
-    service_line: Analytics & Decision Science
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Forecasting, scoring and statistical models that inform decisions.
-    business_problems: Decisions rely on intuition; no forecasts for demand, risk, churn or default.
-    target_buyer: [Chief Data / Analytics Officer, CFO / Finance Leader, Head of Lending / Credit]
-    engagement_models: [Defined Project Engagement]
-    pricing_models: [Fixed Fee, Time & Materials]
-    typical_duration: 3-6 Weeks
-    typical_deliverables: Validated model, methodology documentation, scoring pipeline, performance monitoring.
-
-  - name: Financial & Operational Decision Modeling
-    service_line: Analytics & Decision Science
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Scenario, unit-economics and capacity models for financial and operational decisions.
-    business_problems: Major decisions (pricing, hiring, capital, expansion) made without quantified scenarios.
-    target_buyer: [CFO / Finance Leader, CEO / Founder, COO / Operations Leader]
-    engagement_models: [Defined Project Engagement, Advisory & Discovery]
-    pricing_models: [Fixed Fee]
-    typical_duration: 1-2 Weeks
-    typical_deliverables: Decision model, scenario analysis, assumptions register, executive readout.
-
-  - name: Marketing Attribution & Performance Analytics
-    service_line: Analytics & Decision Science
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Attribution and channel performance analytics that connect spend to revenue.
-    business_problems: Unclear which channels drive revenue; marketing spend can't be justified or optimized.
-    target_buyer: [Marketing Leader, CEO / Founder]
-    target_industries: [Media & Digital Publishing, Professional Services, Financial Services]
-    engagement_models: [Defined Project Engagement, Ongoing Consulting & Engineering]
-    pricing_models: [Fixed Fee, Monthly Retainer]
-    typical_duration: 3-6 Weeks
-    typical_deliverables: Tracking and data audit, attribution model, channel performance dashboards.
-
-  # ─────────────────────── AI & Intelligent Automation ──────────────────────
-  - name: AI Readiness & Enablement
-    service_line: AI & Intelligent Automation
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Assessment of data, process and people readiness for AI, with a prioritized enablement plan.
-    business_problems: Pressure to "do AI" without knowing where it pays off or what must be fixed first.
-    target_buyer: [CEO / Founder, CIO / CTO, COO / Operations Leader]
-    engagement_models: [Advisory & Discovery, Training & Workshops]
-    pricing_models: [Fixed Fee]
-    typical_duration: 3-6 Weeks
-    typical_deliverables: Readiness scorecard, prioritized use cases, AI policy guidance, enablement plan.
-
-  - name: Intelligent Document Processing
-    service_line: AI & Intelligent Automation
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: AI extraction, classification and review of high-volume documents.
-    business_problems: Manual review of loan files, contracts and legal documents is slow, costly and error-prone.
-    target_buyer: [Head of Lending / Credit, Managing Partner / Legal Ops, COO / Operations Leader]
-    target_industries: [Private Lending, Banking, Financial Services, Legal Services]
-    engagement_models: [Fixed-Fee Solution Development, Defined Project Engagement]
-    pricing_models: [Fixed Fee, Value-Based]
-    typical_duration: 2-3 Months
-    typical_deliverables: Document pipeline, extraction models/prompts, human-in-the-loop review workflow, accuracy reporting.
-
-  - name: Intelligent Workflow Automation
-    service_line: AI & Intelligent Automation
-    market_status: Available
-    strategic_priority: Flagship
-    target_maturity: Standardized
-    summary: Automation of multi-step business workflows combining integrations, rules and AI.
-    business_problems: Teams spend hours on repetitive handoffs, data entry and approvals across systems.
-    target_buyer: [COO / Operations Leader, CEO / Founder, Head of Lending / Credit]
-    engagement_models: [Fixed-Fee Solution Development, Defined Project Engagement, Ongoing Consulting & Engineering]
-    pricing_models: [Fixed Fee, Value-Based, Monthly Retainer]
-    typical_duration: 3-6 Weeks
-    typical_deliverables: Process map, automated workflows, monitoring and exception handling, ROI baseline.
-
-  - name: Custom AI Agents & Assistants
-    service_line: AI & Intelligent Automation
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Purpose-built AI agents and assistants grounded in company data and tools.
-    business_problems: Knowledge is hard to find; staff need expert support; tasks need judgment that simple automation can't handle.
-    target_buyer: [CEO / Founder, COO / Operations Leader, CIO / CTO]
-    engagement_models: [Defined Project Engagement, Fixed-Fee Solution Development]
-    pricing_models: [Fixed Fee, Time & Materials]
-    typical_duration: 3-6 Weeks
-    typical_deliverables: Agent design, knowledge/context integration, evaluation suite, guardrails, deployment.
-
-  - name: Enterprise AI Training & Workshops
-    service_line: AI & Intelligent Automation
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Hands-on AI training for leadership and teams.
-    business_problems: Low AI literacy, inconsistent or risky tool use, no shared understanding of opportunities.
-    target_buyer: [CEO / Founder, COO / Operations Leader, Managing Partner / Legal Ops]
-    engagement_models: [Training & Workshops]
-    pricing_models: [Fixed Fee]
-    typical_duration: 1-2 Weeks
-    typical_deliverables: Tailored workshop, materials, use-case backlog, usage guidelines.
-
-  # ─────────────────────── Custom Application Development ───────────────────
-  - name: Custom Business Applications & Decision Platforms
-    service_line: Custom Application Development
-    market_status: Available
-    strategic_priority: Flagship
-    target_maturity: Standardized
-    summary: Custom internal applications and decision platforms that put data and workflows in one place.
-    business_problems: Critical processes run on spreadsheets and email; off-the-shelf software doesn't fit the business.
-    target_buyer: [CEO / Founder, COO / Operations Leader, Head of Lending / Credit]
-    engagement_models: [Defined Project Engagement, Fixed-Fee Solution Development, Ongoing Consulting & Engineering]
-    pricing_models: [Fixed Fee, Time & Materials, Monthly Retainer]
-    typical_duration: 2-3 Months
-    typical_deliverables: Requirements and UX, production application, integrations, admin documentation, support plan.
-
-  - name: Data Products & SaaS Development
-    service_line: Custom Application Development
-    market_status: Available
-    strategic_priority: Core
-    target_maturity: Repeatable
-    summary: Design and build of external data products and SaaS applications.
-    business_problems: A data asset or idea needs to become a commercial product, fast and on a scalable architecture.
-    target_buyer: [CEO / Founder, Product Leader]
-    engagement_models: [Defined Project Engagement, Ongoing Consulting & Engineering]
-    pricing_models: [Time & Materials, Fixed Fee]
-    typical_duration: 3-6 Months
-    typical_deliverables: Product architecture, MVP, multi-tenant data/auth foundation, launch plan.
+- name: Fractional Data & AI Leadership
+  service_line: Data & Technology Strategy
+  commercial_availability: Available
+  strategic_priority: Flagship
+  target_maturity: Standardized
+  summary: Part-time senior data and AI leadership embedded in the client's leadership team.
+  business_problems: No senior data/AI leader; scattered initiatives without a roadmap, owner or governance; hiring a full-time
+    executive is premature.
+  target_buyer:
+  - CEO / Founder
+  - COO / Operations Leader
+  - CFO / Finance Leader
+  engagement_models:
+  - Fractional Leadership
+  pricing_models:
+  - Retainer
+  billing_cadences:
+  - Monthly
+  indicative_duration:
+  - Ongoing
+  duration_drivers: Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory
+    context.
+  indicative_deliverables: Data & AI roadmap, operating cadence, vendor and hiring guidance, governance charter, board/leadership
+    reporting.
+- name: Enterprise Data & AI Strategy
+  service_line: Data & Technology Strategy
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Organization-wide data and AI strategy tied to business goals.
+  business_problems: Data and AI investments lack prioritization, business alignment or a sequenced plan.
+  target_buyer:
+  - CEO / Founder
+  - CIO / CTO
+  - Chief Data / Analytics Officer
+  engagement_models:
+  - Advisory & Discovery
+  - Defined Project Engagement
+  pricing_models:
+  - Fixed Fee
+  billing_cadences:
+  - Milestone-Based
+  - Monthly
+  indicative_duration:
+  - 3-6 Weeks
+  - 2-3 Months
+  - 3-6 Months
+  duration_drivers: Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory
+    context.
+  indicative_deliverables: Current-state assessment, prioritized use-case portfolio, target operating model, 12-18 month roadmap.
+- name: Technology & Architecture Assessment
+  service_line: Data & Technology Strategy
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Independent review of the data and technology stack with a target architecture.
+  business_problems: Fragile or costly systems, unclear build-vs-buy decisions, technical debt blocking growth.
+  target_buyer:
+  - CIO / CTO
+  - CEO / Founder
+  engagement_models:
+  - Advisory & Discovery
+  pricing_models:
+  - Fixed Fee
+  billing_cadences:
+  - Upfront
+  - Milestone-Based
+  indicative_duration:
+  - 3-6 Weeks
+  - 2-3 Months
+  duration_drivers: Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory
+    context.
+  indicative_deliverables: Systems inventory, risk and gap findings, target architecture, migration options with cost ranges.
+- name: Business Discovery & Solution Design
+  service_line: Data & Technology Strategy
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Structured discovery that turns a business problem into a scoped, costed solution design.
+  business_problems: Problem is real but undefined; stakeholders disagree on scope; risk of building the wrong thing.
+  target_buyer:
+  - CEO / Founder
+  - COO / Operations Leader
+  - Product Leader
+  engagement_models:
+  - Advisory & Discovery
+  pricing_models:
+  - Fixed Fee
+  billing_cadences:
+  - Upfront
+  - On Completion
+  indicative_duration:
+  - 1-2 Weeks
+  - 3-6 Weeks
+  duration_drivers: Organization size, number of business units and stakeholders, breadth of systems in scope, and regulatory
+    context.
+  indicative_deliverables: Problem statement, requirements, solution design, delivery plan and estimate.
+- name: Modern Data Platform Implementation
+  service_line: Data Engineering & Architecture
+  commercial_availability: Available
+  strategic_priority: Flagship
+  target_maturity: Standardized
+  summary: Design and build of a cloud data platform as the single source of truth.
+  business_problems: Data siloed across systems and spreadsheets; slow, unreliable reporting; no foundation for analytics
+    or AI.
+  target_buyer:
+  - CIO / CTO
+  - Chief Data / Analytics Officer
+  - CFO / Finance Leader
+  engagement_models:
+  - Defined Project Engagement
+  - Ongoing Consulting & Engineering
+  pricing_models:
+  - Fixed Fee
+  - Time & Materials
+  billing_cadences:
+  - Milestone-Based
+  - Monthly
+  indicative_duration:
+  - 2-3 Months
+  - 3-6 Months
+  - 6-12 Months
+  duration_drivers: Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements,
+    and client team readiness.
+  indicative_deliverables: Platform architecture, ingestion pipelines, modeled core datasets, environments and CI/CD, runbook
+    and handover.
+- name: Data Pipeline & Systems Integration
+  service_line: Data Engineering & Architecture
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Reliable pipelines and integrations between operational systems, APIs and the data platform.
+  business_problems: Manual data movement, brittle integrations, inconsistent data between systems.
+  target_buyer:
+  - CIO / CTO
+  - COO / Operations Leader
+  engagement_models:
+  - Defined Project Engagement
+  - Ongoing Consulting & Engineering
+  pricing_models:
+  - Time & Materials
+  - Fixed Fee
+  billing_cadences:
+  - Milestone-Based
+  - Bi-Weekly
+  - Monthly
+  indicative_duration:
+  - 3-6 Weeks
+  - 2-3 Months
+  - 3-6 Months
+  duration_drivers: Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements,
+    and client team readiness.
+  indicative_deliverables: Integration design, production pipelines with monitoring, data contracts, documentation.
+- name: Data Modeling & Semantic Layer Development
+  service_line: Data Engineering & Architecture
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Business-ready data models and a governed semantic layer with consistent metric definitions.
+  business_problems: Conflicting numbers across reports; metrics defined differently by each team; slow ad-hoc analysis.
+  target_buyer:
+  - Chief Data / Analytics Officer
+  - CFO / Finance Leader
+  engagement_models:
+  - Defined Project Engagement
+  pricing_models:
+  - Fixed Fee
+  - Time & Materials
+  billing_cadences:
+  - Milestone-Based
+  - Monthly
+  indicative_duration:
+  - 3-6 Weeks
+  - 2-3 Months
+  - 3-6 Months
+  duration_drivers: Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements,
+    and client team readiness.
+  indicative_deliverables: Dimensional/semantic models, metric catalog, tests, documentation.
+- name: Enterprise Data Governance & Context Layers
+  service_line: Data Engineering & Architecture
+  commercial_availability: Available
+  strategic_priority: Flagship
+  target_maturity: Standardized
+  summary: Governance, metadata and structured context layers that make enterprise data trustworthy and AI-ready.
+  business_problems: Unclear data ownership, quality and lineage; AI tools lack reliable business context; compliance exposure.
+  target_buyer:
+  - Chief Data / Analytics Officer
+  - CIO / CTO
+  - Managing Partner / Legal Ops
+  industry_specializations:
+  - Banking
+  - Financial Services
+  - Private Lending
+  - Legal Services
+  engagement_models:
+  - Defined Project Engagement
+  - Ongoing Consulting & Engineering
+  pricing_models:
+  - Fixed Fee
+  - Retainer
+  billing_cadences:
+  - Milestone-Based
+  - Monthly
+  indicative_duration:
+  - 2-3 Months
+  - 3-6 Months
+  - 6-12 Months
+  duration_drivers: Number and complexity of source systems, data volume, legacy migration, security/regulatory requirements,
+    and client team readiness.
+  indicative_deliverables: Governance framework and roles, data catalog/glossary, quality rules, access policies, AI context
+    layer design.
+- name: Enterprise Reporting & Business Intelligence
+  service_line: Analytics & Decision Science
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Executive and operational reporting built on governed data.
+  business_problems: Leaders lack timely, trusted KPIs; reporting is manual and spreadsheet-driven.
+  target_buyer:
+  - CEO / Founder
+  - CFO / Finance Leader
+  - COO / Operations Leader
+  engagement_models:
+  - Defined Project Engagement
+  - Fixed-Fee Solution Development
+  pricing_models:
+  - Fixed Fee
+  - Time & Materials
+  billing_cadences:
+  - Milestone-Based
+  - Monthly
+  indicative_duration:
+  - 3-6 Weeks
+  - 2-3 Months
+  - 3-6 Months
+  duration_drivers: Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already
+    exists.
+  indicative_deliverables: KPI framework, dashboards, refresh automation, user training.
+- name: Loan Portfolio & Lending Analytics
+  service_line: Analytics & Decision Science
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Portfolio, pipeline, risk and performance analytics for lenders.
+  business_problems: Limited visibility into portfolio risk, concentration, delinquency and loan pipeline performance.
+  target_buyer:
+  - Head of Lending / Credit
+  - CFO / Finance Leader
+  - CEO / Founder
+  industry_specializations:
+  - Private Lending
+  - Banking
+  - Financial Services
+  engagement_models:
+  - Defined Project Engagement
+  - Fixed-Fee Solution Development
+  pricing_models:
+  - Fixed Fee
+  billing_cadences:
+  - Milestone-Based
+  indicative_duration:
+  - 3-6 Weeks
+  - 2-3 Months
+  - 3-6 Months
+  duration_drivers: Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already
+    exists.
+  indicative_deliverables: Lending data model, portfolio and pipeline dashboards, risk and concentration metrics.
+- name: Predictive Analytics & Statistical Modeling
+  service_line: Analytics & Decision Science
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Forecasting, scoring and statistical models that inform decisions.
+  business_problems: Decisions rely on intuition; no forecasts for demand, risk, churn or default.
+  target_buyer:
+  - Chief Data / Analytics Officer
+  - CFO / Finance Leader
+  - Head of Lending / Credit
+  engagement_models:
+  - Defined Project Engagement
+  pricing_models:
+  - Fixed Fee
+  - Time & Materials
+  billing_cadences:
+  - Milestone-Based
+  - Bi-Weekly
+  indicative_duration:
+  - 3-6 Weeks
+  - 2-3 Months
+  - 3-6 Months
+  duration_drivers: Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already
+    exists.
+  indicative_deliverables: Validated model, methodology documentation, scoring pipeline, performance monitoring.
+- name: Financial & Operational Decision Modeling
+  service_line: Analytics & Decision Science
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Scenario, unit-economics and capacity models for financial and operational decisions.
+  business_problems: Major decisions (pricing, hiring, capital, expansion) made without quantified scenarios.
+  target_buyer:
+  - CFO / Finance Leader
+  - CEO / Founder
+  - COO / Operations Leader
+  engagement_models:
+  - Defined Project Engagement
+  - Advisory & Discovery
+  pricing_models:
+  - Fixed Fee
+  billing_cadences:
+  - Upfront
+  - Milestone-Based
+  indicative_duration:
+  - 1-2 Weeks
+  - 3-6 Weeks
+  - 2-3 Months
+  duration_drivers: Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already
+    exists.
+  indicative_deliverables: Decision model, scenario analysis, assumptions register, executive readout.
+- name: Marketing Attribution & Performance Analytics
+  service_line: Analytics & Decision Science
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Attribution and channel performance analytics that connect spend to revenue.
+  business_problems: Unclear which channels drive revenue; marketing spend can't be justified or optimized.
+  target_buyer:
+  - Marketing Leader
+  - CEO / Founder
+  industry_specializations:
+  - Media & Digital Publishing
+  - Professional Services
+  - Financial Services
+  engagement_models:
+  - Defined Project Engagement
+  - Ongoing Consulting & Engineering
+  pricing_models:
+  - Fixed Fee
+  - Retainer
+  billing_cadences:
+  - Milestone-Based
+  - Monthly
+  indicative_duration:
+  - 3-6 Weeks
+  - 2-3 Months
+  - 3-6 Months
+  duration_drivers: Data readiness, number of metrics/models, stakeholder groups, and whether a governed data platform already
+    exists.
+  indicative_deliverables: Tracking and data audit, attribution model, channel performance dashboards.
+- name: AI Readiness & Enablement
+  service_line: AI & Intelligent Automation
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Assessment of data, process and people readiness for AI, with a prioritized enablement plan.
+  business_problems: Pressure to "do AI" without knowing where it pays off or what must be fixed first.
+  target_buyer:
+  - CEO / Founder
+  - CIO / CTO
+  - COO / Operations Leader
+  engagement_models:
+  - Advisory & Discovery
+  - Training & Workshops
+  pricing_models:
+  - Fixed Fee
+  billing_cadences:
+  - Upfront
+  - Milestone-Based
+  indicative_duration:
+  - 3-6 Weeks
+  - 2-3 Months
+  duration_drivers: Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop
+    design.
+  indicative_deliverables: Readiness scorecard, prioritized use cases, AI policy guidance, enablement plan.
+- name: Intelligent Document Processing
+  service_line: AI & Intelligent Automation
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: AI extraction, classification and review of high-volume documents.
+  business_problems: Manual review of loan files, contracts and legal documents is slow, costly and error-prone.
+  target_buyer:
+  - Head of Lending / Credit
+  - Managing Partner / Legal Ops
+  - COO / Operations Leader
+  industry_specializations:
+  - Private Lending
+  - Banking
+  - Financial Services
+  - Legal Services
+  engagement_models:
+  - Fixed-Fee Solution Development
+  - Defined Project Engagement
+  pricing_models:
+  - Fixed Fee
+  - Value-Based
+  billing_cadences:
+  - Milestone-Based
+  - Monthly
+  indicative_duration:
+  - 2-3 Months
+  - 3-6 Months
+  - 6-12 Months
+  duration_drivers: Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop
+    design.
+  indicative_deliverables: Document pipeline, extraction models/prompts, human-in-the-loop review workflow, accuracy reporting.
+- name: Intelligent Workflow Automation
+  service_line: AI & Intelligent Automation
+  commercial_availability: Available
+  strategic_priority: Flagship
+  target_maturity: Standardized
+  summary: Automation of multi-step business workflows combining integrations, rules and AI.
+  business_problems: Teams spend hours on repetitive handoffs, data entry and approvals across systems.
+  target_buyer:
+  - COO / Operations Leader
+  - CEO / Founder
+  - Head of Lending / Credit
+  engagement_models:
+  - Fixed-Fee Solution Development
+  - Defined Project Engagement
+  - Ongoing Consulting & Engineering
+  pricing_models:
+  - Fixed Fee
+  - Value-Based
+  - Retainer
+  billing_cadences:
+  - Milestone-Based
+  - Monthly
+  indicative_duration:
+  - 3-6 Weeks
+  - 2-3 Months
+  - 3-6 Months
+  duration_drivers: Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop
+    design.
+  indicative_deliverables: Process map, automated workflows, monitoring and exception handling, ROI baseline.
+- name: Custom AI Agents & Assistants
+  service_line: AI & Intelligent Automation
+  commercial_availability: Available
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Purpose-built AI agents and assistants grounded in company data and tools.
+  business_problems: Knowledge is hard to find; staff need expert support; tasks need judgment that simple automation can't
+    handle.
+  target_buyer:
+  - CEO / Founder
+  - COO / Operations Leader
+  - CIO / CTO
+  engagement_models:
+  - Defined Project Engagement
+  - Fixed-Fee Solution Development
+  pricing_models:
+  - Fixed Fee
+  - Time & Materials
+  billing_cadences:
+  - Milestone-Based
+  - Bi-Weekly
+  indicative_duration:
+  - 3-6 Weeks
+  - 2-3 Months
+  - 3-6 Months
+  duration_drivers: Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop
+    design.
+  indicative_deliverables: Agent design, knowledge/context integration, evaluation suite, guardrails, deployment.
+- name: Enterprise AI Training & Workshops
+  service_line: AI & Intelligent Automation
+  commercial_availability: Emerging
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Hands-on AI training for leadership and teams.
+  business_problems: Low AI literacy, inconsistent or risky tool use, no shared understanding of opportunities.
+  target_buyer:
+  - CEO / Founder
+  - COO / Operations Leader
+  - Managing Partner / Legal Ops
+  engagement_models:
+  - Training & Workshops
+  pricing_models:
+  - Fixed Fee
+  billing_cadences:
+  - Upfront
+  - On Completion
+  indicative_duration:
+  - 1-2 Weeks
+  - 3-6 Weeks
+  duration_drivers: Process and document variety, integration count, accuracy/compliance requirements, and human-in-the-loop
+    design.
+  indicative_deliverables: Tailored workshop, materials, use-case backlog, usage guidelines.
+- name: Custom Business Applications & Decision Platforms
+  service_line: Custom Application Development
+  commercial_availability: Available
+  strategic_priority: Flagship
+  target_maturity: Standardized
+  summary: Custom internal applications and decision platforms that put data and workflows in one place.
+  business_problems: Critical processes run on spreadsheets and email; off-the-shelf software doesn't fit the business.
+  target_buyer:
+  - CEO / Founder
+  - COO / Operations Leader
+  - Head of Lending / Credit
+  engagement_models:
+  - Defined Project Engagement
+  - Fixed-Fee Solution Development
+  - Ongoing Consulting & Engineering
+  pricing_models:
+  - Fixed Fee
+  - Time & Materials
+  - Retainer
+  billing_cadences:
+  - Milestone-Based
+  - Bi-Weekly
+  - Monthly
+  indicative_duration:
+  - 2-3 Months
+  - 3-6 Months
+  - 6-12 Months
+  duration_drivers: Feature scope, user roles, integrations, security/compliance requirements, and scale targets.
+  indicative_deliverables: Requirements and UX, production application, integrations, admin documentation, support plan.
+- name: Data Products & SaaS Development
+  service_line: Custom Application Development
+  commercial_availability: Emerging
+  strategic_priority: Core
+  target_maturity: Repeatable
+  summary: Design and build of external data products and SaaS applications.
+  business_problems: A data asset or idea needs to become a commercial product, fast and on a scalable architecture.
+  target_buyer:
+  - CEO / Founder
+  - Product Leader
+  engagement_models:
+  - Defined Project Engagement
+  - Ongoing Consulting & Engineering
+  pricing_models:
+  - Time & Materials
+  - Fixed Fee
+  billing_cadences:
+  - Milestone-Based
+  - Monthly
+  indicative_duration:
+  - 3-6 Months
+  - 6-12 Months
+  - 12+ Months
+  duration_drivers: Feature scope, user roles, integrations, security/compliance requirements, and scale targets.
+  indicative_deliverables: Product architecture, MVP, multi-tenant data/auth foundation, launch plan.
