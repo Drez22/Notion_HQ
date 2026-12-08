@@ -425,7 +425,8 @@ Annual goals, quarterly objectives and key results. Initiatives are Projects lin
 |---|---|---|
 | Name | title |  |
 | Level | select — Annual Goal, Quarterly Objective, Key Result |  |
-| Period | select — FY2027, 2027-Q1, 2027-Q2, 2027-Q3, 2027-Q4 |  |
+| Period | rich_text | FY2026, 2026-H1 or 2026-Q3. Any year; no schema change needed. |
+| Period Start | formula `ifs(test(prop("Period"), "^FY[0-9]{4}$"), parseDate(substring(prop("Period"), 2, 6) + "-01-01"), test(prop("Period"), "^[0-9]{4}-Q[1-4]$"), parseDate(substring(prop("Period"), 0, 4) + ifs(substring(prop("Period"), 6, 7) == "1", "-01-01", substring(prop("Period"), 6, 7) == "2", "-04-01", substring(prop("Period"), 6, 7) == "3", "-07-01", "-10-01")), test(prop("Period"), "^[0-9]{4}-H[12]$"), parseDate(substring(prop("Period"), 0, 4) + if(substring(prop("Period"), 6, 7) == "1", "-01-01", "-07-01")))` | Start date parsed from Period, for sorting and date filters. Empty = Period is missing or not in the FY2026 / 2026-H1 / 2026-Q3 format. |
 | Status | status — to_do: Not Started · in_progress: In Progress · complete: Achieved, Missed, Dropped |  |
 | Health | select — On Track, At Risk, Off Track |  |
 | Metric | rich_text |  |
@@ -448,4 +449,4 @@ Annual goals, quarterly objectives and key results. Initiatives are Projects lin
 - **Hiring Pipeline** — Add when the first hire is planned; would live under Restricted.
 - **Service Lines DB** — Service lines are a 5-value select. Promote to a DB only if each line needs its own owner, P&L or strategy page.
 
-**Totals:** 13 databases · 34 two-way relations · 334 properties (incl. mixins)
+**Totals:** 13 databases · 34 two-way relations · 335 properties (incl. mixins)

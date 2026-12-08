@@ -3,3 +3,19 @@ __pycache__/
 .env
 *.token
 build/runs/
+
+# ── Sensitive ingestion data: never commit ──
+# Context files hold financial, contractual, contact and client data.
+# Only the README is versioned; the format lives in docs/09.
+ingest/*
+!ingest/README.md
+# Raw exports wherever they land (Sheets/Drive downloads, CRM dumps).
+private/
+exports/
+*.csv
+*.xlsx
+*.xls
+*.tsv
+# Existing-title snapshots used for relation resolution.
+build/live*.json
+build/handoff/

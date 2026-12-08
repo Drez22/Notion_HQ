@@ -53,6 +53,8 @@ Database tabs, area-page linked views and the Executive Dashboard from `views.ya
 - [x] 8 canonical Knowledge pages: Company Overview Published; Agent Guide and InfoSec policy Draft with system rules only; 5 Draft stubs marked "awaiting context ingestion". *Pricing & Commercial Policy* deferred: Restricted pages live under System › Restricted.
 - [x] Start Here links Company Overview, Agent Guide and InfoSec policy.
 - [x] Context ingestion spec (docs/09) and validator (`schema_tool.py ingest-validate`).
+- [x] Goals `Period` is text in `FY2026` / `2026-H1` / `2026-Q3` format for any year, with a `Period Start` date formula (empty = bad format). Validated live and at ingestion.
+- [x] Sensitive ingestion files git-ignored (`ingest/*`, raw exports); test-enforced.
 - [ ] Maturity assessment session with you.
 - [ ] Populate Knowledge stubs and real records from the 2026 context files (docs/09).
 

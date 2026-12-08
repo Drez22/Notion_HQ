@@ -736,6 +736,10 @@ def ingest_validate(schema, files: dict[str, list[dict]], existing: dict[str, li
                     for name in cond["then"]:
                         if _empty(rec.get(name)) or rec.get(name) is False:
                             errors.append(f"{where}: '{name}' required when {cond['if']}")
+            for name, pat in rules.get("patterns", {}).items():
+                v = rec.get(name)
+                if isinstance(v, str) and not re.fullmatch(pat, v):
+                    errors.append(f"{where}.{name}: '{v}' doesn't match the required format {pat}")
             if rules.get("restricted") and rec.get("Confidentiality", "Restricted") != "Restricted":
                 errors.append(f"{where}: {db} records are Restricted; Confidentiality must be Restricted")
             if rules.get("closed_set") and rec.get("Name") not in approved_services:
@@ -762,6 +766,12 @@ def validate_ingest_config(schema, cfg=None) -> list[str]:
         props = ingest_props(schema, db)
         names = set(rules["upsert_key"]) | set(rules["required"])
         names |= {k for c in rules.get("required_when", []) for k in [*c["if"], *c["then"]]}
+        names |= set(rules.get("patterns", {}))
+        for n, pat in rules.get("patterns", {}).items():
+            try:
+                re.compile(pat)
+            except re.error as e:
+                errors.append(f"ingest.{db}.{n}: bad pattern ({e})")
         for n in sorted(names):
             if n not in props:
                 errors.append(f"ingest.{db}: unknown property '{n}'")
@@ -813,6 +823,8 @@ def render_ingest_spec(schema) -> str:
             else:
                 vals = {"date": "YYYY-MM-DD", "number": "plain number", "checkbox": "true / false",
                         "url": "https://…", "email": "name@domain"}.get(p["type"], "")
+            if p["name"] in rules.get("patterns", {}):
+                vals = "format `" + rules["patterns"][p["name"]].replace("|", "\\|") + "`"
             req = "R" if p["name"] in rules["required"] else ""
             out.append(f"| {p['name']} | {t} | {req} | {vals} |")
         for name, target, _, _ in rels[db]:
@@ -820,6 +832,79 @@ def render_ingest_spec(schema) -> str:
             out.append(f"| {name} | relation | {req} | titles in `{target}` |")
         out.append("")
     return "\n".join(out) + "\n"
+
+
+# ───────────────────────────── Handoff pack for context compilation ─────────
+HANDOFF_FILES = [
+    ("01-context-ingestion-spec.md", "docs/09-context-ingestion-spec.md"),
+    ("02-database-schema.yaml", "schema/databases.yaml"),
+    ("03-data-model-reference.md", "docs/02-data-model.md"),
+    ("04-ingest-rules.yaml", "schema/ingest.yaml"),
+    ("05-approved-service-offerings.yaml", "schema/seed/services.yaml"),
+    ("06-governance-and-conventions.md", "docs/07-conventions-and-governance.md"),
+    ("08-service-model-and-taxonomy.md", "docs/08-service-taxonomy.md"),
+]
+
+
+def _section(md: str, heading: str) -> str:
+    m = re.search(rf"^## {re.escape(heading)}\n.*?(?=^## |\Z)", md, re.S | re.M)
+    if not m:
+        raise ValueError(f"section '{heading}' not found")
+    return m.group(0).rstrip() + "\n"
+
+
+def maturity_criteria(schema) -> str:
+    """Maturity evidence criteria, extracted from docs/08 and the live formulas."""
+    d08 = (ROOT / "docs" / "08-service-taxonomy.md").read_text()
+    formulas = []
+    for key, names in {"services": ["Evidence Maturity", "Maturity Check"],
+                       "projects": ["Is Delivered"], "knowledge": ["Is Methodology", "Is Reusable Asset"],
+                       "content": ["Is Case Study"]}.items():
+        for p in own_props(schema, key):
+            if p["name"] in names:
+                formulas.append(f"**{schema['databases'][key]['title']}.{p['name']}**\n\n```\n{p['expression']}\n```\n")
+    return "\n".join([
+        "# Maturity Evidence Criteria",
+        "",
+        "Extracted from `docs/08-service-taxonomy.md` and `schema/databases.yaml`. "
+        "Use this to decide what evidence to compile for each service offering. "
+        "Maturity is claimed by the founder and checked against linked records; "
+        "Standardized and Productized can't be claimed without the evidence.",
+        "",
+        _section(d08, "Maturity framework").replace("## Maturity framework", "## Stages and evidence gates"),
+        _section(d08, "Outcomes database"),
+        "## What to compile per offering",
+        "",
+        "- Completed client engagements that delivered it (Projects, `Status` = Completed, linked to the offering).",
+        "- Published Methodology / Playbook and Reusable Asset pages (Knowledge, linked to the offering).",
+        "- Documented business outcomes (Outcomes, linked to the project and the offering), with evidence level and consent.",
+        "- Client-approved case studies (Content, `Client Approved` = true, published).",
+        "- `Indicative Deliverables` and, for Productized, `Starting Price` on the offering.",
+        "- Only real records. Missing evidence stays missing: the offering shows `Unverified` or `Blocked`, which is the correct signal.",
+        "",
+        "## Formulas (exact)",
+        "",
+        *formulas,
+    ])
+
+
+def write_handoff(out: Path) -> list[Path]:
+    import shutil, zipfile
+    schema, _ = load()
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    for name, src in HANDOFF_FILES:
+        shutil.copyfile(ROOT / src, out / name)
+        written.append(out / name)
+    (out / "07-maturity-evidence-criteria.md").write_text(maturity_criteria(schema))
+    written.append(out / "07-maturity-evidence-criteria.md")
+    (out / "00-README.md").write_text((ROOT / "templates" / "handoff-readme.md").read_text())
+    written.insert(0, out / "00-README.md")
+    zpath = out / "drezdan-context-ingestion-pack.zip"
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in written:
+            z.write(f, f.name)
+    return written + [zpath]
 
 
 def load_templates() -> list[dict]:
@@ -989,6 +1074,9 @@ def main():
             print(f"{len(errs)} problem(s) in {n} records:\n  " + "\n  ".join(errs))
             sys.exit(1)
         print(f"OK: {n} records in {len(files)} databases ready to load")
+    elif cmd == "handoff":
+        for f in write_handoff(ROOT / "build" / "handoff"):
+            print("wrote", f.relative_to(ROOT))
     elif cmd == "templates":
         import json
         print(json.dumps(template_payloads(schema), ensure_ascii=False))

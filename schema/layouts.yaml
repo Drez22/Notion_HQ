@@ -146,7 +146,7 @@ layouts:
     pinned: [Level, Period, Status, Health, Owner]
     views: [Sub-Goals, Projects]
     sidebar:
-      At a glance: [Progress]
+      At a glance: [Progress, Period Start]
       Measure: [Metric, Baseline, Current, Target]
       Links: [Parent Goal~, Operating Area]
       Record: *record_ns

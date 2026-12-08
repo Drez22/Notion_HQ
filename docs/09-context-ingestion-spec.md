@@ -9,7 +9,7 @@ How to turn compiled company context into structured seed files that load into t
 1. **Facts only.** Every value must come from a real source: documents, email, contracts, invoices, the founder. If a fact is unknown, **leave the field out**. Never write `TBD`, `Unknown`, `N/A`, estimates presented as facts, or example records. The validator rejects common placeholders.
 2. **No secrets, no unauthorized client data.** No passwords, API keys, tokens or private keys anywhere, including bodies. Describe client data-handling constraints; don't copy client data. Personal contact details only where given in a business context.
 3. **One record, one row.** Each real-world thing appears once, identified by its upsert key. Re-running a load updates; it never duplicates.
-4. **Exact names.** Property names and option values must match this spec exactly (case, spacing, `&`). New options need a schema change first. For example, Goals `Period` currently accepts 2027 periods only.
+4. **Exact names.** Property names and option values must match this spec exactly (case, spacing, `&`). New options need a schema change first. Goals `Period` is free of yearly options: write `FY2024`, `2025-H1` or `2026-Q3` for any year.
 5. **Revenue is never allocated.** Ingest invoice amounts on invoices and contract values on agreements. Don't split revenue across service offerings: service-level `Attributed Revenue` is computed and can't be ingested.
 
 ## File structure
@@ -65,6 +65,10 @@ A record whose upsert key matches exactly one existing row **updates** that row 
 - Agreements and invoices are **Restricted**. The loader forces `Confidentiality = Restricted`, and the validator rejects any other value.
 - Knowledge pages load as `Status = Draft` unless the file says `Published` *and* gives `Summary` and `Last Reviewed`.
 - The access gate (docs/07) still applies: loading data doesn't change who can see it.
+
+## Sensitive files
+
+Seed files hold financial, contractual, contact and client information. Keep them in `ingest/` (Git ignores everything there except its README), or in a private Drive folder. Raw exports (`*.csv`, `*.xlsx`, `exports/`, `private/`) are ignored too. Never commit or share them; a regression test fails if any ingestion file is tracked.
 
 ## Workflow
 
@@ -286,7 +290,7 @@ Generated from `schema/databases.yaml` and `schema/ingest.yaml`. **R** = require
 | Operating Area | select |  | Executive · Clients · Delivery · Knowledge · Business Development · Finance · Marketing · Operations & People · Strategy |
 | Name | title | R |  |
 | Level | select | R | Annual Goal · Quarterly Objective · Key Result |
-| Period | select | R | FY2027 · 2027-Q1 · 2027-Q2 · 2027-Q3 · 2027-Q4 |
+| Period | text | R | format `^(FY\d{4}\|\d{4}-Q[1-4]\|\d{4}-H[12])$` |
 | Status | status | R | Not Started · In Progress · Achieved · Missed · Dropped |
 | Health | select |  | On Track · At Risk · Off Track |
 | Metric | text |  |  |

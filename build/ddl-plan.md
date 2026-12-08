@@ -297,7 +297,7 @@ CREATE TABLE (
   "Operating Area" SELECT('Executive', 'Clients', 'Delivery', 'Knowledge', 'Business Development', 'Finance', 'Marketing', 'Operations & People', 'Strategy'),
   "Name" TITLE,
   "Level" SELECT('Annual Goal', 'Quarterly Objective', 'Key Result'),
-  "Period" SELECT('FY2027', '2027-Q1', '2027-Q2', '2027-Q3', '2027-Q4'),
+  "Period" RICH_TEXT COMMENT 'FY2026, 2026-H1 or 2026-Q3. Any year; no schema change needed.',
   "Status" STATUS('Not Started':default:to_do, 'In Progress':default:in_progress, 'Achieved':default:complete, 'Missed':default:complete, 'Dropped':default:complete),
   "Health" SELECT('On Track', 'At Risk', 'Off Track'),
   "Metric" RICH_TEXT,
@@ -361,6 +361,7 @@ CREATE TABLE (
 - `<id:invoices>`: `ADD COLUMN "Billed Amount" FORMULA('if(prop("Status") == "Sent" or prop("Status") == "Paid", prop("Amount"), 0)')`
 - `<id:invoices>`: `ADD COLUMN "Is Overdue" FORMULA('prop("Status") == "Sent" and prop("Due Date") < today()')`
 - `<id:content>`: `ADD COLUMN "Is Case Study" FORMULA('if(prop("Content Type") == "Case Study" and prop("Status") == "Published" and prop("Client Approved"), 1, 0)') COMMENT '1 for a published, client-approved case study; maturity evidence.'`
+- `<id:goals>`: `ADD COLUMN "Period Start" FORMULA('ifs(test(prop("Period"), "^FY[0-9]{4}$"), parseDate(substring(prop("Period"), 2, 6) + "-01-01"), test(prop("Period"), "^[0-9]{4}-Q[1-4]$"), parseDate(substring(prop("Period"), 0, 4) + ifs(substring(prop("Period"), 6, 7) == "1", "-01-01", substring(prop("Period"), 6, 7) == "2", "-04-01", substring(prop("Period"), 6, 7) == "3", "-07-01", "-10-01")), test(prop("Period"), "^[0-9]{4}-H[12]$"), parseDate(substring(prop("Period"), 0, 4) + if(substring(prop("Period"), 6, 7) == "1", "-01-01", "-07-01")))') COMMENT 'Start date parsed from Period, for sorting and date filters. Empty = Period is missing or not in the FY2026 / 2026-H1 / 2026-Q3 format.'`
 - `<id:goals>`: `ADD COLUMN "Progress" FORMULA('if(empty(prop("Target")) or prop("Target") == prop("Baseline"), 0, (prop("Current") - prop("Baseline")) / (prop("Target") - prop("Baseline")))')`
 
 ## Step 4 — dependency level 2 (formulas and rollups)

@@ -218,4 +218,32 @@ check("ingest: people properties can't be ingested",
 c2 = copy.deepcopy(cfg); c2["databases"]["invoices"]["required"].append("Billed Amount")
 check("ingest config: computed property can't be required", st.validate_ingest_config(schema, c2), "is computed")
 
+# ── Goals periods: any year, validated format ──
+goal = {"Name": "G", "Level": "Annual Goal", "Status": "Not Started"}
+check("goals: historical and future periods accepted without schema change",
+      st.ingest_validate(schema, {"goals": [{**goal, "Name": f"G{i}", "Period": p}
+                                            for i, p in enumerate(["FY2019", "2024-Q4", "2026-H1", "FY2035", "2031-Q1"])]}, cfg=cfg))
+check("goals: malformed period rejected",
+      st.ingest_validate(schema, {"goals": [{**goal, "Period": "Q3 2026"}]}, cfg=cfg), "doesn't match the required format")
+check("goals: Period is free text, not a yearly option list",
+      [] if next(p for p in st.own_props(schema, "goals") if p["name"] == "Period")["type"] == "rich_text" else ["select"])
+check("goals: same name in different periods is not a duplicate",
+      st.ingest_validate(schema, {"goals": [{**goal, "Period": "FY2025"}, {**goal, "Period": "FY2026"}]}, cfg=cfg))
+
+# ── sensitive ingestion files stay out of Git ──
+import subprocess
+def ignored(path):
+    return subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT).returncode == 0
+leaks = [f for f in ["ingest/01-organizations.yaml", "ingest/07-invoices.yaml", "ingest/sub/contacts.yaml",
+                     "exports/clients.csv", "private/notes.md", "data.xlsx", "build/live-titles.json"] if not ignored(f)]
+check("sensitive ingestion paths are git-ignored", leaks)
+check("ingest/README.md stays versioned", ["ignored"] if ignored("ingest/README.md") else [])
+tracked = subprocess.run(["git", "ls-files", "ingest"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+check("no ingestion data file is tracked", [f for f in tracked if f != "ingest/README.md"])
+
+# ── handoff pack ──
+mc = st.maturity_criteria(schema)
+check("maturity criteria include every gate and the exact formulas",
+      [x for x in ["Productized", "Standardized", "Evidence Maturity", "Maturity Check", "Is Delivered"] if x not in mc])
+
 sys.exit(1 if failures else 0)

@@ -12,7 +12,7 @@
 # - Controlled vocabularies are defined once under `taxonomies` and reused
 #   via YAML anchors so every database uses identical option names.
 
-version: 0.4.0
+version: 0.5.0
 
 # ─────────────────────────── Controlled vocabularies ───────────────────────
 # See docs/08-service-taxonomy.md for the business meaning of each dimension.
@@ -779,7 +779,14 @@ databases:
       - name: Level
         type: select
         options: [Annual Goal, Quarterly Objective, Key Result]
-      - {name: Period, type: select, options: [FY2027, 2027-Q1, 2027-Q2, 2027-Q3, 2027-Q4]}
+      # Text, not select: any year works without a schema change. Format is
+      # enforced by the ingestion validator (schema/ingest.yaml patterns) and
+      # made visible in Notion by Period Start (empty = bad format).
+      - {name: Period, type: rich_text, comment: "FY2026, 2026-H1 or 2026-Q3. Any year; no schema change needed."}
+      - name: Period Start
+        type: formula
+        comment: "Start date parsed from Period, for sorting and date filters. Empty = Period is missing or not in the FY2026 / 2026-H1 / 2026-Q3 format."
+        expression: 'ifs(test(prop("Period"), "^FY[0-9]{4}$"), parseDate(substring(prop("Period"), 2, 6) + "-01-01"), test(prop("Period"), "^[0-9]{4}-Q[1-4]$"), parseDate(substring(prop("Period"), 0, 4) + ifs(substring(prop("Period"), 6, 7) == "1", "-01-01", substring(prop("Period"), 6, 7) == "2", "-04-01", substring(prop("Period"), 6, 7) == "3", "-07-01", "-10-01")), test(prop("Period"), "^[0-9]{4}-H[12]$"), parseDate(substring(prop("Period"), 0, 4) + if(substring(prop("Period"), 6, 7) == "1", "-01-01", "-07-01")))'
       - name: Status
         type: status
         options:

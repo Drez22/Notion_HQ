@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.5.0",
   "workspace": "Drezdan Dale's Space",
   "hq_page_id": "4305841b-2fb6-8190-b3ab-d92b82e239fc",
   "objects": {
@@ -657,6 +657,10 @@
     {
       "date": "2026-12-08",
       "event": "Phase 4 (part 1): service revenue rollups renamed Attributed Revenue / Attributed Pipeline; Invoices.Missing Organization flag + Finance view 'Invoices Missing Organization'; access gate made mandatory (docs/07, P1 task, Start Here callout). 20 templates created from schema/templates.yaml (incl. new Invoice). 20 approved Service Offerings seeded (Current Maturity / Technical Capability unset, pricing blank: Maturity Check = Not Assessed). 8 canonical Knowledge pages: Company Overview Published; 7 Draft (5 'awaiting context ingestion' stubs, InfoSec with stated rules only, Agent Guide with system rules). Pricing & Commercial Policy deferred to System > Restricted. Start Here links Company Overview, Agent Guide, InfoSec policy."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "Schema 0.5.0: Goals.Period select (2027 only) -> text in FY####/####-H#/####-Q# format; new formula Goals.Period Start (verified on FY2026, 2024-Q4, 2031-H2 and an invalid value with 4 test rows, then trashed). Goals layout: Period Start in At a glance. Ingestion: format patterns, git-ignore for sensitive files. No business records added."
     }
   ]
 }

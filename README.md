@@ -22,7 +22,7 @@ Version-controlled design for the Drezdan Analytics company operating system in 
 | `schema/views.yaml` | View and area-page definitions (Notion view DSL) |
 | `schema/seed/*.yaml` | Seed data: 20 service offerings (approved), canonical knowledge pages |
 | `templates/service-offering.md` | Living service page structure (database template + seeded page bodies) |
-| `scripts/schema_tool.py` | `validate` (schema, views, formulas, seed, templates, ingest rules) · `render` · `ddl` · `seed` · `knowledge` · `templates` · `ingest-spec` · `ingest-validate <dir>` |
+| `scripts/schema_tool.py` | `validate` (schema, views, formulas, seed, templates, ingest rules) · `render` · `ddl` · `seed` · `knowledge` · `templates` · `ingest-spec` · `ingest-validate <dir>` · `handoff` (reference pack for context compilation → `build/handoff/`) |
 | `tests/test_validation.py` | Proves the validation rules (incl. the maturity evidence gate) |
 | `registry/notion_ids.json` | Logical key → Notion ID map (empty until build) |
 | `build/ddl-plan.md` | Generated, ordered DDL for the build |

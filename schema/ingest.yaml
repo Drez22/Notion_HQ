@@ -9,7 +9,7 @@
 # - order: load order. Relations are set in a second pass, so order only
 #   affects review, not resolution.
 
-version: 1.0
+version: 1.1
 
 file_layout: "ingest/<NN>-<database>.yaml"   # e.g. ingest/01-organizations.yaml
 
@@ -57,6 +57,8 @@ databases:
     order: 8
     upsert_key: [Name, Period]
     required: [Name, Level, Period, Status]
+    patterns:
+      Period: '^(FY\d{4}|\d{4}-Q[1-4]|\d{4}-H[12])$'   # FY2024, 2025-H1, 2026-Q3: any year
   tasks:
     order: 9
     upsert_key: [Name, Project]
