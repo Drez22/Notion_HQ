@@ -24,14 +24,14 @@ Each phase ends with a review gate. Nothing is created in Notion until you appro
 ## Phase 1 — Spike / validation (~1 session)
 
 Create `HQ › _Sandbox` and test the risky parts on two throwaway databases:
-status-with-groups DDL, every formula expression, rollup over formula, self-relations, `UNIQUE_ID PREFIX`, `"me"` filter, a multi-source dashboard, `as_template`, `page_layout`, **rollup-of-rollup** and **rollup of a relation property** (04 #17), and **multi-select grouping in charts** (Pipeline by Service Line), and the `ifs`-based `Evidence Maturity` / `Maturity Check` formulas reading rollups. Record the results in `docs/spike-results.md`, fix the schema, then delete the sandbox. **Done:** see `docs/spike-results.md`; sandbox deletion awaits confirmation.
+status-with-groups DDL, every formula expression, rollup over formula, self-relations, `UNIQUE_ID PREFIX`, `"me"` filter, a multi-source dashboard, `as_template`, `page_layout`, **rollup-of-rollup** and **rollup of a relation property** (04 #17), and **multi-select grouping in charts** (Pipeline by Service Line), and the `ifs`-based `Evidence Maturity` / `Maturity Check` formulas reading rollups. Record the results in `docs/spike-results.md`, fix the schema, then delete the sandbox. **Done:** see `docs/spike-results.md`; sandbox moved to Trash 2026-12-08 after a dependency check (no production relation, script or registry entry used it).
 **Gate:** all DDL constructs proven.
 
 ## Phase 2 — Core skeleton (~1 session)
 
 1. Hierarchy pages: Start Here, 9 area pages, Knowledge Hub, System, System › Restricted, Schema & Conventions.
 2. 13 databases in 6 ordered steps (`build/ddl-plan.md`): tables → 34 two-way relations → 4 dependency levels of formulas and rollups (one call per database per level). **Done 2026-12-08:** all 6 steps applied; IDs in `registry/notion_ids.json`.
-3. Page layouts for Organizations, Projects, Opportunities and Knowledge (relation views as hubs).
+3. Page layouts for all 13 databases from `schema/layouts.yaml` (pinned decision properties, relation views as hubs, computed "At a glance" sidebar, governance metadata last). **Done 2026-12-08.**
 4. Re-run the whole phase once to **prove idempotency** (expect zero creates).
 
 **Gate:** schema in Notion matches the YAML diff with no differences.

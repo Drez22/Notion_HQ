@@ -1,0 +1,152 @@
+# Page layouts (Phase 2) — applied via update-data-source `page_layout`.
+#
+# One pattern for every database, so humans and agents find things in the
+# same place on every page:
+#   main     title + pinned properties (the 3-5 that drive decisions)
+#            → embedded views of the key related records (the "hub")
+#            → page body (editor) → discussions
+#   sidebar  sections, in order:
+#            1. "At a glance"  computed formulas/rollups (zero data entry)
+#            2. capture sections (what you fill in), most-used first
+#            3. "Links"        relations not shown as views (hide_if_empty)
+#            4. "Record"       governance metadata, always last
+#
+# Rules enforced by scripts/schema_tool.py:
+#   - every non-title property is placed exactly once (pinned, a view, or a
+#     section), so new properties can't silently land in a random spot;
+#   - `views` relations must be relations on that database;
+#   - property names must exist in databases.yaml.
+# `~` suffix = visibility hide_if_empty (keeps sparse pages short).
+# `!` suffix = hide (helper formulas that only feed rollups).
+
+common_record: &record [Confidentiality, Source~, Source Link~, Record ID, Created, Last Edited]
+record_no_source: &record_ns [Confidentiality, Record ID, Created, Last Edited]
+
+layouts:
+  organizations:
+    pinned: [Relationship, Status, Tier, Industry, Owner]
+    views: [Projects, Opportunities]
+    sidebar:
+      At a glance: [Lifetime Revenue, Open Pipeline, Active Projects, Last Interaction, Industry Focus]
+      Profile: [Summary, Website~, Location~, Company Size~, Data Handling Notes~]
+      Links: [People~, Meetings~, Knowledge~, Agreements~, Invoices~]
+      Record: *record
+
+  people:
+    pinned: [Person Type, Organization, Job Title, Relationship Strength]
+    views: [Meetings]
+    sidebar:
+      At a glance: [Last Interaction]
+      Contact: [Email~, Phone~, LinkedIn~, Notion User~, Status]
+      Profile: [Capabilities~, Owner]
+      Links: [Opportunities~, Projects~]
+      Record: *record
+
+  opportunities:
+    pinned: [Stage, Organization, Estimated Value, Expected Close Date, Owner]
+    views: [Meetings]
+    sidebar:
+      At a glance: [Weighted Value, Open Value, Industry]
+      Next step: [Next Step, Next Step Date]
+      Deal: [Probability, Service Lines, Service Offerings, Engagement Model, Pricing Model, Contacts~, Lead Source~]
+      Close-out: [Proposal Link~, Loss Reason~]
+      Links: [Projects~, Agreements~]
+      Record: *record
+
+  projects:
+    pinned: [Status, Health, Organization, Target End Date, Owner]
+    views: [Tasks, Outcomes]
+    sidebar:
+      At a glance: [Progress, Invoiced, Collected, Outcome Value, Industry, Is Active!, Is Delivered!, Collected Value!]
+      Scope: [Summary, Project Type, Service Lines, Service Offerings, Operating Area]
+      Commercial: [Engagement Model, Pricing Model, Budget~, Opportunity~, Agreement~]
+      Dates & team: [Start Date, Actual End Date~, Team~]
+      Reuse: [Reuse Notes~, Workspace Link~]
+      Links: [Meetings~, Knowledge~, Invoices~, Goals~]
+      Record: *record_ns
+
+  tasks:
+    pinned: [Status, Priority, Due Date, Owner, Project]
+    views: [Sub-Tasks]
+    sidebar:
+      At a glance: [Is Overdue, Is Done!]
+      Details: [Task Type~, Operating Area~, Estimate Hours~]
+      Links: [Parent Task~, Meeting~]
+      Record: *record_ns
+
+  meetings:
+    pinned: [Date, Interaction Type, Organizations, Attendees]
+    views: [Action Items]
+    sidebar:
+      Context: [Summary, Opportunity~, Project~, Operating Area~, Owner]
+      Links: [Recording Link~, Knowledge~]
+      Record: *record
+
+  knowledge:
+    pinned: [Knowledge Type, Status, Is Canonical, Owner]
+    views: []
+    sidebar:
+      At a glance: [Freshness, Next Review, Is Methodology!, Is Reusable Asset!]
+      About: [Summary, Audience~, Version~, Asset Format~, Repository Link~]
+      Classification: [Service Lines, Industries~, Topics~, Operating Area]
+      Review: [Last Reviewed, Review Cycle]
+      Links: [Service Offerings~, Projects~, Organizations~, Meetings~, Content~, Supersedes~, Superseded By~]
+      Record: *record
+
+  services:
+    pinned: [Service Line, Current Maturity, Commercial Availability, Strategic Priority]
+    views: [Projects, Outcomes]
+    sidebar:
+      At a glance: [Maturity Check, Evidence Maturity, Projects Delivered, Revenue Collected, Open Pipeline, Outcomes Documented, Methodologies, Reusable Assets, Case Studies, Freshness, Next Review]
+      Positioning: [Summary, Target Buyer, Business Problems Solved, Industry Specializations]
+      Commercial: [Engagement Models, Pricing Models, Billing Cadences, Starting Price~, Indicative Duration~, Duration Drivers~, Indicative Deliverables~]
+      Maturity: [Target Maturity, Technical Capability, Standardization Opportunities~]
+      Review: [Owner, Last Reviewed, Review Cycle]
+      Links: [Opportunities~, Knowledge~, Content~]
+      Record: *record_ns
+
+  outcomes:
+    pinned: [Project, Outcome Category, Evidence Level, Approved for Public Use]
+    views: []
+    sidebar:
+      At a glance: [Client, Service Lines]
+      Measurement: [Metric, Before~, After~, Quantified Value~, Date Achieved]
+      Links: [Service Offerings~, Content~, Owner]
+      Record: *record
+
+  agreements:
+    pinned: [Agreement Type, Status, Organization, Contract Value, End Date]
+    views: [Invoices]
+    sidebar:
+      At a glance: [Invoiced to Date]
+      Terms: [Start Date, Billing Cadence, Payment Terms~, Pricing Model, Engagement Model, Document Link~]
+      Links: [Projects~, Opportunity~, Parent Agreement~, Child Agreements~, Owner]
+      Record: *record_ns
+
+  invoices:
+    pinned: [Status, Organization, Amount, Due Date]
+    views: []
+    sidebar:
+      At a glance: [Outstanding Amount, Paid Amount, Is Overdue]
+      Billing: [Issue Date, Paid Date~, Payment Method~, Invoice File Link~]
+      Links: [Project, Agreement~, Owner]
+      Record: *record_ns
+
+  content:
+    pinned: [Content Type, Status, Channel, Publish Date, Owner]
+    views: []
+    sidebar:
+      At a glance: [Is Case Study]
+      Targeting: [Service Lines, Service Offerings~, Target Industries~, Campaign~]
+      Evidence: [Outcomes~, Source Knowledge~, Client Approved]
+      Publishing: [Published URL~]
+      Record: *record_ns
+
+  goals:
+    pinned: [Level, Period, Status, Health, Owner]
+    views: [Sub-Goals, Projects]
+    sidebar:
+      At a glance: [Progress]
+      Measure: [Metric, Baseline, Current, Target]
+      Links: [Parent Goal~, Operating Area]
+      Record: *record_ns

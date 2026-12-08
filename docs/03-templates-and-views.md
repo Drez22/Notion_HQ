@@ -44,6 +44,17 @@ These are Knowledge Base rows marked `Is Canonical`. They form the core "company
 - Information Security & Client Data Policy (what may and may not be stored in Notion)
 - Agent Guide: how to navigate this workspace (also on Start Here)
 
+## Page layouts (Phase 2, applied)
+
+Source: `schema/layouts.yaml`, rendered by `python3 scripts/schema_tool.py layout <db>`. Every record page follows one pattern, so people and agents find things in the same place:
+
+1. **Title + pinned properties**: the 3–5 fields that drive decisions (e.g. Project: Status, Health, Organization, Target End Date, Owner).
+2. **Related-record hubs**: embedded views of the key relations (Org → Projects, Opportunities; Project → Tasks, Outcomes; Service → Projects, Outcomes; Goal → Sub-Goals, Projects; Meeting → Action Items).
+3. **Page body**, then comments.
+4. **Sidebar**: *At a glance* (formulas and rollups, no typing), then capture sections, most-used first, then *Links*, then *Record* (Confidentiality, Source, IDs, timestamps).
+
+Optional fields use `hide_if_empty`, so sparse pages stay short. Helper formulas that only feed rollups are hidden (`!` in the YAML). The validator fails if any property is unplaced or placed twice, so a new property can't land somewhere random.
+
 ## Views summary
 
 **Database tabs** (System section): All / filtered tabs per database, e.g. Pipeline board, Tasks *My Tasks* (`Owner = me`), Knowledge *Review Queue* (Freshness = Stale) and *Decision Log*.

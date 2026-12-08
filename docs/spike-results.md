@@ -1,6 +1,6 @@
 # Phase 1 Spike Results
 
-Run on 2026-12-08 in a sandbox page under Drezdan Analytics HQ: two test databases (Spike Orgs, Spike Projects) and test rows. MCP doesn't return formula values, so each formula was checked by filtering rows on its expected value.
+Run on 2026-12-08 in a sandbox page under Drezdan Analytics HQ: two test databases (Spike Orgs, Spike Projects) and test rows. The sandbox was moved to Trash on 2026-12-08 (restorable from Notion Trash). MCP doesn't return formula values, so each formula was checked by filtering rows on its expected value.
 
 | # | Capability | Result | Schema impact |
 |---|---|---|---|

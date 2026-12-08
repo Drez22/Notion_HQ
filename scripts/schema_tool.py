@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schema" / "databases.yaml"
 VIEWS = ROOT / "schema" / "views.yaml"
 SEED_SERVICES = ROOT / "schema" / "seed" / "services.yaml"
+LAYOUTS = ROOT / "schema" / "layouts.yaml"
 
 import re
 
@@ -182,6 +183,7 @@ def validate(schema, views) -> list[str]:
         for v in page.get("views", []) + page.get("widgets", []):
             check_view(v["source"], v, f"area_pages.{page_key}.{v['name']}")
     errors += validate_service_seed(schema)
+    errors += validate_layouts(schema)
     if not errors and SERVICE_TEMPLATE.exists():
         try:
             render_service_page(None)
@@ -501,6 +503,67 @@ def seed_payload(schema) -> dict:
             "rows": rows}
 
 
+# ─────────────────────────── Page layouts ───────────────────────────
+def load_layouts() -> dict:
+    return yaml.safe_load(LAYOUTS.read_text())["layouts"] if LAYOUTS.exists() else {}
+
+
+def _layout_entry(name: str) -> dict:
+    if name.endswith("~"):
+        return {"property": name[:-1], "visibility": "hide_if_empty"}
+    if name.endswith("!"):
+        return {"property": name[:-1], "visibility": "hide"}
+    return {"property": name}
+
+
+def validate_layouts(schema, layouts=None) -> list[str]:
+    """Every non-title property is placed exactly once (pinned, a relation
+    view, or a sidebar section); names exist; views use relations."""
+    layouts = load_layouts() if layouts is None else layouts
+    errors = []
+    rels = relation_props(schema)
+    for key, lay in layouts.items():
+        if key not in schema["databases"]:
+            errors.append(f"layouts.{key}: unknown database")
+            continue
+        title = next(p["name"] for p in own_props(schema, key) if p["type"] == "title")
+        names = set(all_prop_names(schema, key, rels)) - {title}
+        rel_names = {r[0] for r in rels[key]}
+        placed = list(lay.get("pinned", [])) + list(lay.get("views", []))
+        for sec, props in lay.get("sidebar", {}).items():
+            placed += [n.rstrip("~!") for n in props]
+        for v in lay.get("views", []):
+            if v not in rel_names:
+                errors.append(f"layouts.{key}: view '{v}' is not a relation")
+        for n in placed:
+            if n not in names:
+                errors.append(f"layouts.{key}: unknown property '{n}'")
+        dupes = sorted({n for n in placed if placed.count(n) > 1})
+        if dupes:
+            errors.append(f"layouts.{key}: placed more than once {dupes}")
+        missing = sorted(names - set(placed))
+        if missing:
+            errors.append(f"layouts.{key}: not placed {missing}")
+        if len(lay.get("pinned", [])) > 5:
+            errors.append(f"layouts.{key}: more than 5 pinned properties")
+    return errors
+
+
+def layout_json(key: str) -> dict:
+    """Render one layout to the update-data-source `page_layout` payload."""
+    lay = load_layouts()[key]
+    main = [{"type": "title", "pinnedProperties": lay.get("pinned", [])}]
+    main += [{"type": "views", "relation": r} for r in lay.get("views", [])]
+    main += [{"type": "editor"}, {"type": "discussions"}]
+    sections = [{"name": n, "properties": [_layout_entry(p) for p in props]}
+                for n, props in lay["sidebar"].items()]
+    # Notion keeps relations shown as views in the property group too; hide
+    # them there so each relation appears once on the page.
+    sections[-1]["properties"] += [{"property": r, "visibility": "hide"}
+                                   for r in lay.get("views", [])]
+    return {"main": main, "sidebar": [{"type": "properties", "sections": sections}]}
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "validate"
     schema, views = load()
@@ -523,6 +586,9 @@ def main():
         out = ROOT / "build" / "seed"; out.mkdir(parents=True, exist_ok=True)
         (out / "services.json").write_text(json.dumps(seed_payload(schema), indent=2, ensure_ascii=False))
         print("wrote build/seed/services.json")
+    elif cmd == "layout":
+        import json
+        print(json.dumps(layout_json(sys.argv[2]), separators=(",", ":")))
     else:
         sys.exit(f"unknown command {cmd}")
 

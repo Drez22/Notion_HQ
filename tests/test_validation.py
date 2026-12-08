@@ -116,4 +116,18 @@ check("formula copy builds after its rollup, service rollup after the copy",
       [] if lv[("projects", "Collected")] < lv[("projects", "Collected Value")] < lv[("services", "Revenue Collected")]
       else [f"levels {lv}"])
 
+# ── page layouts ──
+L = st.load_layouts()
+check("live layouts are valid", st.validate_layouts(schema, L))
+L1 = copy.deepcopy(L); L1["projects"]["sidebar"]["Scope"].remove("Summary")
+check("unplaced property rejected", st.validate_layouts(schema, L1), "not placed ['Summary']")
+L2 = copy.deepcopy(L); L2["tasks"]["pinned"].append("Priority")
+check("property placed twice rejected", st.validate_layouts(schema, L2), "placed more than once")
+L3 = copy.deepcopy(L); L3["goals"]["views"].append("Metric")
+check("view on a non-relation rejected", st.validate_layouts(schema, L3), "is not a relation")
+lj = st.layout_json("organizations")
+check("layout json hides view relations in last section",
+      [] if {"property": "Projects", "visibility": "hide"} in lj["sidebar"][0]["sections"][-1]["properties"]
+      and lj["main"][-1] == {"type": "discussions"} else ["bad layout json"])
+
 sys.exit(1 if failures else 0)
