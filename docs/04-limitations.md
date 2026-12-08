@@ -9,16 +9,16 @@
 | 5 | **No native upsert / external IDs**. `search` is keyword-based and can lag behind new content | Re-running a build risks duplicates | Use the local `registry/notion_ids.json` as the primary key map. Verify with `fetch`. Fall back to a title match scoped under HQ (`search page_url=HQ`) and `query_data_sources` for rows |
 | 6 | **Unique-ID prefixes are workspace-unique** | Prefix collisions fail creation | All prefixes are namespaced `DA-*` |
 | 7 | **Title property can't be created, dropped or retyped** via DDL | Renaming the title column is the only change allowed | Names are fixed in the schema (`Name` / `Title` / `Invoice Number`) |
-| 8 | **Dependency order**: relations need both data sources, rollups need relations and target formulas | Single-shot creation fails | 4-step build: tables → relations → formulas → rollups (`build/ddl-plan.md`) |
+| 8 | **Dependency order**: relations need both data sources, rollups need relations and target formulas | Single-shot creation fails | Level-ordered build: tables → relations → one step per dependency level (`build/ddl-plan.md`, computed by `build_levels`). **Spike-confirmed:** a formula can't read a formula created in the same call, and a failed call applies nothing |
 | 9 | **Relation "limit to 1 page"** isn't exposed in the DDL | Singular relations (Organization, Project) could hold many pages | Convention plus a page-layout hint. Set the limit in the UI if needed (verify in spike) |
 | 10 | **Rollups can't filter** (e.g. "sum only paid invoices") | Naive rollups mislead | Helper formulas on the child (`Paid Amount`, `Open Value`, `Is Active`, `Is Done`) and rollups over them |
-| 11 | **Formulas cannot be unit-tested offline** | Syntax errors only surface on apply | Phase 1 spike applies every formula to a sandbox database first |
+| 11 | **Formulas cannot be unit-tested offline** | Syntax errors only surface on apply; formula values aren't readable via MCP | **Resolved in spike:** representative formulas applied and verified through row filters (`docs/spike-results.md`) |
 | 12 | **MCP runs inside an AI client (OAuth)**, not as a standalone CLI | Scripts in the repo can't call MCP directly | Repo holds the *declarative spec + generated plan*. An agent session executes it through MCP. A REST executor is optional |
 | 13 | **REST API** (integration token) | Good for records and schemas (data sources API, ~3 req/s rate limit). View/dashboard creation and some property types (historically `status` options) are limited or unsupported; verify against the current API version | Use REST only for bulk record sync later. Keep views on MCP. The token goes in an environment secret, **never in the repo** |
 | 14 | **Search filters** (title-only, last-edited, sort) need **Business** | ✅ On Business, so available | Still prefer structured DB queries for precision |
 | 15 | **Ephemeral cloud container** (this session) | The local repo disappears when the session ends | Push the repo to GitHub before implementation (Phase 0) |
 | 16 | **Plan-tier dependencies** | Resolved: **Business** | — |
-| 17 | **Rollup of a rollup / of a relation** (`Service Offerings.Revenue Collected` ← `Projects.Collected`; `Outcomes.Client` ← `Project.Organization`) | Notion may restrict nesting | Verify in the Phase 1 spike. Fallback: a formula on Projects that copies the rollup into a number, then roll that up |
+| 17 | **Rollup of a rollup / of a relation** (`Service Offerings.Revenue Collected` ← `Projects.Collected`; `Outcomes.Client` ← `Project.Organization`) | **Spike-confirmed:** rollup of a rollup fails (`cannot_rollup_a_rollup`); rollup of a relation works | `Projects.Collected Value` formula copies the rollup; `Revenue Collected` rolls that up. Validator now rejects any rollup of a rollup |
 
 ## Data-protection guardrails (enforced by convention + review)
 

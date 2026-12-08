@@ -151,13 +151,17 @@ def validate(schema, views) -> list[str]:
                 errors.append(f"{key}.{prop['name']}: formula references unknown property '{ref}'")
             if refs & (rollup_names | (late - {prop["name"]})) and not prop.get("after_rollups"):
                 errors.append(f"{key}.{prop['name']}: reads a rollup; set after_rollups: true")
-        # rollups must not target an after_rollups formula (circular build order)
+        # Notion cannot roll up a rollup (spike: cannot_rollup_a_rollup).
+        # Copy the rollup into a formula on the source database and roll that up.
         for ru in dbs[key].get("rollups", []):
             rel = next((r for r in rels[key] if r[0] == ru["relation"]), None)
-            if rel:
-                tgt = {p["name"]: p for p in own_props(schema, rel[1])}.get(ru["target_property"])
-                if tgt and tgt.get("after_rollups"):
-                    errors.append(f"{key}.{ru['name']}: targets late formula {rel[1]}.{tgt['name']}")
+            if rel and ru["target_property"] in {r["name"] for r in dbs[rel[1]].get("rollups", [])}:
+                errors.append(f"{key}.{ru['name']}: rolls up rollup {rel[1]}.{ru['target_property']}; "
+                              "roll up a formula copy instead")
+    try:
+        build_levels(schema)
+    except ValueError as e:
+        errors.append(str(e))
     # views reference real databases and properties (quoted names in configure)
     def check_view(db_key, v, where):
         if db_key not in dbs:
@@ -293,10 +297,59 @@ def ddl_for(prop, db):
     return f'"{prop["name"]}" {s}'
 
 
+def build_levels(schema) -> dict:
+    """Dependency level of every formula and rollup, per database.
+
+    Level 1 = relations. A formula sits one level above the highest property
+    it reads; a rollup one level above its target (min 2). Spike results:
+    a formula cannot reference a formula created in the same call, and a
+    rollup needs its relation and target to exist, so each level is a
+    separate update_data_source call.
+    """
+    dbs = schema["databases"]
+    rels = relation_props(schema)
+    kinds = {}
+    for key in dbs:
+        for p in own_props(schema, key):
+            kinds[(key, p["name"])] = ("formula", p) if p["type"] == "formula" else ("plain", p)
+        for r in rels[key]:
+            kinds[(key, r[0])] = ("relation", r)
+        for ru in dbs[key].get("rollups", []):
+            kinds[(key, ru["name"])] = ("rollup", ru)
+    memo, stack = {}, set()
+
+    def level(node):
+        if node in memo:
+            return memo[node]
+        if node in stack:
+            raise ValueError(f"dependency cycle at {node[0]}.{node[1]}")
+        kind, obj = kinds.get(node, ("plain", None))
+        stack.add(node)
+        if kind == "plain":
+            lv = 0
+        elif kind == "relation":
+            lv = 1
+        elif kind == "formula":
+            refs = re.findall(r'prop\("([^"]+)"\)', obj["expression"])
+            lv = 1 + max([level((node[0], r)) for r in refs] or [0])
+        else:
+            rel = next(r for r in rels[node[0]] if r[0] == obj["relation"])
+            lv = max(2, 1 + level((rel[1], obj["target_property"])))
+        stack.discard(node)
+        memo[node] = lv
+        return lv
+
+    return {n: level(n) for n, (k, _) in kinds.items() if k in ("formula", "rollup")}
+
+
 def ddl_plan(schema) -> str:
     dbs = schema["databases"]
+    levels = build_levels(schema)
     lines = ["# DDL build plan (generated — do not edit)", "",
-             "Run steps in order. `<id:x>` = data source ID recorded in registry/notion_ids.json.", ""]
+             "Run steps in order. `<id:x>` = data source ID recorded in registry/notion_ids.json.",
+             "Within a step, send one `update_data_source` call per database. Steps are",
+             "dependency levels: never merge two steps into one call (Notion rejects a",
+             "formula that reads a property created in the same call).", ""]
     lines += ["## Step 1 — create databases (plain properties only)", ""]
     for key, db in dbs.items():
         plain = [p for p in own_props(schema, key) if p["type"] != "formula"]
@@ -307,20 +360,20 @@ def ddl_plan(schema) -> str:
     for key, db in dbs.items():
         for r in db.get("relations", []):
             lines.append(f"- `<id:{key}>`: `ADD COLUMN \"{r['name']}\" RELATION('<id:{r['target']}>', DUAL '{r['dual']}')`")
-    lines += ["", "## Step 3 — formulas (after relations; some formulas feed rollups)", ""]
-    for key, db in dbs.items():
-        for p in own_props(schema, key):
-            if p["type"] == "formula" and not p.get("after_rollups"):
-                lines.append(f"- `<id:{key}>`: `ADD COLUMN {ddl_for(p, db)}`")
-    lines += ["", "## Step 4 — rollups", ""]
-    for key, db in dbs.items():
-        for r in db.get("rollups", []):
-            lines.append(f"- `<id:{key}>`: `ADD COLUMN \"{r['name']}\" ROLLUP('{r['relation']}', '{r['target_property']}', '{r['function']}')`")
-    lines += ["", "## Step 5 — formulas that read rollups", ""]
-    for key, db in dbs.items():
-        for p in own_props(schema, key):
-            if p["type"] == "formula" and p.get("after_rollups"):
-                lines.append(f"- `<id:{key}>`: `ADD COLUMN {ddl_for(p, db)}`")
+    step = 3
+    for lv in range(1, max(levels.values()) + 1):
+        items = []
+        for key, db in dbs.items():
+            for p in own_props(schema, key):
+                if p["type"] == "formula" and levels[(key, p["name"])] == lv:
+                    items.append(f"- `<id:{key}>`: `ADD COLUMN {ddl_for(p, db)}`")
+            for r in db.get("rollups", []):
+                if levels[(key, r["name"])] == lv:
+                    items.append(f"- `<id:{key}>`: `ADD COLUMN \"{r['name']}\" ROLLUP('{r['relation']}', "
+                                 f"'{r['target_property']}', '{r['function']}')`")
+        if items:
+            lines += ["", f"## Step {step} — dependency level {lv} (formulas and rollups)", ""] + items
+            step += 1
     return "\n".join(lines) + "\n"
 
 

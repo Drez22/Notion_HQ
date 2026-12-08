@@ -107,4 +107,13 @@ next(p for p in s3["databases"]["tasks"]["properties"] if p["name"] == "Is Done"
 check("formula reference to unknown property rejected",
       st.validate(s3, views), "unknown property 'Nope'")
 
+s4 = copy.deepcopy(schema)
+next(r for r in s4["databases"]["services"]["rollups"] if r["name"] == "Revenue Collected")["target_property"] = "Collected"
+check("rollup of a rollup rejected", st.validate(s4, views), "roll up a formula copy")
+
+lv = st.build_levels(schema)
+check("formula copy builds after its rollup, service rollup after the copy",
+      [] if lv[("projects", "Collected")] < lv[("projects", "Collected Value")] < lv[("services", "Revenue Collected")]
+      else [f"levels {lv}"])
+
 sys.exit(1 if failures else 0)

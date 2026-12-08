@@ -170,6 +170,7 @@ Client engagements AND internal initiatives (strategy, marketing, ops). Project 
 | Reuse Notes | rich_text | What from this project could be standardized or reused. Feeds Service Offerings → Standardization Opportunities. |
 | Is Active | formula `if(prop("Status") == "Active", 1, 0)` |  |
 | Is Delivered | formula `if(prop("Status") == "Completed" and prop("Project Type") == "Client Engagement", 1, 0)` | 1 for a completed client engagement; drives maturity evidence. |
+| Collected Value | formula `prop("Collected")` | Formula copy of the Collected rollup. Notion cannot roll up a rollup, so Service Offerings roll up this instead. |
 | Organization | relation → Organizations | ↔ `Projects` (dual) |
 | Opportunity | relation → Opportunities | ↔ `Projects` (declared here) |
 | Service Offerings | relation → Service Offerings | ↔ `Projects` (declared here) |
@@ -300,7 +301,7 @@ Catalog of individual service offerings. Each offering belongs to one Service Li
 | Outcomes | relation → Outcomes | ↔ `Service Offerings` (dual) |
 | Content | relation → Content | ↔ `Service Offerings` (dual) |
 | Projects Delivered | rollup sum(Projects.Is Delivered) | |
-| Revenue Collected | rollup sum(Projects.Collected) | |
+| Revenue Collected | rollup sum(Projects.Collected Value) | |
 | Outcomes Documented | rollup count(Outcomes.Outcome) | |
 | Methodologies | rollup sum(Knowledge.Is Methodology) | |
 | Reusable Assets | rollup sum(Knowledge.Is Reusable Asset) | |
@@ -445,4 +446,4 @@ Annual goals, quarterly objectives and key results. Initiatives are Projects lin
 - **Hiring Pipeline** — Add when the first hire is planned; would live under Restricted.
 - **Service Lines DB** — Service lines are a 5-value select. Promote to a DB only if each line needs its own owner, P&L or strategy page.
 
-**Totals:** 13 databases · 34 two-way relations · 331 properties (incl. mixins)
+**Totals:** 13 databases · 34 two-way relations · 332 properties (incl. mixins)

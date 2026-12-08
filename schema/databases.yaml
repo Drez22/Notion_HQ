@@ -364,6 +364,11 @@ databases:
         type: formula
         comment: "1 for a completed client engagement; drives maturity evidence."
         expression: 'if(prop("Status") == "Completed" and prop("Project Type") == "Client Engagement", 1, 0)'
+      - name: Collected Value
+        type: formula
+        after_rollups: true
+        comment: "Formula copy of the Collected rollup. Notion cannot roll up a rollup, so Service Offerings roll up this instead."
+        expression: 'prop("Collected")'
     relations:
       - {name: Opportunity, target: opportunities, dual: Projects}
       - {name: Service Offerings, target: services, dual: Projects}
@@ -578,7 +583,7 @@ databases:
         expression: 'if(empty(prop("Current Maturity")), "Not Assessed", if(ifs(prop("Current Maturity") == "Emerging", 1, prop("Current Maturity") == "Custom", 2, prop("Current Maturity") == "Repeatable", 3, prop("Current Maturity") == "Standardized", 4, 5) <= ifs(prop("Evidence Maturity") == "Emerging", 1, prop("Evidence Maturity") == "Custom", 2, prop("Evidence Maturity") == "Repeatable", 3, prop("Evidence Maturity") == "Standardized", 4, 5), "Supported", if(prop("Current Maturity") == "Standardized" or prop("Current Maturity") == "Productized", "Blocked: Insufficient Evidence", "Unverified")))'
     rollups:
       - {name: Projects Delivered, relation: Projects, target_property: Is Delivered, function: sum}
-      - {name: Revenue Collected, relation: Projects, target_property: Collected, function: sum}
+      - {name: Revenue Collected, relation: Projects, target_property: Collected Value, function: sum}
       - {name: Outcomes Documented, relation: Outcomes, target_property: Outcome, function: count}
       - {name: Methodologies, relation: Knowledge, target_property: Is Methodology, function: sum}
       - {name: Reusable Assets, relation: Knowledge, target_property: Is Reusable Asset, function: sum}

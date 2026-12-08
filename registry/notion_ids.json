@@ -1,6 +1,15 @@
 {
-  "schema_version": null,
+  "schema_version": "0.4.0",
   "workspace": "Drezdan Dale's Space",
-  "hq_page_id": null,
-  "objects": {}
+  "hq_page_id": "4305841b-2fb6-8190-b3ab-d92b82e239fc",
+  "objects": {
+    "page.hq": {
+      "id": "4305841b-2fb6-8190-b3ab-d92b82e239fc",
+      "title": "Drezdan Analytics HQ"
+    }
+  },
+  "teamspace_id": "42f5841b-2fb6-81ad-8289-0042615b0f26",
+  "notes": [
+    "Teamspace also contains Notion default databases (Projects, Tasks, Meetings, Docs) outside HQ; never adopt by title outside HQ."
+  ]
 }

@@ -24,13 +24,13 @@ Each phase ends with a review gate. Nothing is created in Notion until you appro
 ## Phase 1 — Spike / validation (~1 session)
 
 Create `HQ › _Sandbox` and test the risky parts on two throwaway databases:
-status-with-groups DDL, every formula expression, rollup over formula, self-relations, `UNIQUE_ID PREFIX`, `"me"` filter, a multi-source dashboard, `as_template`, `page_layout`, **rollup-of-rollup** and **rollup of a relation property** (04 #17), and **multi-select grouping in charts** (Pipeline by Service Line), and the `ifs`-based `Evidence Maturity` / `Maturity Check` formulas reading rollups. Record the results in `docs/spike-results.md`, fix the schema, then delete the sandbox.
+status-with-groups DDL, every formula expression, rollup over formula, self-relations, `UNIQUE_ID PREFIX`, `"me"` filter, a multi-source dashboard, `as_template`, `page_layout`, **rollup-of-rollup** and **rollup of a relation property** (04 #17), and **multi-select grouping in charts** (Pipeline by Service Line), and the `ifs`-based `Evidence Maturity` / `Maturity Check` formulas reading rollups. Record the results in `docs/spike-results.md`, fix the schema, then delete the sandbox. **Done:** see `docs/spike-results.md`; sandbox deletion awaits confirmation.
 **Gate:** all DDL constructs proven.
 
 ## Phase 2 — Core skeleton (~1 session)
 
 1. Hierarchy pages: Start Here, 9 area pages, Knowledge Hub, System, System › Restricted, Schema & Conventions.
-2. 13 databases in 5 ordered steps (`build/ddl-plan.md`): tables → 34 two-way relations → formulas → rollups → formulas that read rollups (`Evidence Maturity`, `Maturity Check`).
+2. 13 databases in 6 ordered steps (`build/ddl-plan.md`): tables → 34 two-way relations → 4 dependency levels of formulas and rollups (one call per database per level).
 3. Page layouts for Organizations, Projects, Opportunities and Knowledge (relation views as hubs).
 4. Re-run the whole phase once to **prove idempotency** (expect zero creates).
 
