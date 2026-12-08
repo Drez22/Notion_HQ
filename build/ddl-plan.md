@@ -330,19 +330,19 @@ CREATE TABLE (
 - `<id:projects>`: `ADD COLUMN "Knowledge" RELATION('<id:knowledge>', DUAL 'Projects')`
 - `<id:projects>`: `ADD COLUMN "Invoices" RELATION('<id:invoices>', DUAL 'Project')`
 - `<id:projects>`: `ADD COLUMN "Outcomes" RELATION('<id:outcomes>', DUAL 'Project')`
-- `<id:tasks>`: `ADD COLUMN "Parent Task" RELATION('<id:tasks>', DUAL 'Sub-Tasks')`
+- `<id:tasks>`: `ADD COLUMN "Parent Task" RELATION('<id:tasks>', DUAL 'Sub-Tasks' 'sub_tasks')`
 - `<id:tasks>`: `ADD COLUMN "Meeting" RELATION('<id:meetings>', DUAL 'Action Items')`
 - `<id:knowledge>`: `ADD COLUMN "Service Offerings" RELATION('<id:services>', DUAL 'Knowledge')`
 - `<id:knowledge>`: `ADD COLUMN "Meetings" RELATION('<id:meetings>', DUAL 'Knowledge')`
-- `<id:knowledge>`: `ADD COLUMN "Supersedes" RELATION('<id:knowledge>', DUAL 'Superseded By')`
+- `<id:knowledge>`: `ADD COLUMN "Supersedes" RELATION('<id:knowledge>', DUAL 'Superseded By' 'superseded_by')`
 - `<id:outcomes>`: `ADD COLUMN "Service Offerings" RELATION('<id:services>', DUAL 'Outcomes')`
 - `<id:agreements>`: `ADD COLUMN "Opportunity" RELATION('<id:opportunities>', DUAL 'Agreements')`
-- `<id:agreements>`: `ADD COLUMN "Parent Agreement" RELATION('<id:agreements>', DUAL 'Child Agreements')`
+- `<id:agreements>`: `ADD COLUMN "Parent Agreement" RELATION('<id:agreements>', DUAL 'Child Agreements' 'child_agreements')`
 - `<id:invoices>`: `ADD COLUMN "Agreement" RELATION('<id:agreements>', DUAL 'Invoices')`
 - `<id:content>`: `ADD COLUMN "Service Offerings" RELATION('<id:services>', DUAL 'Content')`
 - `<id:content>`: `ADD COLUMN "Source Knowledge" RELATION('<id:knowledge>', DUAL 'Content')`
 - `<id:content>`: `ADD COLUMN "Outcomes" RELATION('<id:outcomes>', DUAL 'Content')`
-- `<id:goals>`: `ADD COLUMN "Parent Goal" RELATION('<id:goals>', DUAL 'Sub-Goals')`
+- `<id:goals>`: `ADD COLUMN "Parent Goal" RELATION('<id:goals>', DUAL 'Sub-Goals' 'sub_goals')`
 
 ## Step 3 — dependency level 1 (formulas and rollups)
 

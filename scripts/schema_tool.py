@@ -359,7 +359,9 @@ def ddl_plan(schema) -> str:
     lines += ["## Step 2 — relations (two-way)", ""]
     for key, db in dbs.items():
         for r in db.get("relations", []):
-            lines.append(f"- `<id:{key}>`: `ADD COLUMN \"{r['name']}\" RELATION('<id:{r['target']}>', DUAL '{r['dual']}')`")
+            # self-relations need an explicit synced_id (Notion MCP requirement)
+            sync = f" '{r['dual'].lower().replace(' ', '_').replace('-', '_')}'" if r["target"] == key else ""
+            lines.append(f"- `<id:{key}>`: `ADD COLUMN \"{r['name']}\" RELATION('<id:{r['target']}>', DUAL '{r['dual']}'{sync})`")
     step = 3
     for lv in range(1, max(levels.values()) + 1):
         items = []
