@@ -30,7 +30,7 @@ status-with-groups DDL, every formula expression, rollup over formula, self-rela
 ## Phase 2 — Core skeleton (~1 session)
 
 1. Hierarchy pages: Start Here, 9 area pages, Knowledge Hub, System, System › Restricted, Schema & Conventions.
-2. 13 databases in 6 ordered steps (`build/ddl-plan.md`): tables → 34 two-way relations → 4 dependency levels of formulas and rollups (one call per database per level).
+2. 13 databases in 6 ordered steps (`build/ddl-plan.md`): tables → 34 two-way relations → 4 dependency levels of formulas and rollups (one call per database per level). **Done 2026-12-08:** all 6 steps applied; IDs in `registry/notion_ids.json`.
 3. Page layouts for Organizations, Projects, Opportunities and Knowledge (relation views as hubs).
 4. Re-run the whole phase once to **prove idempotency** (expect zero creates).
 

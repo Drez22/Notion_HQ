@@ -63,83 +63,89 @@
       "title": "Organizations",
       "database_id": "4305841b2fb68101a124f8864b620de6",
       "data_source_id": "4305841b-2fb6-81f8-b8fc-000ba38b3e1c",
-      "build_step": 2
+      "build_step": 6
     },
     "db.people": {
       "title": "People",
       "database_id": "4305841b2fb681aea042f1a765c6a12d",
       "data_source_id": "4305841b-2fb6-8176-9431-000bb7c62272",
-      "build_step": 2
+      "build_step": 6
     },
     "db.opportunities": {
       "title": "Opportunities",
       "database_id": "4305841b2fb6812b9b53d4728e6ecd16",
       "data_source_id": "4305841b-2fb6-811a-a7e0-000b26109f7f",
-      "build_step": 2
+      "build_step": 6
     },
     "db.projects": {
       "title": "Projects",
       "database_id": "4305841b2fb68158b888d41855e3fc63",
       "data_source_id": "4305841b-2fb6-819b-b7f4-000bc7f87031",
-      "build_step": 2
+      "build_step": 6
     },
     "db.tasks": {
       "title": "Tasks",
       "database_id": "4305841b2fb68137bedbd40ad22b9e77",
       "data_source_id": "4305841b-2fb6-81be-a352-000b24bdb336",
-      "build_step": 2
+      "build_step": 6
     },
     "db.meetings": {
       "title": "Meetings & Interactions",
       "database_id": "4305841b2fb6817582fde5c0f769d5ae",
       "data_source_id": "4305841b-2fb6-810c-bbc0-000bc3f9bf2c",
-      "build_step": 2
+      "build_step": 6
     },
     "db.knowledge": {
       "title": "Knowledge Base",
       "database_id": "4305841b2fb68138830ae89d92284752",
       "data_source_id": "4305841b-2fb6-81e5-96db-000b2e535460",
-      "build_step": 2
+      "build_step": 6
     },
     "db.services": {
       "title": "Service Offerings",
       "database_id": "4305841b2fb6819db111c25efc64d3d7",
       "data_source_id": "4305841b-2fb6-8149-8ec8-000be1e18dde",
-      "build_step": 2
+      "build_step": 6
     },
     "db.outcomes": {
       "title": "Outcomes",
       "database_id": "4305841b2fb681b28a74d219ff6e371e",
       "data_source_id": "4305841b-2fb6-819a-bb2b-000bb95d7d1f",
-      "build_step": 2
+      "build_step": 6
     },
     "db.agreements": {
       "title": "Agreements",
       "database_id": "4305841b2fb6813c8498cc3624f0d11a",
       "data_source_id": "4305841b-2fb6-81d1-bf65-000b45a9abaa",
-      "build_step": 2
+      "build_step": 6
     },
     "db.invoices": {
       "title": "Invoices",
       "database_id": "4305841b2fb681ccbb7ad6b8fb9c4f46",
       "data_source_id": "4305841b-2fb6-8145-9c84-000b5453103c",
-      "build_step": 2
+      "build_step": 6
     },
     "db.content": {
       "title": "Content",
       "database_id": "4305841b2fb68153a782e846eab90c75",
       "data_source_id": "4305841b-2fb6-81cf-9667-000be4f832ce",
-      "build_step": 2
+      "build_step": 6
     },
     "db.goals": {
       "title": "Goals",
       "database_id": "4305841b2fb681acbd3ad597212fc685",
       "data_source_id": "4305841b-2fb6-8113-8079-000bbab97e6c",
-      "build_step": 2
+      "build_step": 6
     }
   },
   "teamspace_id": "42f5841b-2fb6-81ad-8289-0042615b0f26",
   "notes": [
     "Teamspace also contains Notion default databases (Projects, Tasks, Meetings, Docs) outside HQ; never adopt by title outside HQ."
+  ],
+  "build_log": [
+    {
+      "date": "2026-12-08",
+      "event": "DDL steps 3-6 applied (formulas + rollups). One transient 503 on Projects step 3; retried, columns verified present once."
+    }
   ]
 }
