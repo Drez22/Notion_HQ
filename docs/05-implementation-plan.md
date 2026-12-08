@@ -14,21 +14,23 @@ Each phase ends with a review gate. Nothing is created in Notion until you appro
 ## Phase 0 — Decisions & foundations (you + me, ~30 min)
 
 - [ ] Review this proposal and answer the open questions (README).
-- [ ] Confirm the Notion plan tier.
-- [ ] Choose the HQ location: new teamspace "Drezdan Analytics" (manual, recommended) or General.
+- [x] Confirm the Notion plan tier: **Business**.
+- [x] Choose the HQ location: **Drezdan Analytics** teamspace.
+- [ ] Approve the v0.2 service model and the Outcomes database.
+- [ ] Review the draft service offerings (`schema/seed/services.yaml`).
 - [ ] Create the **Drezdan Analytics HQ** page (MCP or manual) and record its ID in the registry.
-- [ ] Push this repo to GitHub (the cloud container is ephemeral).
+- [x] Push this repo to GitHub: `Drez22/notion_hq`.
 
 ## Phase 1 — Spike / validation (~1 session)
 
 Create `HQ › _Sandbox` and test the risky parts on two throwaway databases:
-status-with-groups DDL, every formula expression, rollup over formula, self-relations, `UNIQUE_ID PREFIX`, `"me"` filter, a multi-source dashboard, `as_template`, and `page_layout`. Record the results in `docs/spike-results.md`, fix the schema, then delete the sandbox.
+status-with-groups DDL, every formula expression, rollup over formula, self-relations, `UNIQUE_ID PREFIX`, `"me"` filter, a multi-source dashboard, `as_template`, `page_layout`, **rollup-of-rollup** and **rollup of a relation property** (04 #17), and **multi-select grouping in charts** (Pipeline by Service Line). Record the results in `docs/spike-results.md`, fix the schema, then delete the sandbox.
 **Gate:** all DDL constructs proven.
 
 ## Phase 2 — Core skeleton (~1 session)
 
 1. Hierarchy pages: Start Here, 9 area pages, Knowledge Hub, System, System › Restricted, Schema & Conventions.
-2. 12 databases in 4 ordered steps (`build/ddl-plan.md`): tables → 32 two-way relations → formulas → rollups.
+2. 13 databases in 4 ordered steps (`build/ddl-plan.md`): tables → 34 two-way relations → formulas → rollups.
 3. Page layouts for Organizations, Projects, Opportunities and Knowledge (relation views as hubs).
 4. Re-run the whole phase once to **prove idempotency** (expect zero creates).
 
@@ -41,7 +43,7 @@ Database tabs, area-page linked views and the Executive Dashboard from `views.ya
 
 ## Phase 4 — Templates & seed content
 
-16 templates (03). Seed Services (your actual offerings), the Operating Area taxonomy, canonical Knowledge pages (drafted with you), and the Start Here / Agent Guide.
+16 templates (03). Seed Service Offerings (`schema/seed/services.yaml`, after your review), canonical Knowledge pages (`schema/seed/knowledge.yaml`, starting with the Company Overview), and the Start Here / Agent Guide.
 **Gate:** you create one real client, one opportunity and one project end-to-end using the templates.
 
 ## Phase 5 — Access controls & manual configuration (checklist, done in the UI)

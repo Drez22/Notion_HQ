@@ -16,15 +16,17 @@
 
 ## Remaining complexity to consider cutting
 
-1. **Property count (~263 incl. mixins across 12 DBs).** The `core` mixin adds 5 properties everywhere. *Option:* drop `Created`/`Last Edited` on low-value DBs (Content, Goals) and hide metadata in a page-layout "Metadata" section. **Recommendation:** keep them, since they are cheap and give uniform freshness signals to agents, but hide them in layouts.
-2. **Organizations has 8 relations.** Fine for hubs, but noisy. *Option:* drop `Organizations ↔ Invoices` and `Organizations ↔ Agreements` and reach them via Projects. **Trade-off:** you lose revenue-by-client rollups without a project. **Recommendation:** keep `Invoices`, drop `Organizations ↔ Content` (rarely used; case-study clients can be mentioned in the body).
-3. **Agreements + Invoices for a solo founder.** If invoicing lives entirely in QuickBooks/Xero, Invoices duplicates it. *Option:* start with **Agreements only** and a `Billed to Date` number. Add Invoices when you want AR on the dashboard. **Your call:** this depends on your accounting tool.
+1. **Property count (~314 incl. mixins across 13 DBs).** The `core` mixin adds 5 properties everywhere. *Option:* drop `Created`/`Last Edited` on low-value DBs (Content, Goals) and hide metadata in a page-layout "Metadata" section. **Recommendation:** keep them, since they are cheap and give uniform freshness signals to agents, but hide them in layouts.
+2. **Organizations relations.** ✅ *Applied in v0.2:* dropped `Organizations ↔ Content`. Case studies reach the client through Outcomes → Project → Organization.
+3. **Agreements + Invoices.** ✅ *Resolved (D3):* no accounting system, so **Invoices is kept** as the receivables system of record. Expenses stay deferred. Adopting bookkeeping software is recommended over building an expense ledger in Notion.
 4. **Goals with three levels** (Annual → Quarterly → KR). *Option:* two levels (Goal → Key Result) for year one.
-5. **Services** as a database vs a Knowledge page. **Keep it as a database.** It links opportunities, projects, playbooks and content, which is valuable for strategy and positioning.
+5. **Service Offerings** as a database. **Keep it.** It is the hub of the productization model (docs/08).
+8. **Outcomes database (new, v0.2).** *Alternative:* `Outcome Summary` + `Value Delivered` properties on Projects. **Recommendation:** keep it as a database. A project has several outcomes, and outcomes need their own evidence level and consent flag to feed case studies, pricing and productization.
+9. **Service Lines as a select vs a database.** Kept as a select (5 stable values). Promote it only when lines need owners or P&Ls.
 6. **16 templates** is a lot to maintain. *MVP:* build 8 (Client Account, Opportunity, Client Engagement, Task, Client Meeting, Weekly Review, SOP, Decision Record) and add the rest on demand.
 7. **Executive Dashboard widgets.** Start with 4 (Open Pipeline, Outstanding AR, Active Projects by Health, Overdue Tasks).
 
-## Suggested MVP cut (if you want to go lighter)
+## MVP cut (not chosen — D4: full build)
 
 **Phase 2 MVP (8 DBs):** Organizations, People, Opportunities, Projects, Tasks, Meetings, Knowledge Base, Services.
 **Add in Phase 4+:** Agreements, Invoices, Content, Goals.

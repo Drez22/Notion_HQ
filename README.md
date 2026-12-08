@@ -2,7 +2,7 @@
 
 Version-controlled design for the Drezdan Analytics company operating system in Notion.
 
-**Status: PROPOSED v0.1. Awaiting review. Nothing has been created in Notion yet.**
+**Status: PROPOSED v0.2. Founder decisions recorded, service model added. Nothing has been created in Notion yet.**
 
 ## Contents
 
@@ -16,8 +16,10 @@ Version-controlled design for the Drezdan Analytics company operating system in 
 | `docs/05-implementation-plan.md` | Phased plan + idempotency model |
 | `docs/06-simplification-review.md` | What we simplified and what else could be cut |
 | `docs/07-conventions-and-governance.md` | Naming, metadata, confidentiality, access, agent contract |
+| `docs/08-service-taxonomy.md` | Service lines vs offerings vs industries vs engagement models; productization model |
 | `schema/databases.yaml` | **Source of truth** for the data model |
 | `schema/views.yaml` | View and area-page definitions (Notion view DSL) |
+| `schema/seed/*.yaml` | Draft seed data: service offerings, canonical knowledge pages |
 | `scripts/schema_tool.py` | `validate` · `render` · `ddl` |
 | `registry/notion_ids.json` | Logical key → Notion ID map (empty until build) |
 | `build/ddl-plan.md` | Generated, ordered DDL for the build |
@@ -28,17 +30,26 @@ python3 scripts/schema_tool.py validate && python3 scripts/schema_tool.py render
 
 ## Summary
 
-- **12 master databases** in two layers. *Operational:* Organizations, People, Opportunities, Projects, Tasks, Meetings & Interactions, Agreements, Invoices, Content, Goals. *Knowledge/reference:* Knowledge Base, Services.
-- **32 two-way relations**, 11 rollups, plus helper formulas so rollups stay accurate.
+- **13 master databases** in two layers. *Operational:* Organizations, People, Opportunities, Projects, Tasks, Meetings & Interactions, Agreements, Invoices, Content, Goals. *Knowledge/reference:* Knowledge Base, Service Offerings, Outcomes.
+- **34 two-way relations** and 19 rollups, plus helper formulas so rollups stay accurate.
+- **Service model:** Service Lines, Service Offerings, Industries and Engagement Models are separate dimensions. Projects and opportunities can carry multiple service lines. Offerings track maturity from Custom to Productized, backed by projects, outcomes, case studies and reusable assets (docs/08).
 - **9 operating-area pages + Executive Dashboard** made only of linked views. Data lives once under `System`.
 - **Uniform metadata:** Record ID, Owner, Confidentiality, Source, Freshness, Operating Area.
 - **Restricted branch** for financial and contractual data, so permissions are enforced by placement.
 
-## Open questions for you
+## Decisions log
 
-1. **HQ location:** create a dedicated "Drezdan Analytics" teamspace (manual, recommended) or use General?
-2. **Notion plan tier?** (Free / Plus / Business / Enterprise) It affects permissions and search.
-3. **Accounting system?** If QuickBooks/Xero holds invoices, should we start with Agreements only (06 §3)?
-4. **Full build (12 DBs) or the MVP cut (8 DBs first)?**
-5. **GitHub repo** to push this to? The cloud session is ephemeral.
-6. Your actual **service lines** and **industries**, to replace the placeholder select options.
+| # | Decision | Date |
+|---|---|---|
+| D1 | HQ lives in the **Drezdan Analytics** teamspace (formerly General) | 2026-12-08 |
+| D2 | Notion plan: **Business** (property permissions, advanced search filters, private teamspaces available) | 2026-12-08 |
+| D3 | **No accounting system.** Invoices in Notion is the receivables system of record. Expenses stay deferred (see 06) | 2026-12-08 |
+| D4 | **Full build**, not the 8-database cut. v0.2 adds a 13th database, **Outcomes** (needed for the service model) | 2026-12-08 |
+| D5 | Repo: `Drez22/notion_hq` | 2026-12-08 |
+| D6 | Service lines, industries and engagement models adopted as given (docs/08) | 2026-12-08 |
+
+## Remaining open items
+
+1. Review the **draft service offerings** in `schema/seed/services.yaml` (examples, not final).
+2. Approve **Outcomes** as the 13th database (or fold it into Projects; see 06).
+3. Recommended: adopt bookkeeping software for tax and expenses. Otherwise add an Expenses database in Phase 6.

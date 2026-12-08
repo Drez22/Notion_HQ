@@ -22,8 +22,11 @@ Each template pre-sets the metadata (Confidentiality, Source, Operating Area, St
 | 12 | Knowledge | **Technical Guide / Architecture** | Knowledge Type=Technical Guide, Review Cycle=Quarterly | Summary · Context · Design · How-To · Gotchas · References |
 | 13 | Knowledge | **Lesson Learned** | Knowledge Type=Lesson Learned | What Happened · Why · What We Change |
 | 14 | Agreements | **SOW** | Agreement Type=SOW, Status=Draft | Scope · Deliverables · Fees & Schedule · Assumptions (file link) |
-| 15 | Content | **Case Study** | Content Type=Case Study, Client Approved=☐ | Client Context · Challenge · Approach · Results · Quote (approval required) |
+| 15 | Content | **Case Study** | Content Type=Case Study, Client Approved=☐ | Client Context · Challenge · Approach · Results (→ linked Outcomes) · Quote (approval required) |
 | 16 | Goals | **Key Result** | Level=Key Result | Metric definition · Data source · Check-ins |
+| 17 | Service Offerings | **Service Offering** | Status=Idea, Maturity=Custom | Problem Solved · Ideal Client · Scope & Deliverables · Approach (→ Methodology) · Pricing Rationale · Evidence (projects, outcomes) · Productization Next Step |
+| 18 | Outcomes | **Business Outcome** | Evidence Level=Estimated, Approved for Public Use=☐ | Context · Metric & Measurement Method · Before / After · Client Quote · Consent Notes |
+| 19 | Knowledge | **Reusable Asset** | Knowledge Type=Reusable Asset, Review Cycle=Quarterly | What It Is · When To Use · How To Use · Dependencies · Projects Used In · Repository Link |
 
 **Manual step:** set the default template per database in the UI. MCP cannot set it.
 
@@ -33,7 +36,7 @@ These are Knowledge Base rows marked `Is Canonical`. They form the core "company
 
 - Company Overview (mission, founding story, positioning)
 - Ideal Client Profile & Buyer Personas
-- Service Catalog Narrative (links to Services)
+- Service Model & Productization Approach (links to Service Offerings; mirrors docs/08)
 - Pricing & Commercial Policy
 - Delivery Methodology
 - Technology Stack & Partner Ecosystem
@@ -52,6 +55,7 @@ These are Knowledge Base rows marked `Is Canonical`. They form the core "company
 | Widget | Source | Type |
 |---|---|---|
 | Open Pipeline (weighted) | Opportunities | number |
+| Pipeline by Service Line | Opportunities | bar chart |
 | Pipeline by Stage | Opportunities | column chart |
 | Outstanding Receivables | Invoices | number |
 | Overdue Invoices | Invoices | table |

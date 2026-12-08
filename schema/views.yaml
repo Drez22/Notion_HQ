@@ -38,7 +38,13 @@ database_views:
     - {name: Review Queue, type: table, configure: 'FILTER "Freshness" IN ("Stale", "Never Reviewed"); SORT BY "Next Review" ASC'}
     - {name: Decision Log, type: table, configure: 'FILTER "Knowledge Type" = "Decision Record"; SORT BY "Created" DESC'}
   services:
-    - {name: Catalog, type: gallery, configure: 'FILTER "Status" != "Retired"'}
+    - {name: Catalog by Service Line, type: gallery, configure: 'FILTER "Status" != "Retired"; GROUP BY "Service Line"'}
+    - {name: Productization Board, type: board, configure: 'GROUP BY "Maturity"; FILTER "Status" != "Retired"'}
+    - {name: Evidence, type: table, configure: 'SHOW "Name", "Service Line", "Maturity", "Projects Delivered", "Outcomes Documented", "Case Studies", "Reusable Assets", "Revenue Collected"; SORT BY "Projects Delivered" DESC'}
+  outcomes:
+    - {name: All Outcomes, type: table, configure: 'SORT BY "Date Achieved" DESC'}
+    - {name: Public-Ready, type: table, configure: 'FILTER "Approved for Public Use" = TRUE; FILTER "Evidence Level" IN ("Client-Verified", "Measured")'}
+    - {name: By Category, type: board, configure: 'GROUP BY "Outcome Category"'}
   agreements:
     - {name: Active, type: table, configure: 'FILTER "Status" = "Active"; SORT BY "End Date" ASC'}
     - {name: All, type: table}
@@ -60,6 +66,7 @@ area_pages:
     dashboard: true   # Notion dashboard view type; fallback = stacked linked views
     widgets:
       - {source: opportunities, name: Open Pipeline, type: chart, configure: 'CHART number AGGREGATE sum ON "Open Value"'}
+      - {source: opportunities, name: Pipeline by Service Line, type: chart, configure: 'FILTER "Stage" != "Complete"; GROUP BY "Service Lines"; CHART bar AGGREGATE sum ON "Estimated Value"'}
       - {source: opportunities, name: Pipeline by Stage, type: chart, configure: 'FILTER "Stage" != "Complete"; GROUP BY "Stage"; CHART column AGGREGATE sum ON "Estimated Value"'}
       - {source: invoices, name: Outstanding Receivables, type: chart, configure: 'CHART number AGGREGATE sum ON "Outstanding Amount"'}
       - {source: invoices, name: Overdue Invoices, type: table, configure: 'FILTER "Is Overdue" = TRUE'}
@@ -75,6 +82,7 @@ area_pages:
       - {source: projects, name: Client Engagements, type: board, configure: 'FILTER "Project Type" = "Client Engagement"; GROUP BY "Status" BY OPTION HIDE EMPTY'}
       - {source: meetings, name: Recent Client Interactions, type: table, configure: 'FILTER "Interaction Type" IN ("Client Meeting", "Workshop", "Email Thread"); SORT BY "Date" DESC'}
       - {source: people, name: Client Contacts, type: table, configure: 'FILTER "Person Type" = "Client Contact"'}
+      - {source: organizations, name: Clients by Industry, type: chart, configure: 'FILTER "Relationship" CONTAINS "Client"; GROUP BY "Industry"; CHART donut'}
   delivery:
     title: Delivery
     icon: "🚀"
@@ -83,13 +91,15 @@ area_pages:
       - {source: projects, name: Timeline, type: timeline, configure: 'FILTER "Status" != "Complete"; TIMELINE BY "Start Date" TO "Target End Date"'}
       - {source: tasks, name: My Open Tasks, type: table, configure: 'FILTER "Owner" = "me"; FILTER "Status" != "Complete"; SORT BY "Priority" ASC, "Due Date" ASC'}
       - {source: tasks, name: Blocked, type: table, configure: 'FILTER "Status" = "Blocked"'}
+      - {source: projects, name: Projects by Service Line, type: board, configure: 'FILTER "Project Type" = "Client Engagement"; GROUP BY "Service Lines"'}
   business-development:
     title: Business Development
     icon: "💼"
     views:
       - {source: opportunities, name: Pipeline, type: board, configure: 'FILTER "Stage" != "Complete"; GROUP BY "Stage" BY OPTION HIDE EMPTY'}
       - {source: opportunities, name: Next Steps Due, type: table, configure: 'FILTER "Stage" != "Complete"; SORT BY "Next Step Date" ASC'}
-      - {source: organizations, name: Prospects, type: table, configure: 'FILTER "Relationship" CONTAINS "Prospect"'}
+      - {source: organizations, name: Prospects (Primary Industries), type: table, configure: 'FILTER "Relationship" CONTAINS "Prospect"; FILTER "Industry Focus" = "Primary"'}
+      - {source: services, name: Offerings to Sell, type: gallery, configure: 'FILTER "Status" = "Active"; GROUP BY "Service Line"'}
       - {source: people, name: Warm Contacts, type: table, configure: 'FILTER "Relationship Strength" IN ("Warm", "Strong", "Champion"); SORT BY "Last Interaction" ASC'}
   finance:
     title: Finance & Commercial
@@ -107,7 +117,8 @@ area_pages:
       - {source: content, name: Content Pipeline, type: board, configure: 'GROUP BY "Status" BY OPTION'}
       - {source: content, name: Publishing Calendar, type: calendar, configure: 'CALENDAR BY "Publish Date"'}
       - {source: knowledge, name: Brand & Positioning, type: list, configure: 'FILTER "Operating Area" = "Marketing"'}
-      - {source: services, name: Service Catalog, type: gallery, configure: 'FILTER "Status" != "Retired"'}
+      - {source: services, name: Service Catalog, type: gallery, configure: 'FILTER "Status" != "Retired"; GROUP BY "Service Line"'}
+      - {source: outcomes, name: Proof Points, type: table, configure: 'FILTER "Approved for Public Use" = TRUE'}
   operations-people:
     title: Operations & People
     icon: "🏢"
@@ -121,6 +132,8 @@ area_pages:
     icon: "🧭"
     views:
       - {source: goals, name: Goal Tree, type: table, configure: 'GROUP BY "Level"; FILTER "Status" != "Complete"'}
+      - {source: services, name: Productization Pipeline, type: board, configure: 'GROUP BY "Maturity"; FILTER "Status" != "Retired"'}
+      - {source: outcomes, name: Outcomes by Category, type: chart, configure: 'GROUP BY "Outcome Category"; CHART column AGGREGATE sum ON "Quantified Value"'}
       - {source: projects, name: Strategic Initiatives, type: table, configure: 'FILTER "Project Type" = "Internal Initiative"'}
       - {source: knowledge, name: Strategy Docs & Decisions, type: table, configure: 'FILTER "Operating Area" = "Strategy"'}
       - {source: meetings, name: Reviews, type: table, configure: 'FILTER "Interaction Type" IN ("Weekly Review", "Monthly Review", "Quarterly Review"); SORT BY "Date" DESC'}
@@ -129,6 +142,7 @@ area_pages:
     icon: "📚"
     views:
       - {source: knowledge, name: Canonical Pages, type: table, configure: 'FILTER "Is Canonical" = TRUE; FILTER "Status" = "Published"'}
+      - {source: knowledge, name: Methodologies & Reusable Assets, type: table, configure: 'FILTER "Knowledge Type" IN ("Methodology", "Reusable Asset", "Playbook"); GROUP BY "Service Lines"'}
       - {source: knowledge, name: Technical Docs, type: table, configure: 'FILTER "Knowledge Type" IN ("Technical Guide", "Architecture")'}
       - {source: knowledge, name: Decision Log, type: table, configure: 'FILTER "Knowledge Type" = "Decision Record"; SORT BY "Created" DESC'}
       - {source: knowledge, name: Review Queue, type: table, configure: 'FILTER "Freshness" IN ("Stale", "Never Reviewed")'}

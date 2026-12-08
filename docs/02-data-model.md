@@ -12,6 +12,8 @@
 
 **`area`**: Operating Area (select)
 
+**`service_lines`**: Service Lines (multi_select)
+
 ## Relationship map
 
 ```mermaid
@@ -23,13 +25,12 @@ erDiagram
   organizations }o--o{ invoices : "Invoices / Organization"
   organizations }o--o{ meetings : "Meetings / Organizations"
   organizations }o--o{ knowledge : "Knowledge / Organizations"
-  organizations }o--o{ content : "Content / Organizations"
   people }o--o{ meetings : "Meetings / Attendees"
   opportunities }o--o{ people : "Contacts / Opportunities"
-  opportunities }o--o{ services : "Services / Opportunities"
+  opportunities }o--o{ services : "Service Offerings / Opportunities"
   opportunities }o--o{ meetings : "Meetings / Opportunity"
   projects }o--o{ opportunities : "Opportunity / Projects"
-  projects }o--o{ services : "Services / Projects"
+  projects }o--o{ services : "Service Offerings / Projects"
   projects }o--o{ agreements : "Agreement / Projects"
   projects }o--o{ people : "Team / Projects"
   projects }o--o{ goals : "Goals / Projects"
@@ -37,16 +38,19 @@ erDiagram
   projects }o--o{ meetings : "Meetings / Project"
   projects }o--o{ knowledge : "Knowledge / Projects"
   projects }o--o{ invoices : "Invoices / Project"
+  projects }o--o{ outcomes : "Outcomes / Project"
   tasks }o--o{ tasks : "Parent Task / Sub-Tasks"
   tasks }o--o{ meetings : "Meeting / Action Items"
-  knowledge }o--o{ services : "Services / Knowledge"
+  knowledge }o--o{ services : "Service Offerings / Knowledge"
   knowledge }o--o{ meetings : "Meetings / Knowledge"
   knowledge }o--o{ knowledge : "Supersedes / Superseded By"
+  outcomes }o--o{ services : "Service Offerings / Outcomes"
   agreements }o--o{ opportunities : "Opportunity / Agreements"
   agreements }o--o{ agreements : "Parent Agreement / Child Agreements"
   invoices }o--o{ agreements : "Agreement / Invoices"
-  content }o--o{ services : "Services / Content"
+  content }o--o{ services : "Service Offerings / Content"
   content }o--o{ knowledge : "Source Knowledge / Content"
+  content }o--o{ outcomes : "Outcomes / Content"
   goals }o--o{ goals : "Parent Goal / Sub-Goals"
 ```
 
@@ -56,7 +60,7 @@ erDiagram
 
 *Layer:* operational · *Location:* system · *ID prefix:* `DA-ORG` · *Areas:* Clients, Business Development, Finance, Operations & People
 
-Every external organization: clients, prospects, partners, vendors, referral sources. One row per organization regardless of relationship.
+Every external organization: clients, prospects, partners, vendors, referral sources. One row per organization regardless of relationship. Industry is recorded here ONCE; opportunities and projects roll it up.
 
 | Property | Type | Notes |
 |---|---|---|
@@ -64,7 +68,8 @@ Every external organization: clients, prospects, partners, vendors, referral sou
 | Relationship | multi_select — Client, Prospect, Partner, Vendor, Referral Source |  |
 | Status | select — Active, Dormant, Former, Do Not Contact |  |
 | Tier | select — Strategic, Core, Transactional |  |
-| Industry | select — Financial Services, Healthcare, Public Sector, Nonprofit, Retail & CPG, Technology, Manufacturing, Professional Services, Other |  |
+| Industry | select — Private Lending, Banking, Financial Services, Legal Services, Real Estate, Professional Services, Media & Digital Publishing, Other |  |
+| Industry Focus | formula `if(empty(prop("Industry")), "", if(prop("Industry") == "Private Lending" or prop("Industry") == "Banking" or prop("Industry") == "Financial Services" or prop("Industry") == "Legal Services", "Primary", "Secondary"))` | Primary = a specialization industry. |
 | Company Size | select — 1-10, 11-50, 51-200, 201-1000, 1000+ |  |
 | Website | url |  |
 | Location | rich_text |  |
@@ -77,7 +82,6 @@ Every external organization: clients, prospects, partners, vendors, referral sou
 | Invoices | relation → Invoices | ↔ `Organization` (declared here) |
 | Meetings | relation → Meetings & Interactions | ↔ `Organizations` (declared here) |
 | Knowledge | relation → Knowledge Base | ↔ `Organizations` (declared here) |
-| Content | relation → Content | ↔ `Organizations` (declared here) |
 | Lifetime Revenue | rollup sum(Invoices.Paid Amount) | |
 | Open Pipeline | rollup sum(Opportunities.Open Value) | |
 | Active Projects | rollup sum(Projects.Is Active) | |
@@ -102,7 +106,7 @@ Every person we work with: founder, employees, contractors and external contacts
 | LinkedIn | url |  |
 | Notion User | people | Set for internal people with a Notion account. |
 | Relationship Strength | select — Cold, Warm, Strong, Champion |  |
-| Skills | multi_select — Data Strategy, Data Engineering, Analytics, BI, Machine Learning, GenAI, Cloud, Governance, Project Management |  |
+| Capabilities | multi_select — Data Engineering & Architecture, Analytics & Decision Science, AI & Intelligent Automation, Custom Application Development, Data & Technology Strategy | Internal people: which service lines they can deliver. |
 | Organization | relation → Organizations | ↔ `People` (dual) |
 | Meetings | relation → Meetings & Interactions | ↔ `Attendees` (declared here) |
 | Opportunities | relation → Opportunities | ↔ `Contacts` (dual) |
@@ -115,12 +119,14 @@ Every person we work with: founder, employees, contractors and external contacts
 
 *Layer:* operational · *Location:* system · *ID prefix:* `DA-OPP` · *Areas:* Business Development, Executive
 
-Sales pipeline from first lead to won/lost. Proposals live in the page body or as a linked file.
+Sales pipeline from first lead to won/lost. Tagged with one or more Service Lines at intake; linked to specific Service Offerings once scoped. Proposals live in the page body or as a linked file.
 
 | Property | Type | Notes |
 |---|---|---|
 | Name | title |  |
 | Stage | status — to_do: Lead, Qualified · in_progress: Discovery, Proposal, Negotiation · complete: Won, Lost, Disqualified |  |
+| Engagement Model | select — Fractional Leadership, Ongoing Consulting & Engineering, Defined Project Engagement, Fixed-Fee Solution Development, Advisory & Discovery, Training & Workshops |  |
+| Pricing Model | select — Fixed Fee, Time & Materials, Monthly Retainer, Value-Based, Non-Billable |  |
 | Estimated Value | number (dollar) |  |
 | Probability | number (percent) |  |
 | Expected Close Date | date |  |
@@ -133,18 +139,19 @@ Sales pipeline from first lead to won/lost. Proposals live in the page body or a
 | Open Value | formula `if(prop("Stage") == "Won" or prop("Stage") == "Lost" or prop("Stage") == "Disqualified", 0, prop("Weighted Value"))` |  |
 | Organization | relation → Organizations | ↔ `Opportunities` (dual) |
 | Contacts | relation → People | ↔ `Opportunities` (declared here) |
-| Services | relation → Services | ↔ `Opportunities` (declared here) |
+| Service Offerings | relation → Service Offerings | ↔ `Opportunities` (declared here) |
 | Meetings | relation → Meetings & Interactions | ↔ `Opportunity` (declared here) |
 | Projects | relation → Projects | ↔ `Opportunity` (dual) |
 | Agreements | relation → Agreements | ↔ `Opportunity` (dual) |
+| Industry | rollup show_original(Organization.Industry) | |
 
-*Plus mixins:* core, provenance
+*Plus mixins:* core, provenance, service_lines
 
 ### 🚀 Projects  ·  `projects`
 
 *Layer:* operational · *Location:* system · *ID prefix:* `DA-PRJ` · *Areas:* Delivery, Clients, Strategy, Marketing, Operations & People, Executive
 
-Client engagements AND internal initiatives (strategy, marketing, ops). Project Type distinguishes them; there is no separate Initiatives database.
+Client engagements AND internal initiatives (strategy, marketing, ops). Project Type distinguishes them. Client engagements carry Service Lines (multi), Service Offerings delivered, Engagement Model and Outcomes — the historical record that drives productization.
 
 | Property | Type | Notes |
 |---|---|---|
@@ -152,17 +159,19 @@ Client engagements AND internal initiatives (strategy, marketing, ops). Project 
 | Project Type | select — Client Engagement, Internal Initiative, Business Development, Marketing, Operations |  |
 | Status | status — to_do: Not Started, Planning · in_progress: Active, On Hold · complete: Completed, Cancelled |  |
 | Health | select — On Track, At Risk, Off Track |  |
+| Engagement Model | select — Fractional Leadership, Ongoing Consulting & Engineering, Defined Project Engagement, Fixed-Fee Solution Development, Advisory & Discovery, Training & Workshops |  |
+| Pricing Model | select — Fixed Fee, Time & Materials, Monthly Retainer, Value-Based, Non-Billable |  |
 | Start Date | date |  |
 | Target End Date | date |  |
 | Actual End Date | date |  |
 | Budget | number (dollar) |  |
-| Billing Model | select — Fixed Fee, Time & Materials, Retainer, Value-Based, Non-Billable |  |
 | Summary | rich_text |  |
 | Workspace Link | url | Client repo / Drive folder pointer. No client data in Notion unless authorized. |
+| Reuse Notes | rich_text | What from this project could be standardized or reused. |
 | Is Active | formula `if(prop("Status") == "Active", 1, 0)` |  |
 | Organization | relation → Organizations | ↔ `Projects` (dual) |
 | Opportunity | relation → Opportunities | ↔ `Projects` (declared here) |
-| Services | relation → Services | ↔ `Projects` (declared here) |
+| Service Offerings | relation → Service Offerings | ↔ `Projects` (declared here) |
 | Agreement | relation → Agreements | ↔ `Projects` (declared here) |
 | Team | relation → People | ↔ `Projects` (declared here) |
 | Goals | relation → Goals | ↔ `Projects` (declared here) |
@@ -170,11 +179,14 @@ Client engagements AND internal initiatives (strategy, marketing, ops). Project 
 | Meetings | relation → Meetings & Interactions | ↔ `Project` (declared here) |
 | Knowledge | relation → Knowledge Base | ↔ `Projects` (declared here) |
 | Invoices | relation → Invoices | ↔ `Project` (declared here) |
+| Outcomes | relation → Outcomes | ↔ `Project` (declared here) |
+| Industry | rollup show_original(Organization.Industry) | |
 | Progress | rollup average(Tasks.Is Done) | |
 | Invoiced | rollup sum(Invoices.Amount) | |
 | Collected | rollup sum(Invoices.Paid Amount) | |
+| Outcome Value | rollup sum(Outcomes.Quantified Value) | |
 
-*Plus mixins:* core, area
+*Plus mixins:* core, area, service_lines
 
 ### ✅ Tasks  ·  `tasks`
 
@@ -225,48 +237,87 @@ Meetings, calls, workshops, key email threads and internal reviews (weekly / mon
 
 *Layer:* knowledge · *Location:* system · *ID prefix:* `DA-KB` · *Areas:* Knowledge, Operations & People, Strategy, Marketing, Delivery
 
-The institutional context layer: company profile, SOPs, playbooks, technical guides, architecture, decision records, policies, research, lessons learned. One topic per page; Summary + Freshness on every page.
+The institutional context layer: company profile, SOPs, playbooks, methodologies, reusable technical assets, technical guides, architecture, decision records, policies, research, lessons learned. One topic per page; Summary + Freshness on every page.
 
 | Property | Type | Notes |
 |---|---|---|
 | Title | title |  |
-| Knowledge Type | select — Company Profile, SOP, Playbook, Technical Guide, Architecture, Decision Record, Policy, Template Guide, Reference, Research, Lesson Learned, Case Study Source |  |
+| Knowledge Type | select — Company Profile, Methodology, Playbook, Reusable Asset, SOP, Technical Guide, Architecture, Decision Record, Policy, Template Guide, Reference, Research, Lesson Learned |  |
 | Status | status — to_do: Draft · in_progress: In Review · complete: Published, Deprecated |  |
-| Topics | multi_select — Data Strategy, Data Engineering, Analytics & BI, AI & ML, GenAI, Cloud, Data Governance, Pricing, Sales, Delivery Method, Security, Finance, Hiring, Brand |  |
+| Industries | multi_select — Private Lending, Banking, Financial Services, Legal Services, Real Estate, Professional Services, Media & Digital Publishing, Other | Industry-specific knowledge (e.g. lending data models, legal doc AI). |
+| Topics | multi_select — Data Platforms, Data Modeling, Data Governance, BI & Reporting, Forecasting, GenAI, Agents & Automation, Document Intelligence, Cloud, Security, Pricing, Sales, Delivery Method, Hiring, Brand |  |
+| Asset Format | select — Code Repository, Accelerator, Template, Framework, Checklist, Prompt Library, Data Model, Workshop Kit | For Reusable Asset / Methodology: what form it takes. |
+| Repository Link | url | Where a reusable asset lives (GitHub, Drive). Never credentials. |
 | Audience | select — Internal, Client-Shareable, Public |  |
 | Summary | rich_text | 1-3 sentence abstract. Required before Published. |
 | Is Canonical | checkbox | Authoritative page for its topic. |
 | Version | rich_text |  |
 | Organizations | relation → Organizations | ↔ `Knowledge` (dual) |
 | Projects | relation → Projects | ↔ `Knowledge` (dual) |
-| Services | relation → Services | ↔ `Knowledge` (declared here) |
+| Service Offerings | relation → Service Offerings | ↔ `Knowledge` (declared here) |
 | Meetings | relation → Meetings & Interactions | ↔ `Knowledge` (declared here) |
 | Supersedes | relation → Knowledge Base | ↔ `Superseded By` (declared here) |
 | Superseded By | relation → Knowledge Base | ↔ `Supersedes` (dual) |
 | Content | relation → Content | ↔ `Source Knowledge` (dual) |
 
-*Plus mixins:* core, provenance, freshness, area
+*Plus mixins:* core, provenance, freshness, area, service_lines
 
-### 🧩 Services  ·  `services`
+### 🧩 Service Offerings  ·  `services`
 
-*Layer:* reference · *Location:* system · *ID prefix:* `DA-SVC` · *Areas:* Strategy, Marketing, Business Development
+*Layer:* reference · *Location:* system · *ID prefix:* `DA-SVC` · *Areas:* Strategy, Marketing, Business Development, Delivery
 
-Service catalog — what we sell, how it is priced, and which playbooks deliver it.
+Catalog of individual service offerings. Each offering belongs to one Service Line, can be sold through one or more Engagement Models, and links to the projects that delivered it, the case studies that prove it, the methodologies/assets that make it repeatable and the outcomes it produced. Maturity tracks the path from custom work to a product.
 
 | Property | Type | Notes |
 |---|---|---|
 | Name | title |  |
-| Category | select — Data Strategy, Data Engineering, Analytics & BI, AI & ML, Advisory, Training |  |
-| Status | select — Active, Pilot, Retired |  |
-| Pricing Model | select — Fixed Fee, Time & Materials, Retainer, Value-Based |  |
+| Service Line | select — Data Engineering & Architecture, Analytics & Decision Science, AI & Intelligent Automation, Custom Application Development, Data & Technology Strategy |  |
+| Status | select — Active, Pilot, Idea, Retired |  |
+| Maturity | select — Custom, Repeatable, Standardized, Productized | Custom → Repeatable → Standardized → Productized. See docs/08. |
+| Engagement Models | multi_select — Fractional Leadership, Ongoing Consulting & Engineering, Defined Project Engagement, Fixed-Fee Solution Development, Advisory & Discovery, Training & Workshops |  |
+| Pricing Model | select — Fixed Fee, Time & Materials, Monthly Retainer, Value-Based, Non-Billable |  |
+| Target Industries | multi_select — Private Lending, Banking, Financial Services, Legal Services, Real Estate, Professional Services, Media & Digital Publishing, Other |  |
 | Starting Price | number (dollar) |  |
-| Summary | rich_text |  |
-| Opportunities | relation → Opportunities | ↔ `Services` (dual) |
-| Projects | relation → Projects | ↔ `Services` (dual) |
-| Knowledge | relation → Knowledge Base | ↔ `Services` (dual) |
-| Content | relation → Content | ↔ `Services` (dual) |
+| Typical Duration Weeks | number |  |
+| Summary | rich_text | Problem solved + who it is for, 1-3 sentences. |
+| Standard Deliverables | rich_text |  |
+| Opportunities | relation → Opportunities | ↔ `Service Offerings` (dual) |
+| Projects | relation → Projects | ↔ `Service Offerings` (dual) |
+| Knowledge | relation → Knowledge Base | ↔ `Service Offerings` (dual) |
+| Outcomes | relation → Outcomes | ↔ `Service Offerings` (dual) |
+| Content | relation → Content | ↔ `Service Offerings` (dual) |
+| Projects Delivered | rollup count(Projects.Name) | |
+| Revenue Collected | rollup sum(Projects.Collected) | |
+| Outcomes Documented | rollup count(Outcomes.Outcome) | |
+| Reusable Assets | rollup count(Knowledge.Title) | |
+| Case Studies | rollup count(Content.Title) | |
 
 *Plus mixins:* core, freshness
+
+### 🏆 Outcomes  ·  `outcomes`
+
+*Layer:* knowledge · *Location:* system · *ID prefix:* `DA-OUT` · *Areas:* Strategy, Marketing, Delivery, Clients
+
+Documented business outcomes from engagements — the evidence base for case studies, pricing and productization. One row per measurable result.
+
+| Property | Type | Notes |
+|---|---|---|
+| Outcome | title |  |
+| Outcome Category | select — Revenue Growth, Cost Reduction, Time Savings, Risk Reduction, Decision Quality, Compliance, Customer Experience, Capability Built |  |
+| Metric | rich_text | e.g. 'Loan file review time'. |
+| Before | rich_text |  |
+| After | rich_text |  |
+| Quantified Value | number (dollar) | Annualized $ impact where measurable. |
+| Evidence Level | select — Client-Verified, Measured, Estimated, Anecdotal |  |
+| Date Achieved | date |  |
+| Approved for Public Use | checkbox | Client consent to cite publicly. |
+| Project | relation → Projects | ↔ `Outcomes` (dual) |
+| Service Offerings | relation → Service Offerings | ↔ `Outcomes` (declared here) |
+| Content | relation → Content | ↔ `Outcomes` (dual) |
+| Client | rollup show_original(Project.Organization) | |
+| Service Lines | rollup show_unique(Project.Service Lines) | |
+
+*Plus mixins:* core, provenance
 
 ### 📝 Agreements  ·  `agreements`
 
@@ -279,6 +330,8 @@ MSAs, SOWs, NDAs, change orders, subcontractor agreements. Signed files stay in 
 | Name | title |  |
 | Agreement Type | select — MSA, SOW, NDA, Change Order, Subcontractor Agreement, Partner Agreement |  |
 | Status | status — to_do: Draft · in_progress: Under Review, Out for Signature · complete: Active, Expired, Terminated |  |
+| Engagement Model | select — Fractional Leadership, Ongoing Consulting & Engineering, Defined Project Engagement, Fixed-Fee Solution Development, Advisory & Discovery, Training & Workshops |  |
+| Pricing Model | select — Fixed Fee, Time & Materials, Monthly Retainer, Value-Based, Non-Billable |  |
 | Contract Value | number (dollar) |  |
 | Start Date | date |  |
 | End Date | date |  |
@@ -298,7 +351,7 @@ MSAs, SOWs, NDAs, change orders, subcontractor agreements. Signed files stay in 
 
 *Layer:* operational · *Location:* restricted · *ID prefix:* `DA-INV` · *Areas:* Finance, Executive
 
-Receivables summary. The accounting system (QuickBooks/Xero) remains the system of record.
+Receivables register. With no accounting system in place, this is the system of record for what was billed and collected. Invoice PDFs are generated elsewhere and linked.
 
 | Property | Type | Notes |
 |---|---|---|
@@ -308,7 +361,8 @@ Receivables summary. The accounting system (QuickBooks/Xero) remains the system 
 | Issue Date | date |  |
 | Due Date | date |  |
 | Paid Date | date |  |
-| Accounting Link | url |  |
+| Payment Method | select — ACH, Wire, Check, Card, Other |  |
+| Invoice File Link | url |  |
 | Paid Amount | formula `if(prop("Status") == "Paid", prop("Amount"), 0)` |  |
 | Outstanding Amount | formula `if(prop("Status") == "Sent", prop("Amount"), 0)` |  |
 | Is Overdue | formula `prop("Status") == "Sent" and prop("Due Date") < today()` |  |
@@ -329,16 +383,17 @@ Content pipeline — posts, articles, newsletters, talks, case studies.
 | Title | title |  |
 | Content Type | select — LinkedIn Post, Article, Newsletter, Case Study, Talk / Webinar, Website Page, Whitepaper |  |
 | Status | status — to_do: Idea, Planned · in_progress: Drafting, In Review, Scheduled · complete: Published, Archived |  |
+| Target Industries | multi_select — Private Lending, Banking, Financial Services, Legal Services, Real Estate, Professional Services, Media & Digital Publishing, Other |  |
 | Channel | multi_select — LinkedIn, Website, Newsletter, YouTube, Conference, Podcast |  |
 | Publish Date | date |  |
 | Campaign | select — Brand Launch, Thought Leadership, Case Studies, Service Launch |  |
 | Published URL | url |  |
 | Client Approved | checkbox | Required before publishing anything naming a client. |
-| Organizations | relation → Organizations | ↔ `Content` (dual) |
-| Services | relation → Services | ↔ `Content` (declared here) |
+| Service Offerings | relation → Service Offerings | ↔ `Content` (declared here) |
 | Source Knowledge | relation → Knowledge Base | ↔ `Content` (declared here) |
+| Outcomes | relation → Outcomes | ↔ `Content` (declared here) |
 
-*Plus mixins:* core
+*Plus mixins:* core, service_lines
 
 ### 🧭 Goals  ·  `goals`
 
@@ -366,10 +421,11 @@ Annual goals, quarterly objectives and key results. Initiatives are Projects lin
 
 ## Deferred databases
 
-- **Expenses** — Accounting system is the system of record; avoid double entry.
-- **Time Entries** — Use a time tracker (Toggl/Harvest) until billing needs hourly reporting in Notion.
+- **Expenses** — No accounting system yet. Recommended: adopt accounting software for tax/bookkeeping; if not, add an Expenses DB under Restricted in Phase 6.
+- **Time Entries** — Use a time tracker until hourly billing reporting is needed in Notion.
 - **Tools & Systems** — Start as Knowledge Base pages (Type: Reference). Promote to a DB when renewals/costs need tracking.
 - **Risks Register** — Tasks with Task Type = Risk / Issue cover a solo founder's needs.
 - **Hiring Pipeline** — Add when the first hire is planned; would live under Restricted.
+- **Service Lines DB** — Service lines are a 5-value select. Promote to a DB only if each line needs its own owner, P&L or strategy page.
 
-**Totals:** 12 databases · 32 two-way relations · 263 properties (incl. mixins)
+**Totals:** 13 databases · 34 two-way relations · 314 properties (incl. mixins)

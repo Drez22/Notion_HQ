@@ -1,6 +1,6 @@
 # Drezdan Analytics OS — master database schema (source of truth)
 #
-# Status: PROPOSED (v0.1) — not yet applied to Notion.
+# Status: PROPOSED (v0.2) — not yet applied to Notion.
 # Rendered to docs/02-data-model.md and to DDL by scripts/schema_tool.py.
 #
 # Rules
@@ -9,19 +9,67 @@
 # - Rollups reference a relation visible on their own database (declared
 #   here or created as a dual) and a property on the target database.
 # - Property types map 1:1 to Notion MCP DDL types.
+# - Controlled vocabularies are defined once under `taxonomies` and reused
+#   via YAML anchors so every database uses identical option names.
 
-version: 0.1.0
+version: 0.2.0
 
-operating_areas: &areas
-  - Executive
-  - Clients
-  - Delivery
-  - Knowledge
-  - Business Development
-  - Finance
-  - Marketing
-  - Operations & People
-  - Strategy
+# ─────────────────────────── Controlled vocabularies ───────────────────────
+# See docs/08-service-taxonomy.md for the business meaning of each dimension.
+taxonomies:
+  operating_areas: &areas
+    - Executive
+    - Clients
+    - Delivery
+    - Knowledge
+    - Business Development
+    - Finance
+    - Marketing
+    - Operations & People
+    - Strategy
+
+  # WHAT capability (4 core lines + 1 cross-functional)
+  service_lines: &service_lines
+    - Data Engineering & Architecture
+    - Analytics & Decision Science
+    - AI & Intelligent Automation
+    - Custom Application Development
+    - Data & Technology Strategy
+
+  # WHO we serve (Primary = first four)
+  industries: &industries
+    - Private Lending
+    - Banking
+    - Financial Services
+    - Legal Services
+    - Real Estate
+    - Professional Services
+    - Media & Digital Publishing
+    - Other
+
+  # HOW we engage (commercial / delivery relationship)
+  engagement_models: &engagement_models
+    - Fractional Leadership
+    - Ongoing Consulting & Engineering
+    - Defined Project Engagement
+    - Fixed-Fee Solution Development
+    - Advisory & Discovery
+    - Training & Workshops
+
+  # HOW it is priced (kept separate from engagement model)
+  pricing_models: &pricing_models
+    - Fixed Fee
+    - Time & Materials
+    - Monthly Retainer
+    - Value-Based
+    - Non-Billable
+
+  # Productization path for an offering
+  maturity_stages: &maturity_stages
+    - Custom
+    - Repeatable
+    - Standardized
+    - Productized
 
 # Mixins applied through `include:` on each database.
 mixins:
@@ -38,7 +86,7 @@ mixins:
     - name: Source
       type: select
       options: [Manual, Client-Provided, Meeting, Imported, Agent-Generated, Web Research]
-    - {name: Source Link, type: url, comment: "Pointer to system of record (Drive, CRM, accounting, repo). Never credentials."}
+    - {name: Source Link, type: url, comment: "Pointer to system of record (Drive, repo, e-sign). Never credentials."}
   freshness:       # institutional knowledge that must stay current
     - {name: Last Reviewed, type: date}
     - name: Review Cycle
@@ -54,6 +102,10 @@ mixins:
     - name: Operating Area
       type: select
       options: *areas
+  service_lines:   # engagements frequently span several lines
+    - name: Service Lines
+      type: multi_select
+      options: *service_lines
 
 databases:
 
@@ -68,6 +120,7 @@ databases:
     description: >
       Every external organization: clients, prospects, partners, vendors,
       referral sources. One row per organization regardless of relationship.
+      Industry is recorded here ONCE; opportunities and projects roll it up.
     include: [core, provenance]
     properties:
       - {name: Name, type: title}
@@ -82,7 +135,11 @@ databases:
         options: [Strategic, Core, Transactional]
       - name: Industry
         type: select
-        options: [Financial Services, Healthcare, Public Sector, Nonprofit, Retail & CPG, Technology, Manufacturing, Professional Services, Other]
+        options: *industries
+      - name: Industry Focus
+        type: formula
+        comment: "Primary = a specialization industry."
+        expression: 'if(empty(prop("Industry")), "", if(prop("Industry") == "Private Lending" or prop("Industry") == "Banking" or prop("Industry") == "Financial Services" or prop("Industry") == "Legal Services", "Primary", "Secondary"))'
       - name: Company Size
         type: select
         options: ["1-10", "11-50", "51-200", "201-1000", "1000+"]
@@ -98,7 +155,6 @@ databases:
       - {name: Invoices, target: invoices, dual: Organization}
       - {name: Meetings, target: meetings, dual: Organizations}
       - {name: Knowledge, target: knowledge, dual: Organizations}
-      - {name: Content, target: content, dual: Organizations}
     rollups:
       - {name: Lifetime Revenue, relation: Invoices, target_property: Paid Amount, function: sum}
       - {name: Open Pipeline, relation: Opportunities, target_property: Open Value, function: sum}
@@ -132,9 +188,10 @@ databases:
       - name: Relationship Strength
         type: select
         options: [Cold, Warm, Strong, Champion]
-      - name: Skills
+      - name: Capabilities
         type: multi_select
-        options: [Data Strategy, Data Engineering, Analytics, BI, Machine Learning, GenAI, Cloud, Governance, Project Management]
+        comment: "Internal people: which service lines they can deliver."
+        options: *service_lines
     relations:
       - {name: Meetings, target: meetings, dual: Attendees}
     rollups:
@@ -148,8 +205,11 @@ databases:
     location: system
     id_prefix: DA-OPP
     areas: [Business Development, Executive]
-    description: Sales pipeline from first lead to won/lost. Proposals live in the page body or as a linked file.
-    include: [core, provenance]
+    description: >
+      Sales pipeline from first lead to won/lost. Tagged with one or more
+      Service Lines at intake; linked to specific Service Offerings once scoped.
+      Proposals live in the page body or as a linked file.
+    include: [core, provenance, service_lines]
     properties:
       - {name: Name, type: title}
       - name: Stage
@@ -163,6 +223,12 @@ databases:
           - {name: Won, group: complete}
           - {name: Lost, group: complete}
           - {name: Disqualified, group: complete}
+      - name: Engagement Model
+        type: select
+        options: *engagement_models
+      - name: Pricing Model
+        type: select
+        options: *pricing_models
       - {name: Estimated Value, type: number, format: dollar}
       - {name: Probability, type: number, format: percent}
       - {name: Expected Close Date, type: date}
@@ -183,8 +249,10 @@ databases:
         expression: 'if(prop("Stage") == "Won" or prop("Stage") == "Lost" or prop("Stage") == "Disqualified", 0, prop("Weighted Value"))'
     relations:
       - {name: Contacts, target: people, dual: Opportunities}
-      - {name: Services, target: services, dual: Opportunities}
+      - {name: Service Offerings, target: services, dual: Opportunities}
       - {name: Meetings, target: meetings, dual: Opportunity}
+    rollups:
+      - {name: Industry, relation: Organization, target_property: Industry, function: show_original}
 
   # ─────────────────────────────── Delivery ────────────────────────────────
   projects:
@@ -196,8 +264,10 @@ databases:
     areas: [Delivery, Clients, Strategy, Marketing, Operations & People, Executive]
     description: >
       Client engagements AND internal initiatives (strategy, marketing, ops).
-      Project Type distinguishes them; there is no separate Initiatives database.
-    include: [core, area]
+      Project Type distinguishes them. Client engagements carry Service Lines
+      (multi), Service Offerings delivered, Engagement Model and Outcomes —
+      the historical record that drives productization.
+    include: [core, area, service_lines]
     properties:
       - {name: Name, type: title}
       - name: Project Type
@@ -215,21 +285,25 @@ databases:
       - name: Health
         type: select
         options: [On Track, At Risk, Off Track]
+      - name: Engagement Model
+        type: select
+        options: *engagement_models
+      - name: Pricing Model
+        type: select
+        options: *pricing_models
       - {name: Start Date, type: date}
       - {name: Target End Date, type: date}
       - {name: Actual End Date, type: date}
       - {name: Budget, type: number, format: dollar}
-      - name: Billing Model
-        type: select
-        options: [Fixed Fee, Time & Materials, Retainer, Value-Based, Non-Billable]
       - {name: Summary, type: rich_text}
       - {name: Workspace Link, type: url, comment: "Client repo / Drive folder pointer. No client data in Notion unless authorized."}
+      - {name: Reuse Notes, type: rich_text, comment: "What from this project could be standardized or reused."}
       - name: Is Active
         type: formula
         expression: 'if(prop("Status") == "Active", 1, 0)'
     relations:
       - {name: Opportunity, target: opportunities, dual: Projects}
-      - {name: Services, target: services, dual: Projects}
+      - {name: Service Offerings, target: services, dual: Projects}
       - {name: Agreement, target: agreements, dual: Projects}
       - {name: Team, target: people, dual: Projects}
       - {name: Goals, target: goals, dual: Projects}
@@ -237,10 +311,13 @@ databases:
       - {name: Meetings, target: meetings, dual: Project}
       - {name: Knowledge, target: knowledge, dual: Projects}
       - {name: Invoices, target: invoices, dual: Project}
+      - {name: Outcomes, target: outcomes, dual: Project}
     rollups:
+      - {name: Industry, relation: Organization, target_property: Industry, function: show_original}
       - {name: Progress, relation: Tasks, target_property: Is Done, function: average}
       - {name: Invoiced, relation: Invoices, target_property: Amount, function: sum}
       - {name: Collected, relation: Invoices, target_property: Paid Amount, function: sum}
+      - {name: Outcome Value, relation: Outcomes, target_property: Quantified Value, function: sum}
 
   tasks:
     title: Tasks
@@ -311,14 +388,15 @@ databases:
     areas: [Knowledge, Operations & People, Strategy, Marketing, Delivery]
     description: >
       The institutional context layer: company profile, SOPs, playbooks,
-      technical guides, architecture, decision records, policies, research,
-      lessons learned. One topic per page; Summary + Freshness on every page.
-    include: [core, provenance, freshness, area]
+      methodologies, reusable technical assets, technical guides,
+      architecture, decision records, policies, research, lessons learned.
+      One topic per page; Summary + Freshness on every page.
+    include: [core, provenance, freshness, area, service_lines]
     properties:
       - {name: Title, type: title}
       - name: Knowledge Type
         type: select
-        options: [Company Profile, SOP, Playbook, Technical Guide, Architecture, Decision Record, Policy, Template Guide, Reference, Research, Lesson Learned, Case Study Source]
+        options: [Company Profile, Methodology, Playbook, Reusable Asset, SOP, Technical Guide, Architecture, Decision Record, Policy, Template Guide, Reference, Research, Lesson Learned]
       - name: Status
         type: status
         options:
@@ -326,9 +404,18 @@ databases:
           - {name: In Review, group: in_progress}
           - {name: Published, group: complete}
           - {name: Deprecated, group: complete}
+      - name: Industries
+        type: multi_select
+        comment: "Industry-specific knowledge (e.g. lending data models, legal doc AI)."
+        options: *industries
       - name: Topics
         type: multi_select
-        options: [Data Strategy, Data Engineering, Analytics & BI, AI & ML, GenAI, Cloud, Data Governance, Pricing, Sales, Delivery Method, Security, Finance, Hiring, Brand]
+        options: [Data Platforms, Data Modeling, Data Governance, BI & Reporting, Forecasting, GenAI, Agents & Automation, Document Intelligence, Cloud, Security, Pricing, Sales, Delivery Method, Hiring, Brand]
+      - name: Asset Format
+        type: select
+        comment: "For Reusable Asset / Methodology: what form it takes."
+        options: [Code Repository, Accelerator, Template, Framework, Checklist, Prompt Library, Data Model, Workshop Kit]
+      - {name: Repository Link, type: url, comment: "Where a reusable asset lives (GitHub, Drive). Never credentials."}
       - name: Audience
         type: select
         options: [Internal, Client-Shareable, Public]
@@ -336,32 +423,86 @@ databases:
       - {name: Is Canonical, type: checkbox, comment: "Authoritative page for its topic."}
       - {name: Version, type: rich_text}
     relations:
-      - {name: Services, target: services, dual: Knowledge}
+      - {name: Service Offerings, target: services, dual: Knowledge}
       - {name: Meetings, target: meetings, dual: Knowledge}
       - {name: Supersedes, target: knowledge, dual: Superseded By}
 
   services:
-    title: Services
+    title: Service Offerings
     icon: "🧩"
     layer: reference
     location: system
     id_prefix: DA-SVC
-    areas: [Strategy, Marketing, Business Development]
-    description: Service catalog — what we sell, how it is priced, and which playbooks deliver it.
+    areas: [Strategy, Marketing, Business Development, Delivery]
+    description: >
+      Catalog of individual service offerings. Each offering belongs to one
+      Service Line, can be sold through one or more Engagement Models, and
+      links to the projects that delivered it, the case studies that prove
+      it, the methodologies/assets that make it repeatable and the outcomes
+      it produced. Maturity tracks the path from custom work to a product.
     include: [core, freshness]
     properties:
       - {name: Name, type: title}
-      - name: Category
+      - name: Service Line
         type: select
-        options: [Data Strategy, Data Engineering, Analytics & BI, AI & ML, Advisory, Training]
+        options: *service_lines
       - name: Status
         type: select
-        options: [Active, Pilot, Retired]
+        options: [Active, Pilot, Idea, Retired]
+      - name: Maturity
+        type: select
+        comment: "Custom → Repeatable → Standardized → Productized. See docs/08."
+        options: *maturity_stages
+      - name: Engagement Models
+        type: multi_select
+        options: *engagement_models
       - name: Pricing Model
         type: select
-        options: [Fixed Fee, Time & Materials, Retainer, Value-Based]
+        options: *pricing_models
+      - name: Target Industries
+        type: multi_select
+        options: *industries
       - {name: Starting Price, type: number, format: dollar}
-      - {name: Summary, type: rich_text}
+      - {name: Typical Duration Weeks, type: number}
+      - {name: Summary, type: rich_text, comment: "Problem solved + who it is for, 1-3 sentences."}
+      - {name: Standard Deliverables, type: rich_text}
+    rollups:
+      - {name: Projects Delivered, relation: Projects, target_property: Name, function: count}
+      - {name: Revenue Collected, relation: Projects, target_property: Collected, function: sum}
+      - {name: Outcomes Documented, relation: Outcomes, target_property: Outcome, function: count}
+      - {name: Reusable Assets, relation: Knowledge, target_property: Title, function: count}
+      - {name: Case Studies, relation: Content, target_property: Title, function: count}
+
+  outcomes:
+    title: Outcomes
+    icon: "🏆"
+    layer: knowledge
+    location: system
+    id_prefix: DA-OUT
+    areas: [Strategy, Marketing, Delivery, Clients]
+    description: >
+      Documented business outcomes from engagements — the evidence base for
+      case studies, pricing and productization. One row per measurable result.
+    include: [core, provenance]
+    properties:
+      - {name: Outcome, type: title}
+      - name: Outcome Category
+        type: select
+        options: [Revenue Growth, Cost Reduction, Time Savings, Risk Reduction, Decision Quality, Compliance, Customer Experience, Capability Built]
+      - {name: Metric, type: rich_text, comment: "e.g. 'Loan file review time'."}
+      - {name: Before, type: rich_text}
+      - {name: After, type: rich_text}
+      - {name: Quantified Value, type: number, format: dollar, comment: "Annualized $ impact where measurable."}
+      - name: Evidence Level
+        type: select
+        options: [Client-Verified, Measured, Estimated, Anecdotal]
+      - {name: Date Achieved, type: date}
+      - {name: Approved for Public Use, type: checkbox, comment: "Client consent to cite publicly."}
+    relations:
+      - {name: Service Offerings, target: services, dual: Outcomes}
+    rollups:
+      - {name: Client, relation: Project, target_property: Organization, function: show_original}
+      - {name: Service Lines, relation: Project, target_property: Service Lines, function: show_unique}
 
   # ─────────────────────── Finance & Commercial (restricted) ───────────────
   agreements:
@@ -387,6 +528,12 @@ databases:
           - {name: Active, group: complete}
           - {name: Expired, group: complete}
           - {name: Terminated, group: complete}
+      - name: Engagement Model
+        type: select
+        options: *engagement_models
+      - name: Pricing Model
+        type: select
+        options: *pricing_models
       - {name: Contract Value, type: number, format: dollar}
       - {name: Start Date, type: date}
       - {name: End Date, type: date}
@@ -407,7 +554,10 @@ databases:
     location: restricted
     id_prefix: DA-INV
     areas: [Finance, Executive]
-    description: Receivables summary. The accounting system (QuickBooks/Xero) remains the system of record.
+    description: >
+      Receivables register. With no accounting system in place, this is the
+      system of record for what was billed and collected. Invoice PDFs are
+      generated elsewhere and linked.
     include: [core]
     properties:
       - {name: Invoice Number, type: title}
@@ -422,7 +572,10 @@ databases:
       - {name: Issue Date, type: date}
       - {name: Due Date, type: date}
       - {name: Paid Date, type: date}
-      - {name: Accounting Link, type: url}
+      - name: Payment Method
+        type: select
+        options: [ACH, Wire, Check, Card, Other]
+      - {name: Invoice File Link, type: url}
       - name: Paid Amount
         type: formula
         expression: 'if(prop("Status") == "Paid", prop("Amount"), 0)'
@@ -444,7 +597,7 @@ databases:
     id_prefix: DA-CNT
     areas: [Marketing]
     description: Content pipeline — posts, articles, newsletters, talks, case studies.
-    include: [core]
+    include: [core, service_lines]
     properties:
       - {name: Title, type: title}
       - name: Content Type
@@ -460,6 +613,9 @@ databases:
           - {name: Scheduled, group: in_progress}
           - {name: Published, group: complete}
           - {name: Archived, group: complete}
+      - name: Target Industries
+        type: multi_select
+        options: *industries
       - name: Channel
         type: multi_select
         options: [LinkedIn, Website, Newsletter, YouTube, Conference, Podcast]
@@ -468,8 +624,9 @@ databases:
       - {name: Published URL, type: url}
       - {name: Client Approved, type: checkbox, comment: "Required before publishing anything naming a client."}
     relations:
-      - {name: Services, target: services, dual: Content}
+      - {name: Service Offerings, target: services, dual: Content}
       - {name: Source Knowledge, target: knowledge, dual: Content}
+      - {name: Outcomes, target: outcomes, dual: Content}
 
   # ──────────────────────────── Strategy & Growth ──────────────────────────
   goals:
@@ -510,8 +667,9 @@ databases:
 
 # Deferred — add only when a real need appears (see docs/06-simplification-review.md)
 deferred:
-  - {name: Expenses, reason: "Accounting system is the system of record; avoid double entry."}
-  - {name: Time Entries, reason: "Use a time tracker (Toggl/Harvest) until billing needs hourly reporting in Notion."}
+  - {name: Expenses, reason: "No accounting system yet. Recommended: adopt accounting software for tax/bookkeeping; if not, add an Expenses DB under Restricted in Phase 6."}
+  - {name: Time Entries, reason: "Use a time tracker until hourly billing reporting is needed in Notion."}
   - {name: Tools & Systems, reason: "Start as Knowledge Base pages (Type: Reference). Promote to a DB when renewals/costs need tracking."}
   - {name: Risks Register, reason: "Tasks with Task Type = Risk / Issue cover a solo founder's needs."}
   - {name: Hiring Pipeline, reason: "Add when the first hire is planned; would live under Restricted."}
+  - {name: Service Lines DB, reason: "Service lines are a 5-value select. Promote to a DB only if each line needs its own owner, P&L or strategy page."}

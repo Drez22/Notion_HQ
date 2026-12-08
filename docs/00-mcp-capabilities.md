@@ -8,8 +8,9 @@ Inspected 2026-12-07 against the connected workspace **"Drezdan Dale's Space"** 
 |---|---|
 | Teamspaces | One: **General** (you are owner) |
 | "Drezdan Analytics HQ" page | **Does not exist.** It must be created before Phase 2 (see plan, Phase 0) |
+| Teamspace rename | General was renamed **Drezdan Analytics** (verified 2026-12-08) |
 | Existing content | "Welcome to Notion" page and a "Notes" database (private). Neither is touched by this plan |
-| Plan tier | Not exposed by MCP. **Must be confirmed** because it affects permissions (see 04) |
+| Plan tier | **Business** (confirmed by founder) |
 
 ## Capabilities relevant to this build (all reported `available`)
 

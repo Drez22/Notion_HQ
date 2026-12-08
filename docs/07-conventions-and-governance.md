@@ -26,8 +26,9 @@
 | Ownership | `Owner` (people) | all |
 | Confidentiality | `Confidentiality`: Public / Internal / Confidential / Restricted | all |
 | Provenance | `Source`, `Source Link` | Orgs, People, Opportunities, Meetings, Knowledge |
-| Freshness | `Created`, `Last Edited` (all), plus `Last Reviewed`, `Review Cycle`, `Next Review`, `Freshness` | Knowledge, Services |
+| Freshness | `Created`, `Last Edited` (all), plus `Last Reviewed`, `Review Cycle`, `Next Review`, `Freshness` | Knowledge, Service Offerings |
 | Area | `Operating Area` | Projects, Tasks, Meetings, Knowledge, Goals |
+| Service line | `Service Lines` (multi) | Opportunities, Projects, Knowledge, Content |
 
 ### Confidentiality levels
 
@@ -43,7 +44,7 @@
 | Role | Access |
 |---|---|
 | Founder / Admin | Full access everywhere |
-| Employee | Teamspace member. No access to `Restricted` unless finance role |
+| Employee | Teamspace member. No access to `Restricted` unless finance role. Property access (Business) can hide `Budget` / `Contract Value` where needed |
 | Contractor | **Guest** on specific Project pages only (not the System branch) |
 | Client | Never in the workspace. Share exported or published pages only |
 | AI agents | Notion MCP with the user's own permissions. Agents see what the connected user sees. For scoped agents, use a separate Notion integration shared only with permitted pages |

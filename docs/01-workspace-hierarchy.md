@@ -5,7 +5,7 @@
 1. **Data lives in one place. Area pages hold views.** All master databases sit under a single `System` page. The nine operating-area pages contain only a short context block and *linked views* into those databases, so nothing is duplicated.
 2. **Two layers, kept apart.**
    - *Operational*: transactional records that change daily (Organizations, People, Opportunities, Projects, Tasks, Meetings, Agreements, Invoices, Content, Goals).
-   - *Institutional knowledge*: durable, reviewed, citable context (the Knowledge Base, plus the Services catalog as reference data).
+   - *Institutional knowledge*: durable, reviewed, citable context (the Knowledge Base and Outcomes, plus the Service Offerings catalog as reference data).
 3. **Permissions follow placement.** Notion permissions inherit down the page tree, so sensitive databases get their own branch (`System › Restricted`) where access can be narrowed once.
 4. **Shallow tree.** The maximum depth from HQ to a database is 3. This makes the workspace easy to navigate and makes agent paths predictable.
 
@@ -32,7 +32,8 @@
     ├── ✅ Tasks
     ├── 🗓️ Meetings & Interactions
     ├── 📚 Knowledge Base
-    ├── 🧩 Services
+    ├── 🧩 Service Offerings
+    ├── 🏆 Outcomes
     ├── 📣 Content
     ├── 🧭 Goals
     └── 🔒 Restricted                        ← narrowed sharing (founder + finance role)
@@ -42,8 +43,7 @@
 
 ## Placement of the HQ page
 
-- **Recommended:** create a dedicated teamspace **"Drezdan Analytics"** by hand (MCP cannot create teamspaces), with HQ as its top page. Teamspaces are the natural boundary for adding employees later and for keeping contractors (as guests) out.
-- **Acceptable for now:** put HQ in the existing **General** teamspace and move it later with `move_pages`. IDs and relations are unaffected by moves.
+**Decided (D1):** HQ is the top page of the **Drezdan Analytics** teamspace (the former General teamspace). Teamspaces are the boundary for adding employees later. Contractors join as guests on specific pages.
 
 ## How each operating area maps to data
 
@@ -54,9 +54,9 @@
 | Delivery | Projects, Tasks | `"me"` filters so views scale to a team |
 | Business Development | Opportunities, Organizations (Prospect), People | CRM |
 | Finance & Commercial | Invoices, Agreements, Organizations rollups | Restricted |
-| Marketing & Brand | Content, Services, Knowledge (Marketing) | |
+| Marketing & Brand | Content, Service Offerings, Outcomes (proof points), Knowledge (Marketing) | |
 | Operations & People | People (team), Knowledge (SOP/Policy), Organizations (Vendor), Tasks | |
-| Strategy & Growth | Goals, Projects (Internal Initiative), Knowledge (Strategy), Meetings (reviews) | |
+| Strategy & Growth | Goals, Projects (Internal Initiative), Service Offerings (productization), Outcomes, Knowledge (Strategy), Meetings (reviews) | |
 | Knowledge Hub | Knowledge Base | Canonical pages, technical docs, decision log, review queue |
 
 ## Per-record hubs

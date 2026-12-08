@@ -1,0 +1,32 @@
+# Seed: Service Offerings — DRAFT for founder review (Phase 4)
+#
+# Offerings below are PROPOSED examples derived from the service lines and
+# target industries. Edit, delete or add before seeding. Prices are left
+# blank on purpose. Seeding is idempotent: rows are matched on Name.
+
+offerings:
+  # ── Data & Technology Strategy (cross-functional) ──
+  - {name: Fractional Data & AI Leadership, service_line: Data & Technology Strategy, engagement_models: [Fractional Leadership], pricing_model: Monthly Retainer, maturity: Repeatable}
+  - {name: Data & AI Strategy and Roadmap, service_line: Data & Technology Strategy, engagement_models: [Advisory & Discovery, Defined Project Engagement], pricing_model: Fixed Fee, maturity: Repeatable}
+  - {name: Technology & Architecture Assessment, service_line: Data & Technology Strategy, engagement_models: [Advisory & Discovery], pricing_model: Fixed Fee, maturity: Repeatable}
+  - {name: Discovery Sprint, service_line: Data & Technology Strategy, engagement_models: [Advisory & Discovery], pricing_model: Fixed Fee, maturity: Standardized}
+
+  # ── Data Engineering & Architecture ──
+  - {name: Modern Data Platform Implementation, service_line: Data Engineering & Architecture, engagement_models: [Defined Project Engagement, Ongoing Consulting & Engineering], pricing_model: Time & Materials, maturity: Repeatable}
+  - {name: Data Pipeline & Integration Build, service_line: Data Engineering & Architecture, engagement_models: [Defined Project Engagement, Ongoing Consulting & Engineering], pricing_model: Time & Materials, maturity: Custom}
+  - {name: Data Modeling & Governance Foundation, service_line: Data Engineering & Architecture, engagement_models: [Defined Project Engagement], pricing_model: Fixed Fee, maturity: Custom}
+
+  # ── Analytics & Decision Science ──
+  - {name: Executive KPI & BI Dashboard Build, service_line: Analytics & Decision Science, engagement_models: [Fixed-Fee Solution Development, Defined Project Engagement], pricing_model: Fixed Fee, maturity: Repeatable}
+  - {name: Loan Portfolio & Pipeline Analytics, service_line: Analytics & Decision Science, target_industries: [Private Lending, Banking], engagement_models: [Fixed-Fee Solution Development], pricing_model: Fixed Fee, maturity: Custom}
+  - {name: Forecasting & Decision Modeling, service_line: Analytics & Decision Science, engagement_models: [Defined Project Engagement], pricing_model: Fixed Fee, maturity: Custom}
+
+  # ── AI & Intelligent Automation ──
+  - {name: AI Readiness Assessment, service_line: AI & Intelligent Automation, engagement_models: [Advisory & Discovery], pricing_model: Fixed Fee, maturity: Repeatable}
+  - {name: Document Intelligence (Loan & Legal Docs), service_line: AI & Intelligent Automation, target_industries: [Private Lending, Banking, Legal Services], engagement_models: [Fixed-Fee Solution Development, Defined Project Engagement], pricing_model: Fixed Fee, maturity: Custom}
+  - {name: Workflow Automation & AI Agents, service_line: AI & Intelligent Automation, engagement_models: [Defined Project Engagement, Ongoing Consulting & Engineering], pricing_model: Time & Materials, maturity: Custom}
+  - {name: GenAI Workshop for Leadership Teams, service_line: AI & Intelligent Automation, engagement_models: [Training & Workshops], pricing_model: Fixed Fee, maturity: Standardized}
+
+  # ── Custom Application Development ──
+  - {name: Internal Tools & Client Portals, service_line: Custom Application Development, engagement_models: [Defined Project Engagement, Fixed-Fee Solution Development], pricing_model: Fixed Fee, maturity: Custom}
+  - {name: Data Product / SaaS MVP Build, service_line: Custom Application Development, engagement_models: [Defined Project Engagement], pricing_model: Time & Materials, maturity: Custom}

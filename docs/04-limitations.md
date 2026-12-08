@@ -5,7 +5,7 @@
 | 1 | **No permission/sharing management** via MCP or the public REST API | Access controls can't be scripted | Enforce access by **placement** (Restricted branch, teamspace). Use a manual checklist in Phase 5. `Confidentiality` is a label for humans and agents, not an enforcement mechanism |
 | 2 | **No teamspace creation** | Dedicated teamspace must be made by hand | Manual step in Phase 0, or start in General and `move_pages` later |
 | 3 | **No automations, buttons, default/recurring templates** | e.g. "create Weekly Review every Monday" can't be scripted | Configure in the UI (Phase 5), or use a scheduled Claude task that creates the page via MCP |
-| 4 | **Property-level permissions** can't be set (and are Business/Enterprise only) | Can't hide `Contract Value` from contractors per-property | Keep financial data in restricted databases instead of on shared ones |
+| 4 | **Property-level permissions** can't be set via MCP (available in the UI on Business) | Must be configured by hand | Keep financial data in restricted databases. Use property access in the UI (Phase 5) for edge cases such as `Budget` on Projects |
 | 5 | **No native upsert / external IDs**. `search` is keyword-based and can lag behind new content | Re-running a build risks duplicates | Use the local `registry/notion_ids.json` as the primary key map. Verify with `fetch`. Fall back to a title match scoped under HQ (`search page_url=HQ`) and `query_data_sources` for rows |
 | 6 | **Unique-ID prefixes are workspace-unique** | Prefix collisions fail creation | All prefixes are namespaced `DA-*` |
 | 7 | **Title property can't be created, dropped or retyped** via DDL | Renaming the title column is the only change allowed | Names are fixed in the schema (`Name` / `Title` / `Invoice Number`) |
@@ -15,9 +15,10 @@
 | 11 | **Formulas cannot be unit-tested offline** | Syntax errors only surface on apply | Phase 1 spike applies every formula to a sandbox database first |
 | 12 | **MCP runs inside an AI client (OAuth)**, not as a standalone CLI | Scripts in the repo can't call MCP directly | Repo holds the *declarative spec + generated plan*. An agent session executes it through MCP. A REST executor is optional |
 | 13 | **REST API** (integration token) | Good for records and schemas (data sources API, ~3 req/s rate limit). View/dashboard creation and some property types (historically `status` options) are limited or unsupported; verify against the current API version | Use REST only for bulk record sync later. Keep views on MCP. The token goes in an environment secret, **never in the repo** |
-| 14 | **Search filters** (title-only, last-edited, sort) need **Business** plan | Agent retrieval on lower plans is less precise | Rely on structured DB queries (`query_data_sources`) and the `Summary` property, not workspace search |
+| 14 | **Search filters** (title-only, last-edited, sort) need **Business** | ✅ On Business, so available | Still prefer structured DB queries for precision |
 | 15 | **Ephemeral cloud container** (this session) | The local repo disappears when the session ends | Push the repo to GitHub before implementation (Phase 0) |
-| 16 | **Plan-tier dependencies** (private teamspaces, guests, page history, Notion AI connectors) | Unknown until the plan is confirmed | Confirm the tier in Phase 0 |
+| 16 | **Plan-tier dependencies** | Resolved: **Business** | — |
+| 17 | **Rollup of a rollup / of a relation** (`Service Offerings.Revenue Collected` ← `Projects.Collected`; `Outcomes.Client` ← `Project.Organization`) | Notion may restrict nesting | Verify in the Phase 1 spike. Fallback: a formula on Projects that copies the rollup into a number, then roll that up |
 
 ## Data-protection guardrails (enforced by convention + review)
 

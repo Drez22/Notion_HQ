@@ -1,0 +1,43 @@
+# Seed: canonical Knowledge Base pages (Phase 4)
+# Rows are matched on Title (idempotent). Bodies are drafted with the founder.
+
+pages:
+  - title: Company Overview
+    knowledge_type: Company Profile
+    operating_area: Strategy
+    is_canonical: true
+    review_cycle: Semi-Annual
+    confidentiality: Internal
+    summary: >
+      Drezdan Analytics is a founder-led data, AI, and technology consultancy
+      that solves business problems through end-to-end strategy, engineering,
+      and execution.
+    body: |
+      ## Who we are
+      Drezdan Analytics is a founder-led data, AI, and technology consultancy that solves business problems through end-to-end strategy, engineering, and execution.
+
+      ## Core service lines
+      - Data Engineering & Architecture
+      - Analytics & Decision Science
+      - AI & Intelligent Automation
+      - Custom Application Development
+
+      ## Cross-functional capability
+      Data & Technology Strategy: fractional leadership, strategic advisory, discovery, technology assessments and architecture roadmaps.
+
+      ## Industries
+      **Primary:** Private Lending, Banking, Financial Services, Legal Services.
+      **Secondary / adjacent:** Real Estate, Professional Services, Media & Digital Publishing, other industries.
+      We specialize in our primary industries but are not exclusively limited to them.
+
+      ## Engagement models
+      Fractional Leadership · Ongoing Consulting & Engineering · Defined Project Engagement · Fixed-Fee Solution Development · Advisory & Discovery · Training & Workshops
+
+  - {title: Ideal Client Profile & Buyer Personas, knowledge_type: Company Profile, operating_area: Business Development, is_canonical: true, review_cycle: Semi-Annual}
+  - {title: Service Model & Productization Approach, knowledge_type: Company Profile, operating_area: Strategy, is_canonical: true, review_cycle: Semi-Annual, note: "Mirror of docs/08-service-taxonomy.md"}
+  - {title: Pricing & Commercial Policy, knowledge_type: Policy, operating_area: Finance, is_canonical: true, review_cycle: Annual, confidentiality: Restricted}
+  - {title: Delivery Methodology, knowledge_type: Methodology, operating_area: Delivery, is_canonical: true, review_cycle: Semi-Annual}
+  - {title: Technology Stack & Partner Ecosystem, knowledge_type: Reference, operating_area: Delivery, is_canonical: true, review_cycle: Quarterly}
+  - {title: Brand Voice & Messaging, knowledge_type: Company Profile, operating_area: Marketing, is_canonical: true, review_cycle: Annual}
+  - {title: Information Security & Client Data Policy, knowledge_type: Policy, operating_area: Operations & People, is_canonical: true, review_cycle: Annual}
+  - {title: Agent Guide — Navigating the Drezdan Analytics OS, knowledge_type: Reference, operating_area: Knowledge, is_canonical: true, review_cycle: Quarterly}
