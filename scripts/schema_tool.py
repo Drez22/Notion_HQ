@@ -97,6 +97,9 @@ def all_prop_names(schema, key, rels):
     return names
 
 
+MAX_DASHBOARD_WIDGETS = 12  # Notion limit (create-view error, 2026-12-08)
+
+
 def validate(schema, views) -> list[str]:
     errors = []
     dbs = schema["databases"]
@@ -169,17 +172,26 @@ def validate(schema, views) -> list[str]:
             errors.append(f"{where}: unknown source {db_key}")
             return
         names = set(all_prop_names(schema, db_key, rels))
-        cfg = v.get("configure", "")
+        cfg = re.sub(r'CAPTION "[^"]*"', "", v.get("configure", ""))
         refs = re.findall(r'(?:FILTER|BY|ON|TO|AND|OR)\s+\(?"([^"]+)"', cfg)
         for clause in re.findall(r'(?:SORT BY|SHOW|HIDE) ([^;]+)', cfg):
             refs += re.findall(r'"([^"]+)"', clause)
         for ref in refs:
             if ref not in names:
                 errors.append(f"{where}: property '{ref}' not on {db_key}")
+        # The MCP view DSL silently drops filters on formula properties.
+        formulas = {p["name"] for p in own_props(schema, db_key) if p.get("type") == "formula"}
+        for ref in re.findall(r'(?:FILTER|AND|OR)\s+\(?"([^"]+)"', cfg):
+            if ref in formulas:
+                errors.append(f"{where}: filters on formula '{ref}' (dropped by Notion); "
+                              "filter on its inputs instead")
     for db_key, vs in views["database_views"].items():
         for v in vs:
             check_view(db_key, v, f"database_views.{db_key}.{v['name']}")
     for page_key, page in views["area_pages"].items():
+        if len(page.get("widgets", [])) > MAX_DASHBOARD_WIDGETS:
+            errors.append(f"area_pages.{page_key}: {len(page['widgets'])} widgets; "
+                          f"Notion allows {MAX_DASHBOARD_WIDGETS}")
         for v in page.get("views", []) + page.get("widgets", []):
             check_view(v["source"], v, f"area_pages.{page_key}.{v['name']}")
     errors += validate_service_seed(schema)

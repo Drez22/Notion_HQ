@@ -55,24 +55,35 @@ Source: `schema/layouts.yaml`, rendered by `python3 scripts/schema_tool.py layou
 
 Optional fields use `hide_if_empty`, so sparse pages stay short. Helper formulas that only feed rollups are hidden (`!` in the YAML). The validator fails if any property is unplaced or placed twice, so a new property can't land somewhere random.
 
-## Views summary
+## Views (Phase 3, applied)
 
-**Database tabs** (System section): All / filtered tabs per database, e.g. Pipeline board, Tasks *My Tasks* (`Owner = me`), Knowledge *Review Queue* (Freshness = Stale) and *Decision Log*.
+Source: `schema/views.yaml` (v1.0). IDs are in `registry/notion_ids.json` under `view.<page>.<name>`.
 
-**Area pages**: 4 linked views each (see `views.yaml`).
+**Navigation.** Every area page opens with the same 🧭 callout linking HQ, the dashboard and all eight areas, so any area is one click from any other. Each area page holds linked views of the System databases, not data of its own. We added no extra tabs to the databases (no demonstrated need; avoids view sprawl).
 
-**Executive Dashboard widgets**:
+**Executive Dashboard.** Twelve widgets (Notion's maximum), in reading order, plus one linked view under the dashboard:
 
-| Widget | Source | Type |
-|---|---|---|
-| Open Pipeline (weighted) | Opportunities | number |
-| Pipeline by Service Line | Opportunities | bar chart |
-| Pipeline by Stage | Opportunities | column chart |
-| Outstanding Receivables | Invoices | number |
-| Overdue Invoices | Invoices | table |
-| Active Projects by Health | Projects | donut |
-| Overdue Tasks | Tasks | table |
-| Goals This Period | Goals | table |
-| Knowledge items stale | Knowledge | number |
+| # | Widget | Source | Answers |
+|---|---|---|---|
+| 1 | Open Pipeline | Opportunities, number | How much is in play? |
+| 2 | Weighted Pipeline | Opportunities, number | What is it worth, probability-adjusted? |
+| 3 | Outstanding Receivables | Invoices, number | What are we owed? |
+| 4 | Collected to Date | Invoices, number | Revenue banked |
+| 5 | Pipeline by Stage | Opportunities, column | Where are deals stuck? |
+| 6 | Pipeline by Service Line | Opportunities, bar | Which offers sell? |
+| 7 | Collected by Month | Invoices, column | Revenue trend |
+| 8 | Client Health | Organizations, table | Revenue, pipeline, active work and last touch per active client |
+| 9 | Active Projects by Health | Projects, donut | Delivery health at a glance |
+| 10 | Projects At Risk | Projects, table | Which projects need me? |
+| 11 | Overdue Tasks | Tasks, table | Outstanding work past due |
+| 12 | Overdue Invoices | Invoices, table | Who to chase |
+| + | Goals in Flight | Goals, linked view | Strategic goals and their health |
 
-Fallback if dashboard widgets cannot mix data sources: build the Executive Dashboard page from stacked linked chart views (verified in the Phase 1 spike).
+Invoice and Agreement widgets enforce the Restricted branch's permissions: people without access see them empty.
+
+**Area pages.** Clients (Active Clients, Client Engagements, Recent Client Interactions, Client Contacts) · Delivery (Active Projects, Timeline, My Open Tasks, Blocked & Overdue) · Business Development (Pipeline, Next Steps Due, Won & Lost, Warm Contacts) · Finance (Receivables, Collected by Month, Revenue by Client, Active Agreements) · Marketing (Content Pipeline, Publishing Calendar, Proof Points) · Operations & People (Ops Tasks, Team, SOPs & Policies) · Strategy (Goal Tree, Productization Pipeline, Maturity Evidence, Strategic Initiatives) · Knowledge Hub (Canonical Pages, Methodologies & Reusable Assets, Review Queue, Decision Log).
+
+**Platform constraints found while building** (enforced by `schema_tool.py validate`):
+- A dashboard holds at most 12 widgets.
+- View filters on formula properties are silently dropped, so "overdue" views filter on `Due Date < today` plus status, and the Review Queue lists every reviewable page sorted by `Next Review`, with Freshness shown.
+- Charts group dates by day. **Manual step (Phase 5):** set both "Collected by Month" charts to group by Month in the chart settings.

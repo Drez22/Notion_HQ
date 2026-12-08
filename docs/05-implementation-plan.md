@@ -38,7 +38,7 @@ status-with-groups DDL, every formula expression, rollup over formula, self-rela
 
 ## Phase 3 — Views & dashboards
 
-Database tabs, area-page linked views and the Executive Dashboard from `views.yaml`. Use the stacked-views fallback if needed.
+Database tabs, area-page linked views and the Executive Dashboard from `views.yaml`. Use the stacked-views fallback if needed. **Done 2026-12-08:** 12-widget dashboard + Goals linked view, 30 area-page views, nav callout on every area page; no extra database tabs (see 03).
 **Gate:** you click through every area page.
 
 ## Phase 4 — Templates & seed content
@@ -48,7 +48,7 @@ Database tabs, area-page linked views and the Executive Dashboard from `views.ya
 
 ## Phase 5 — Access controls & manual configuration (checklist, done in the UI)
 
-Restricted branch sharing, teamspace membership, default templates, recurring Weekly Review, automations (e.g. Opportunity → Won creates a Project), and sidebar favorites.
+Restricted branch sharing, teamspace membership, "Collected by Month" charts grouped by Month (DSL can't set date granularity), default templates, recurring Weekly Review, automations (e.g. Opportunity → Won creates a Project), and sidebar favorites.
 
 ## Phase 6 — Migration & operating rhythm
 

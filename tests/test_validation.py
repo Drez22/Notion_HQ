@@ -130,4 +130,14 @@ check("layout json hides view relations in last section",
       [] if {"property": "Projects", "visibility": "hide"} in lj["sidebar"][0]["sections"][-1]["properties"]
       and lj["main"][-1] == {"type": "discussions"} else ["bad layout json"])
 
+# ── views ──
+v1 = copy.deepcopy(views)
+v1["area_pages"]["delivery"]["views"][0]["configure"] = 'FILTER "Is Done" = TRUE'
+v1["area_pages"]["delivery"]["views"][0]["source"] = "tasks"
+check("view filter on a formula rejected", st.validate(schema, v1), "filters on formula 'Is Done'")
+v2 = copy.deepcopy(views)
+w = v2["area_pages"]["executive-dashboard"]["widgets"]
+w.append(copy.deepcopy(w[0]))
+check("more than 12 dashboard widgets rejected", st.validate(schema, v2), "Notion allows 12")
+
 sys.exit(1 if failures else 0)

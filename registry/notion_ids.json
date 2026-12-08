@@ -13,39 +13,48 @@
     },
     "page.executive-dashboard": {
       "id": "4305841b-2fb6-8173-b880-d1f5da4b4029",
-      "title": "Executive Dashboard"
+      "title": "Executive Dashboard",
+      "nav_bar": true
     },
     "page.clients": {
       "id": "4305841b-2fb6-81f1-a2f3-d8475bb3694b",
-      "title": "Clients"
+      "title": "Clients",
+      "nav_bar": true
     },
     "page.delivery": {
       "id": "4305841b-2fb6-8159-8248-ce5e797e4341",
-      "title": "Delivery"
+      "title": "Delivery",
+      "nav_bar": true
     },
     "page.business-development": {
       "id": "4305841b-2fb6-8146-a50a-e95d608ae160",
-      "title": "Business Development"
+      "title": "Business Development",
+      "nav_bar": true
     },
     "page.finance": {
       "id": "4305841b-2fb6-811c-91ee-fb8cf1e7526c",
-      "title": "Finance & Commercial"
+      "title": "Finance & Commercial",
+      "nav_bar": true
     },
     "page.marketing": {
       "id": "4305841b-2fb6-810d-a231-f5ca13fb2120",
-      "title": "Marketing & Brand"
+      "title": "Marketing & Brand",
+      "nav_bar": true
     },
     "page.operations-people": {
       "id": "4305841b-2fb6-812f-8a97-c00abbf76619",
-      "title": "Operations & People"
+      "title": "Operations & People",
+      "nav_bar": true
     },
     "page.strategy": {
       "id": "4305841b-2fb6-81de-b18a-e0e53fa47b3f",
-      "title": "Strategy & Growth"
+      "title": "Strategy & Growth",
+      "nav_bar": true
     },
     "page.knowledge-hub": {
       "id": "4305841b-2fb6-815a-a861-daabb65ef3f9",
-      "title": "Knowledge Hub"
+      "title": "Knowledge Hub",
+      "nav_bar": true
     },
     "page.system": {
       "id": "4305841b-2fb6-8118-abe6-f7977748da81",
@@ -149,6 +158,226 @@
       "data_source_id": "4305841b-2fb6-8113-8079-000bbab97e6c",
       "build_step": 6,
       "layout": "applied"
+    },
+    "view.executive-dashboard.dashboard": {
+      "id": "4305841b-2fb6-814a-a20a-000c2a55af80",
+      "title": "Executive Dashboard",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.open-pipeline": {
+      "id": "4305841b-2fb6-8187-ab37-000c389a07ed",
+      "title": "Open Pipeline",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.weighted-pipeline": {
+      "id": "4305841b-2fb6-8165-8218-000caa99f66b",
+      "title": "Weighted Pipeline",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.outstanding-receivables": {
+      "id": "4305841b-2fb6-81d7-b4e9-000ce0eab097",
+      "title": "Outstanding Receivables",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.collected-to-date": {
+      "id": "4305841b-2fb6-8129-b6b8-000ca5141780",
+      "title": "Collected to Date",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.pipeline-by-stage": {
+      "id": "4305841b-2fb6-81eb-be14-000c1ac832db",
+      "title": "Pipeline by Stage",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.pipeline-by-service-line": {
+      "id": "4305841b-2fb6-81e4-b24b-000c5384d505",
+      "title": "Pipeline by Service Line",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.collected-by-month": {
+      "id": "4305841b-2fb6-810b-8458-000c5b0f818b",
+      "title": "Collected by Month",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.client-health": {
+      "id": "4305841b-2fb6-8118-9faf-000c32f4227c",
+      "title": "Client Health",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.active-projects-by-health": {
+      "id": "4305841b-2fb6-8132-865b-000c32b35aa8",
+      "title": "Active Projects by Health",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.projects-at-risk": {
+      "id": "4305841b-2fb6-811c-8617-000c9bea5690",
+      "title": "Projects At Risk",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.overdue-tasks": {
+      "id": "4305841b-2fb6-814e-9b0d-000cbb9ed191",
+      "title": "Overdue Tasks",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.overdue-invoices": {
+      "id": "4305841b-2fb6-81e4-99f8-000c52e54347",
+      "title": "Overdue Invoices",
+      "schema": "views.yaml v1.0"
+    },
+    "view.executive-dashboard.goals-in-flight": {
+      "id": "4305841b-2fb6-81de-a9a8-000c9c3a134b",
+      "title": "Goals in Flight",
+      "schema": "views.yaml v1.0"
+    },
+    "view.clients.active-clients": {
+      "id": "4305841b-2fb6-8181-babc-000cd6adfeb3",
+      "title": "Active Clients",
+      "schema": "views.yaml v1.0"
+    },
+    "view.clients.client-engagements": {
+      "id": "4305841b-2fb6-8191-9b12-000ce1605de7",
+      "title": "Client Engagements",
+      "schema": "views.yaml v1.0"
+    },
+    "view.clients.recent-client-interactions": {
+      "id": "4305841b-2fb6-8181-b1e7-000c7dad2c6a",
+      "title": "Recent Client Interactions",
+      "schema": "views.yaml v1.0"
+    },
+    "view.clients.client-contacts": {
+      "id": "4305841b-2fb6-8101-89f7-000c696dc877",
+      "title": "Client Contacts",
+      "schema": "views.yaml v1.0"
+    },
+    "view.delivery.active-projects": {
+      "id": "4305841b-2fb6-8110-adee-000c549cc033",
+      "title": "Active Projects",
+      "schema": "views.yaml v1.0"
+    },
+    "view.delivery.timeline": {
+      "id": "4305841b-2fb6-8171-b337-000cac2c1492",
+      "title": "Timeline",
+      "schema": "views.yaml v1.0"
+    },
+    "view.delivery.my-open-tasks": {
+      "id": "4305841b-2fb6-81ac-82af-000ce519f0ab",
+      "title": "My Open Tasks",
+      "schema": "views.yaml v1.0"
+    },
+    "view.delivery.blocked-overdue": {
+      "id": "4305841b-2fb6-8190-a73c-000cb85207cf",
+      "title": "Blocked & Overdue",
+      "schema": "views.yaml v1.0"
+    },
+    "view.business-development.pipeline": {
+      "id": "4305841b-2fb6-81f6-8851-000cebc68767",
+      "title": "Pipeline",
+      "schema": "views.yaml v1.0"
+    },
+    "view.business-development.next-steps-due": {
+      "id": "4305841b-2fb6-8130-8ce7-000cb7bfc11e",
+      "title": "Next Steps Due",
+      "schema": "views.yaml v1.0"
+    },
+    "view.business-development.won-lost": {
+      "id": "4305841b-2fb6-8104-bb7e-000ca672841a",
+      "title": "Won & Lost",
+      "schema": "views.yaml v1.0"
+    },
+    "view.business-development.warm-contacts": {
+      "id": "4305841b-2fb6-8145-a1ad-000c44e87391",
+      "title": "Warm Contacts",
+      "schema": "views.yaml v1.0"
+    },
+    "view.finance.receivables": {
+      "id": "4305841b-2fb6-81bb-a504-000ccb2b5090",
+      "title": "Receivables",
+      "schema": "views.yaml v1.0"
+    },
+    "view.finance.collected-by-month": {
+      "id": "4305841b-2fb6-8124-80ea-000c2f5d52e0",
+      "title": "Collected by Month",
+      "schema": "views.yaml v1.0"
+    },
+    "view.finance.revenue-by-client": {
+      "id": "4305841b-2fb6-81c6-ba4c-000cb0707e07",
+      "title": "Revenue by Client",
+      "schema": "views.yaml v1.0"
+    },
+    "view.finance.active-agreements": {
+      "id": "4305841b-2fb6-8139-82ae-000ce4a571e7",
+      "title": "Active Agreements",
+      "schema": "views.yaml v1.0"
+    },
+    "view.marketing.content-pipeline": {
+      "id": "4305841b-2fb6-8169-8b61-000cb8be995d",
+      "title": "Content Pipeline",
+      "schema": "views.yaml v1.0"
+    },
+    "view.marketing.publishing-calendar": {
+      "id": "4305841b-2fb6-81f0-aedb-000c6b0e13d8",
+      "title": "Publishing Calendar",
+      "schema": "views.yaml v1.0"
+    },
+    "view.marketing.proof-points": {
+      "id": "4305841b-2fb6-8152-9763-000ceb1923de",
+      "title": "Proof Points",
+      "schema": "views.yaml v1.0"
+    },
+    "view.operations-people.ops-tasks": {
+      "id": "4305841b-2fb6-816f-84ad-000cb59a2dfc",
+      "title": "Ops Tasks",
+      "schema": "views.yaml v1.0"
+    },
+    "view.operations-people.team": {
+      "id": "4305841b-2fb6-81f5-8cc7-000ced15e5ff",
+      "title": "Team",
+      "schema": "views.yaml v1.0"
+    },
+    "view.operations-people.sops-policies": {
+      "id": "4305841b-2fb6-81c0-aa1b-000cc7a1f055",
+      "title": "SOPs & Policies",
+      "schema": "views.yaml v1.0"
+    },
+    "view.strategy.goal-tree": {
+      "id": "4305841b-2fb6-81f8-808e-000c0a586db8",
+      "title": "Goal Tree",
+      "schema": "views.yaml v1.0"
+    },
+    "view.strategy.productization-pipeline": {
+      "id": "4305841b-2fb6-81e9-adf2-000c3b5f35eb",
+      "title": "Productization Pipeline",
+      "schema": "views.yaml v1.0"
+    },
+    "view.strategy.maturity-evidence": {
+      "id": "4305841b-2fb6-8103-888d-000c9f05dc6d",
+      "title": "Maturity Evidence",
+      "schema": "views.yaml v1.0"
+    },
+    "view.strategy.strategic-initiatives": {
+      "id": "4305841b-2fb6-8168-9a5f-000c49877c09",
+      "title": "Strategic Initiatives",
+      "schema": "views.yaml v1.0"
+    },
+    "view.knowledge-hub.canonical-pages": {
+      "id": "4305841b-2fb6-81b6-9afb-000c033e5d54",
+      "title": "Canonical Pages",
+      "schema": "views.yaml v1.0"
+    },
+    "view.knowledge-hub.methodologies-reusable-assets": {
+      "id": "4305841b-2fb6-81bc-a391-000cd00d27cd",
+      "title": "Methodologies & Reusable Assets",
+      "schema": "views.yaml v1.0"
+    },
+    "view.knowledge-hub.review-queue": {
+      "id": "4305841b-2fb6-8112-ba51-000c96dc038a",
+      "title": "Review Queue",
+      "schema": "views.yaml v1.0"
+    },
+    "view.knowledge-hub.decision-log": {
+      "id": "4305841b-2fb6-8178-b3d0-000cf0ccc542",
+      "title": "Decision Log",
+      "schema": "views.yaml v1.0"
     }
   },
   "teamspace_id": "42f5841b-2fb6-81ad-8289-0042615b0f26",
@@ -167,6 +396,10 @@
     {
       "date": "2026-12-08",
       "event": "Phase 2: page layouts from schema/layouts.yaml applied to all 13 data sources; live layouts verified equal to rendered JSON."
+    },
+    {
+      "date": "2026-12-08",
+      "event": "Phase 3: Executive Dashboard (12 widgets, Notion max) + Goals in Flight linked view; 30 area-page linked views; nav callout on every area page. Overdue views filter on Due Date/Status (formula filters are dropped by the DSL)."
     }
   ]
 }
